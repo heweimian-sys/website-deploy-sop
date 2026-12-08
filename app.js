@@ -247,7 +247,11 @@
         <a class="btn-outline" href="https://github.com/heweimian-sys/website-deploy-sop/commits/main" target="_blank" rel="noopener noreferrer">查看提交历史 ↗</a>
       </div>
     </div>
-    <p class="sec-lead">以后改文字或图片只需推送到 <code>main</code> 分支，1–2 分钟自动更新上线；飞书妙搭则直接在画布修改后重点击「发布」。</p>
+    <div class="maintenance-grid">
+      <div><h3>更新 GitHub Pages</h3><p>将修改提交到 <code>main</code> 分支，等部署完成后打开网站检查。</p></div>
+      <div><h3>更新飞书妙搭</h3><p>在画布里修改内容，然后再次点击「发布」。</p></div>
+      <div><h3>回退已发布版本</h3><p>在提交历史中找到引起问题的提交，撤销它并重新部署。</p></div>
+    </div>
     ${renderPrompt("我想更新已上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n修改要求：【比如：把首页标题改成……】\n请直接改好代码、提交并推送到 main 分支。")}
   `;
 
@@ -361,150 +365,151 @@
   // Init
   switchMethod("github");
 
-  // ==========================================================
-  // Unseen-style White Fine Sand + 3D Cylinder CircularCarousel
-  // ==========================================================
-  const showcase = document.getElementById("showcase");
-  const sandCanvas = document.getElementById("sandCanvas");
-  const cylViewport = document.getElementById("cylViewport");
-  const cylStage = document.getElementById("cylStage");
-
-  const CYL_ITEMS = [
-    { title: "GitHub Pages", sub: "方式一 · 零服务器", target: "#methods", method: "github", img: "assets/showcase-sand-1.jpg" },
-    { title: "飞书妙搭", sub: "方式二 · 国内秒开", target: "#methods", method: "feishu", bg: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #38BDF8 100%)" },
-    { title: "Cloudflare Pages", sub: "方式三 · 免费不限流", target: "#methods", method: "cloudflare", bg: "linear-gradient(135deg, #0F172A 0%, #065F46 55%, #34D399 100%)" },
-    { title: "D1 数据库 & Token", sub: "进阶 · 免费后端", target: "#d1-token", bg: "linear-gradient(135deg, #1E1B4B 0%, #4338CA 60%, #818CF8 100%)" },
-    { title: "30 秒上线体检", sub: "准备 · 相对路径", target: "#prep", bg: "linear-gradient(135deg, #18181B 0%, #0D9373 100%)" },
-    { title: "404 报错排查", sub: "验收 · 手机端实测", target: "#trouble", bg: "linear-gradient(135deg, #27272A 0%, #B45309 65%, #FBBF24 100%)" },
-    { title: "AI 万能提问模板", sub: "效率 · 一键复制", target: "#maintain", bg: "linear-gradient(135deg, #0F172A 0%, #334155 60%, #94A3B8 100%)" },
-    { title: "Pages 设置直达", sub: "GitHub · 一键开启", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", bg: "linear-gradient(135deg, #064E3B 0%, #10B981 100%)" }
+  const viewport = document.getElementById("cylViewport");
+  const stage = document.getElementById("cylStage");
+  const gallery = document.getElementById("showcase");
+  const motionButton = document.getElementById("galleryMotion");
+  const caption = document.getElementById("galleryCaption");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const items = [
+    ["选择发布分支", "GitHub Pages", "step-select-pages.jpg", "#methods", "github"],
+    ["选择部署仓库", "Cloudflare Pages", "step-select-repo.jpg", "#methods", "cloudflare"],
+    ["创建数据库", "Cloudflare D1", "new-cf-d1-create-form-detail.png", "#d1-token"],
+    ["部署成功", "Cloudflare Pages", "step-deploy-success.jpg", "#methods", "cloudflare"],
+    ["查看访问域名", "Cloudflare Pages", "step-find-domain.jpg", "#methods", "cloudflare"]
   ];
-
-  // Build cylinder cards (220x220, gap=25, radius from circumference)
-  const cardW = 220, gap = 25, count = CYL_ITEMS.length;
-  const radius = Math.round(((cardW + gap) * count) / (2 * Math.PI));
-  const cylCards = CYL_ITEMS.map((item, idx) => {
-    const el = document.createElement("div");
-    el.className = "cyl-card";
-    const art = item.img
-      ? `<img class="cyl-card-art" src="${item.img}" alt="${item.title}" style="object-fit:cover;">`
-      : `<div class="cyl-card-art" style="background:${item.bg};">
-           <svg viewBox="0 0 220 220" width="220" height="220" style="opacity:.45">
-             <circle cx="110" cy="95" r="56" fill="none" stroke="#fff" stroke-width="1"/>
-             <circle cx="110" cy="95" r="32" fill="rgba(255,255,255,0.12)"/>
-             <line x1="20" y1="150" x2="200" y2="150" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-           </svg>
-         </div>`;
-    el.innerHTML = `${art}<div class="cyl-card-shade"></div>
-      <div class="cyl-card-info">
-        <span class="cyl-card-sub">${item.sub}</span>
-        <span class="cyl-card-title">${item.title} ↗</span>
-      </div>`;
-    el.addEventListener("click", () => {
-      if (cylDragMoved) return;
-      if (item.url) {
-        window.open(item.url, "_blank", "noopener,noreferrer");
-      } else if (item.target) {
-        if (item.method) switchMethod(item.method);
-        document.querySelector(item.target)?.scrollIntoView({ behavior: "smooth" });
+  const anglePerCard = 360 / items.length;
+  const cards = items.map(([title, platform, image, target, method]) => {
+    const link = document.createElement("a");
+    link.className = "cyl-card";
+    link.href = target;
+    link.innerHTML = `<img src="assets/${image}" alt="" loading="lazy" draggable="false">
+      <div class="cyl-card-info"><small>${platform}</small><strong>${title} ↗</strong></div>`;
+    link.addEventListener("click", event => {
+      if (dragged) {
+        event.preventDefault();
+        return;
       }
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input"));
+      if (method) switchMethod(method);
     });
-    cylStage.appendChild(el);
-    return { el, shade: el.querySelector(".cyl-card-shade"), baseAngle: (idx * 360) / count };
+    stage.append(link);
+    return link;
   });
 
-  // Sand particles
-  const ctx = sandCanvas.getContext("2d");
-  let grains = [], sandW = 0, sandH = 0;
-  function initSand() {
-    sandW = sandCanvas.width = showcase.clientWidth;
-    sandH = sandCanvas.height = showcase.clientHeight;
-    const num = Math.min(180, Math.floor((sandW * sandH) / 4800));
-    grains = Array.from({ length: num }, () => ({
-      x: Math.random() * sandW,
-      y: Math.random() * sandH,
-      r: 0.7 + Math.random() * 1.5,
-      vx: 0.25 + Math.random() * 0.55,
-      vy: (Math.random() - 0.5) * 0.2,
-      a: 0.25 + Math.random() * 0.65,
-      phase: Math.random() * Math.PI * 2
-    }));
-  }
+  let angle = 0;
+  let destination = null;
+  let activeIndex = -1;
+  let playing = !reducedMotion.matches;
+  let visible = false;
+  let frame = 0;
+  let lastTime = 0;
+  let gesture = null;
+  let dragged = false;
 
-  let rotAngle = 0, vel = 0, paused = false, cylDragging = false, cylDragMoved = false, cylStartX = 0;
-  let showcaseVisible = false, animId = null, lastTs = performance.now();
-
-  function renderCylinder() {
-    cylCards.forEach(c => {
-      const a = (c.baseAngle + rotAngle) % 360;
-      const rad = (a * Math.PI) / 180;
-      const depth = (1 - Math.cos(rad)) * 0.5; // 0 = front, 1 = back
-      c.el.style.transform = `rotateX(-5deg) rotateY(${a.toFixed(2)}deg) translateZ(${radius}px)`;
-      c.shade.style.setProperty("--depth-fade", (depth * 0.55).toFixed(3));
-      c.el.style.zIndex = Math.round((1 - depth) * 100);
+  function drawGallery() {
+    const radius = Math.min(265, viewport.clientWidth * 0.36);
+    const nearest = Math.round(angle / anglePerCard);
+    const index = ((-nearest % cards.length) + cards.length) % cards.length;
+    cards.forEach((card, position) => {
+      const degrees = position * anglePerCard + angle;
+      const depth = (1 + Math.cos(degrees * Math.PI / 180)) / 2;
+      card.style.transform = `rotateY(${degrees}deg) translateZ(${radius}px)`;
+      card.style.opacity = 0.35 + depth * 0.65;
+      card.tabIndex = index === position ? 0 : -1;
     });
+    if (index !== activeIndex) {
+      activeIndex = index;
+      caption.textContent = `${index + 1} / ${items.length} · ${items[index][1]} · ${items[index][0]}`;
+    }
   }
 
-  function animateShowcase(now) {
-    if (!showcaseVisible) { animId = null; return; }
-    const dt = Math.min(0.05, (now - lastTs) / 1000);
-    lastTs = now;
-
-    // Update fine white sand
-    ctx.clearRect(0, 0, sandW, sandH);
-    for (const g of grains) {
-      g.phase += dt * 1.4;
-      g.x += g.vx + Math.sin(g.phase) * 0.18;
-      g.y += g.vy + Math.cos(g.phase * 0.8) * 0.15;
-      if (g.x > sandW + 4) g.x = -4;
-      if (g.y < -4) g.y = sandH + 4;
-      if (g.y > sandH + 4) g.y = -4;
-      ctx.fillStyle = `rgba(255, 255, 255, ${g.a})`;
-      ctx.beginPath();
-      ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-      ctx.fill();
+  function animateGallery(now) {
+    frame = 0;
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+    lastTime = now;
+    if (destination !== null) {
+      const distance = destination - angle;
+      if (Math.abs(distance) < 0.2 || reducedMotion.matches) {
+        angle = destination;
+        destination = null;
+      } else {
+        angle += distance * (1 - Math.exp(-dt * 12));
+      }
+    } else if (playing && !gesture && !viewport.matches(":hover, :focus-within")) {
+      angle -= 14 * dt;
     }
-
-    // Update 3D cylinder drift + momentum
-    if (!cylDragging) {
-      if (!paused) rotAngle -= 14 * dt;
-      rotAngle += vel;
-      vel *= 0.94;
-    }
-    renderCylinder();
-    animId = requestAnimationFrame(animateShowcase);
+    drawGallery();
+    if (visible && (playing || destination !== null)) requestGalleryFrame();
   }
 
-  cylViewport.addEventListener("pointerenter", () => { paused = true; });
-  cylViewport.addEventListener("pointerleave", () => { paused = false; });
-  cylViewport.addEventListener("pointerdown", e => {
-    cylDragging = true; cylDragMoved = false; cylStartX = e.clientX; vel = 0;
-    cylViewport.classList.add("is-dragging");
-  });
-  window.addEventListener("pointermove", e => {
-    if (!cylDragging) return;
-    const dx = e.clientX - cylStartX;
-    if (Math.abs(dx) > 4) cylDragMoved = true;
-    vel = dx * 0.22;
-    rotAngle += vel;
-    cylStartX = e.clientX;
-  });
-  window.addEventListener("pointerup", () => {
-    if (!cylDragging) return;
-    cylDragging = false;
-    cylViewport.classList.remove("is-dragging");
+  function requestGalleryFrame() {
+    if (!frame) frame = requestAnimationFrame(animateGallery);
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    motionButton.textContent = playing ? "暂停" : "播放";
+    if (playing) requestGalleryFrame();
+  }
+
+  function selectCard(direction) {
+    setPlaying(false);
+    const current = destination ?? angle;
+    destination = (Math.round(current / anglePerCard) - direction) * anglePerCard;
+    requestGalleryFrame();
+  }
+
+  document.getElementById("galleryPrev").addEventListener("click", () => selectCard(-1));
+  document.getElementById("galleryNext").addEventListener("click", () => selectCard(1));
+  motionButton.addEventListener("click", () => setPlaying(!playing));
+  reducedMotion.addEventListener("change", event => setPlaying(!event.matches));
+  gallery.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    if (stage.contains(document.activeElement)) motionButton.focus();
+    selectCard(event.key === "ArrowRight" ? 1 : -1);
   });
 
-  const obs = new IntersectionObserver(entries => {
-    showcaseVisible = entries[0].isIntersecting;
-    if (showcaseVisible && !animId) {
-      lastTs = performance.now();
-      animId = requestAnimationFrame(animateShowcase);
+  viewport.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    destination = null;
+    dragged = false;
+    gesture = { id: event.pointerId, x: event.clientX, angle };
+  });
+  window.addEventListener("pointermove", event => {
+    if (gesture?.id !== event.pointerId) return;
+    const distance = event.clientX - gesture.x;
+    if (!dragged && Math.abs(distance) < 8) return;
+    dragged = true;
+    viewport.classList.add("is-dragging");
+    angle = gesture.angle + distance * 0.35;
+    drawGallery();
+  });
+  function endDrag(event) {
+    if (gesture?.id !== event.pointerId) return;
+    gesture = null;
+    viewport.classList.remove("is-dragging");
+    if (dragged) {
+      selectCard(0);
+      setTimeout(() => { dragged = false; }, 0);
     }
-  }, { threshold: 0.05 });
-  obs.observe(showcase);
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
 
-  window.addEventListener("resize", initSand);
-  initSand();
-  renderCylinder();
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    lastTime = 0;
+    if (visible) requestGalleryFrame();
+  }).observe(gallery);
+  new ResizeObserver(drawGallery).observe(viewport);
+  setPlaying(playing);
+  drawGallery();
+
+  // Dynamic sections can move after the browser's initial fragment scroll.
+  if (location.hash === "#maintain") {
+    requestAnimationFrame(() => document.getElementById("maintain").scrollIntoView({ behavior: "instant" }));
+  }
 })();
