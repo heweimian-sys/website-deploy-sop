@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站部署上线 SOP · 3D 书架图文手册（V13.3）</title>
-<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，3D 书架交互视觉，每课附真实截图与直达网址。">
-<link rel="stylesheet" href="styles.css?v=13.3">
+<title>网站部署上线 SOP · 3D 书架图文手册（V14.0）</title>
+<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，一键直达教程、真实截图与每课可分享链接。">
+<link rel="stylesheet" href="styles.css?v=14.0">
 </head>
 <body>
 
@@ -17,8 +17,14 @@
     <span class="logo-cn">网站部署上线 SOP</span>
     <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
   </a>
-  <div class="topbar-right lbl">V13.3 · 暖白纸张书架版</div>
+  <div class="topbar-right lbl">V14.0 · 暖白纸张书架版</div>
 </header>
+
+<div class="entry-bar" aria-label="新手按现状一键直达">
+  <button class="entry-pill" type="button" data-entry="feishu">我只有一个想法 → <strong>飞书妙搭</strong></button>
+  <button class="entry-pill" type="button" data-entry="ghpages">我已经有网页文件 → <strong>GitHub Pages</strong></button>
+  <button class="entry-pill" type="button" data-entry="cfpages">我已有代码仓库 → <strong>Cloudflare Pages</strong></button>
+</div>
 
 <div class="tabs-wrap">
   <nav class="tabs" aria-label="教程分类">
@@ -67,7 +73,7 @@
       <span class="logo-cn">网站部署上线 SOP</span>
       <span class="logo-en">STEP-BY-STEP GUIDE</span>
     </div>
-    <div></div>
+    <button class="box lbl" id="copyLessonLinkBtn" type="button" style="justify-self:end;">复制本课链接</button>
   </div>
   <div class="detail-grid">
     <div class="detail-left">
@@ -109,6 +115,6 @@
   </div>
 </div>
 
-<script src="app.js?v=13.3"></script>
+<script src="app.js?v=14.0"></script>
 </body>
 </html>

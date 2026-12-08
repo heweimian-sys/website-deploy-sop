@@ -9,12 +9,12 @@
   --vermilion: #C8432B;
   --rule: rgba(20, 20, 20, .88);
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --H: min(43vh, 29vw);
+  --H: min(39vh, 27vw);
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
 }
 @media (max-width: 767px) {
-  :root { --H: min(54vw, 35svh); }
+  :root { --H: min(48vw, 30svh); }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,11 +82,44 @@ html, body {
   padding-left: .3em;
 }
 
+/* Quick 3-Path Entry Bar (above tabs) */
+.entry-bar {
+  position: fixed;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: min(94vw, 820px);
+}
+.entry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
+}
+.entry-pill strong { font-weight: 700; color: var(--cobalt); }
+.entry-pill:hover {
+  background: var(--cobalt);
+  color: #fff;
+  border-color: var(--cobalt);
+}
+.entry-pill:hover strong { color: #fff; }
+
 /* Category tabs */
 .tabs-wrap {
   position: fixed;
   left: 50%;
-  top: calc(50% - var(--H) / 2 - 80px);
+  top: calc(50% - var(--H) / 2 - 74px);
   transform: translateX(-50%);
   z-index: 20;
   max-width: 94vw;
@@ -430,11 +463,13 @@ html, body {
 .lightbox-media img, .lightbox-media svg { display: block; width: 100%; height: auto; }
 
 @media (max-width: 767px) {
-  .topbar { height: 60px; padding: 0 16px; }
+  .topbar { height: 54px; padding: 0 14px; }
   .topbar-right { display: none; }
   .logo-cn { font-size: 16px; }
   .logo-en { font-size: 7.5px; }
-  .tabs-wrap { top: calc(50% - var(--H) / 2 - 64px); }
+  .entry-bar { top: 56px; gap: 5px; }
+  .entry-pill { padding: 4px 8px; font-size: 10.5px; }
+  .tabs-wrap { top: calc(50% - var(--H) / 2 - 58px); }
   .tab { padding: 0 8px; font-size: 10px; }
   .cap-title { font-size: 20px; }
   .arrow-btn { width: 34px; height: 34px; }

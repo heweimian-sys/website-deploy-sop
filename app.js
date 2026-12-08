@@ -93,14 +93,14 @@
       accent: "#1F3FB0",
       syn: "把做好的网页发到网上，根本不用花钱买服务器！目前最实用、完全免费的上线方式有 3 种，按“谁来看”和“有没有代理”挑一种就行：",
       links: [
-        { label: "去 GitHub 登录", url: "https://github.com/login", primary: true },
-        { label: "去飞书官网", url: "https://www.feishu.cn/" },
-        { label: "去 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+        { label: "打开 GitHub 官网", url: "https://github.com/", primary: true },
+        { label: "打开飞书妙搭平台", url: "https://miaoda.feishu.cn/" },
+        { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
       steps: [
-        { title: "方式一：GitHub Pages（最推荐，纯静态网页首选）", desc: "如果网页是 AI 写的 HTML 页面（无复杂数据库），代码放在 GitHub 上打开开关即可免费生成 <code>https://用户名.github.io/仓库名/</code>。", linkText: "直达：GitHub 新建仓库 →", linkUrl: "https://github.com/new" },
-        { title: "方式二：飞书妙搭（国内免翻墙秒开首选）", desc: "如果网页主要给国内同事、客户或学员看，或者觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。", linkText: "直达：飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "方式三：Cloudflare Pages（带数据库/海外访问首选）", desc: "免费且不限流量，还支持 D1 数据库。部分国内网络下后台或网页受限时，直接改用方式一或方式二即可。", linkText: "直达：Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
+        { title: "方式一：GitHub Pages（已经有 HTML 网页文件首选）", desc: "如果网页是 AI 写的纯静态 HTML 页面（无数据库），把文件上传到公开仓库并打开 Pages 开关，即可生成 <code>https://用户名.github.io/仓库名/</code>。", linkText: "新建 GitHub 仓库 →", linkUrl: "https://github.com/new" },
+        { title: "方式二：飞书妙搭（只有一个想法、希望国内快速打开首选）", desc: "如果还没有现成代码，或主要给国内同事、客户看，直接用「飞书妙搭」输入需求生成页面并发布，无需装 Git。", linkText: "打开飞书妙搭平台 →", linkUrl: "https://miaoda.feishu.cn/" },
+        { title: "方式三：Cloudflare Pages（已有代码仓库且需免费后端/不限流）", desc: "免费且不限流量，支持 D1 数据库。部分国内网络下控制台或访问可能受限，若打不开可改用方式一或方式二。", linkText: "打开 Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
       ],
       prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？",
       credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
@@ -113,13 +113,13 @@
       accent: "#C8432B",
       syn: "很多新手明明每一步都点对了，最后却打不开页面，90% 是因为没分清哪些网站需要开代理（翻墙软件）、哪些不用。",
       links: [
-        { label: "打开 GitHub 测试连通", url: "https://github.com/", primary: true },
-        { label: "生成 GitHub 推送密钥", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
+        { label: "打开 GitHub 官网", url: "https://github.com/", primary: true },
+        { label: "打开飞书妙搭平台", url: "https://miaoda.feishu.cn/" }
       ],
       steps: [
-        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台或用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理就会通畅。", linkText: "直达：生成 GitHub 推送 Token →", linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" },
-        { title: "使用「飞书妙搭」时：完全不用开代理", desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。", linkText: "直达：飞书官网 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "别人访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。" }
+        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台或用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理会更稳定；如果只用网页拖拽上传，一般直连或开代理均可。" },
+        { title: "使用「飞书妙搭」时：无需代理", desc: "飞书妙搭是国内平台，登录、搭建与发布都不需要代理。", linkText: "打开飞书妙搭平台 →", linkUrl: "https://miaoda.feishu.cn/" },
+        { title: "访客访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭由目标读者按你设置的权限直接打开。" }
       ],
       prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。",
       credit: "第 2 课 · 先分清网络，少走一半弯路"
@@ -145,22 +145,24 @@
     },
     {
       id: "ghpages", cat: "github", num: "04",
-      title: "方式一：GitHub Pages 手把手上线（附标注图）",
+      title: "方式一：GitHub Pages 完整上线路线（附标注图）",
       sub: "METHOD 01 / 04 · GITHUB PAGES",
-      meta: "第 4 课 · 最推荐 · 免费 · 按图点击 4 步上线",
+      meta: "第 4 课 · 上传文件 → 开启 Pages → 复制网址 → 验收",
       accent: "#1F3FB0",
-      syn: "最简单、零第三方账号的上线方法。代码推到 GitHub 仓库后，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
+      syn: "完整闭环路线：把网页文件传到公开仓库 → 开启 Pages → 拿到正式网址 → 无痕窗口验收。跟着下面 4 步点哪里、填什么，做完就能发给别人访问。",
       links: [
-        { label: "直达 Pages 设置页", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site", primary: true },
-        { label: "查看发布进度 (Actions)", url: "https://docs.github.com/zh/actions" },
-        { label: "看已上线的效果", url: "https://pages.github.com/" }
+        { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
+        { label: "查看 Pages 官方文档", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
+        { label: "查看 Actions 官方文档", url: "https://docs.github.com/zh/actions" }
       ],
       steps: [
-        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入仓库后按示意图红蓝圆圈顺序操作：① 点顶部 <code>Settings</code>；② 左侧菜单点 <code>Pages</code>；③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "直达 Pages 设置页 →", linkUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
-        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后等 1~2 分钟<strong>刷新当前网页</strong>，页面顶部会出现绿色提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可访问（点击可放大）", linkText: "查看本教程已上线网站 →", linkUrl: "https://pages.github.com/" }
+        { title: "第 1 步：上传 index.html 和图片资源到公开仓库", desc: "点上方「新建 GitHub 仓库」，填个仓库名并选 <code>Public</code>（公开）。创建后点击页面里的 <code>uploading an existing file</code>，把本地 <code>index.html</code> 和 <code>assets</code> 拖进去，点底部绿色按钮 <code>Commit changes</code>。", linkText: "打开新建 GitHub 仓库页 →", linkUrl: "https://github.com/new" },
+        { title: "第 2 步：进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库主页顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 保持 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "查看 Pages 官方文档 →", linkUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
+        { title: "第 3 步：等 1~2 分钟刷新，看到绿色提示条即成功", desc: "刷新当前 Pages 设置页，顶部出现 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 就说明上线成功，点击 <code>Visit site</code> 复制正式网址。", svg: UI_MOCK.ghLive, caption: "标注图：看到 Your site is live at... 即为上线成功（点击可放大）" },
+        { title: "第 4 步：用浏览器无痕窗口 + 手机打开验收", desc: "把正式网址放到浏览器无痕窗口和手机浏览器里打开，确认不用登录也能看、图片没裂、手机不横向晃动。" }
       ],
-      prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
-      credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
+      prompt: "我已经把代码放到 GitHub 仓库【填仓库地址】，请先帮我检查根目录是否有小写的 index.html、图片是否为相对路径，并告诉我 Settings → Pages 的 Branch 应该选哪一项（先说明再操作）。",
+      credit: "第 4 课 · 方式一：从上传到验收完整闭环"
     },
     {
       id: "actions", cat: "github", num: "05",
@@ -188,14 +190,13 @@
       accent: "#1F3FB0",
       syn: "不想折腾 GitHub 账号和代理，或者网站主要给国内团队和客户看，用「飞书妙搭」最省心，国内任何网络打开都是秒开。",
       links: [
-        { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
-        { label: "飞书妙搭官方图文教程", url: "https://www.feishu.cn/content/article/7592171136612306139" },
-        { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
+        { label: "打开飞书妙搭平台", url: "https://miaoda.feishu.cn/", primary: true },
+        { label: "查看飞书官方图文教程", url: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       steps: [
-        { title: "第 1 步：创建应用——输入需求、选择搭建模式", desc: "登录飞书进入「飞书妙搭」，输入你想搭建的网页需求并选择搭建模式，AI 会自动帮你生成页面。", img: "assets/feishu-step1-create.png", caption: "真实截图 1：创建应用——输入需求、选择搭建模式（点击可放大）", linkText: "直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "第 2 步：预览成品效果（支持桌面与手机端）", desc: "生成后可以直接预览网页效果（如图为团建活动网页示例），不满意可以继续让妙搭微调文案或排版。", img: "assets/feishu-step2-preview.png", caption: "真实截图 2：成品效果预览——团建活动网页示例（点击可放大）" },
-        { title: "第 3 步：点击「发布应用」，获取访问链接", desc: "预览确认无误后点击右上角「发布」，在发布面板中设置可见范围并复制生成的访问链接，发给所有人即可秒开，无需翻墙。", img: "assets/feishu-step3-publish.png", caption: "真实截图 3：发布应用——查看发布面板和访问链接（点击可放大）", linkText: "查看飞书官方完整图文教程 →", linkUrl: "https://www.feishu.cn/content/article/7592171136612306139" }
+        { title: "第 1 步：创建应用——输入需求、选择搭建模式", desc: "打开「飞书妙搭」并登录，输入你想搭建的网页需求并选择搭建模式，AI 会自动帮你生成页面。", img: "assets/feishu-step1-create.png", caption: "真实截图 1：创建应用——输入需求、选择搭建模式（点击可放大）", linkText: "打开飞书妙搭平台 →", linkUrl: "https://miaoda.feishu.cn/" },
+        { title: "第 2 步：预览成品效果（桌面与手机端）", desc: "生成后可以直接预览网页效果（如图为团建活动网页示例），重点检查手机端排版和按钮文字是否正确。", img: "assets/feishu-step2-preview.png", caption: "真实截图 2：成品效果预览——团建活动网页示例（点击可放大）" },
+        { title: "第 3 步：点击「发布应用」，先确认可见范围再试开验收", desc: "点击右上角「发布」，在发布面板中<strong>先确认可见范围</strong>（公开访问 vs 仅组织内可见），复制访问链接后，请目标读者或用未登录窗口试开一次确认权限无误。", img: "assets/feishu-step3-publish.png", caption: "真实截图 3：发布应用——查看发布面板和访问链接（点击可放大）", linkText: "查看飞书官方完整图文教程 →", linkUrl: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
       credit: "第 6 课 · 方式二：国内直连最稳定的方案"
@@ -209,7 +210,7 @@
       syn: "Cloudflare Pages 免费不限流量，下面每一步都附带真实后台截图，跟着红框点就行（部分网络下登录后台建议开代理）。",
       links: [
         { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
-        { label: "Cloudflare Pages 文档", url: "https://developers.cloudflare.com/pages/" }
+        { label: "查看构建配置文档", url: "https://developers.cloudflare.com/pages/configuration/build-configuration/" }
       ],
       steps: [
         { title: "第 1 步：点击右上角头像图标", desc: "登录 Cloudflare 后点击右上角头像，找到 <code>Language</code>。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单（点击可放大）" },
@@ -217,8 +218,8 @@
         { title: "第 3 步：左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口（点击可放大）" },
         { title: "第 4 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：右上角「创建应用程序」按钮位置（点击可放大）" },
         { title: "第 5 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」（点击可放大）" },
-        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权并选中你的 GitHub 仓库，构建配置不会填就问 AI，点「保存并部署」生成 <code>xxx.pages.dev</code>。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库（点击可放大）" },
-        { title: "第 7 步：查看部署列表与正式网址", desc: "部署完成后在「部署」列表可以看到绿色成功状态和你的正式访问地址。", img: "assets/new-cf-pages-deployments-list.png", caption: "真实截图 7：Pages 部署记录与状态列表（点击可放大）" }
+        { title: "第 6 步：导入 Git 仓库并填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型对照填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite / React / Vue 项目</strong>：构建命令填 <code>npm run build</code>，输出目录填 <code>dist</code>", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库（点击可放大）", linkText: "查看 Cloudflare 构建配置文档 →", linkUrl: "https://developers.cloudflare.com/pages/configuration/build-configuration/" },
+        { title: "第 7 步：查看部署列表与正式网址并验收", desc: "点击「保存并部署」后，在「部署」列表看到绿色成功状态即可复制 <code>https://xxx.pages.dev</code> 正式地址，用无痕窗口和手机试开验收。", img: "assets/new-cf-pages-deployments-list.png", caption: "真实截图 7：Pages 部署记录与状态列表（点击可放大）" }
       ],
       prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
       credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
@@ -297,7 +298,7 @@
         { title: "技巧 1：一次给齐 3 样东西", desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 能一次性搞定。" },
         { title: "技巧 2：明确让 AI 帮你推送到 GitHub", desc: "在最后加上“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。" }
       ],
-      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。",
+      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个按钮】\n\n请先帮我修改并给出本地预览效果，说明改了哪些文件，等我确认后再提交并推送到 main 分支。",
       credit: "第 11 课 · 模板在手，改版不求人"
     },
     {
@@ -559,18 +560,55 @@
       b.addEventListener("click", () => {
         const nextIdx = Number(b.dataset.idx);
         moveTo(nextIdx);
-        renderDetailContent(nextIdx);
-        detail.scrollTop = 0;
+        openDetail(nextIdx);
       });
     });
   }
 
-  function openDetail(idx = active) {
+  function openDetail(idx = active, updateHash = true) {
     renderDetailContent(idx);
     detail.scrollTop = 0;
     detail.classList.add("is-open");
+    if (updateHash && MODULES[idx]) {
+      history.replaceState(null, "", "#" + MODULES[idx].id);
+    }
   }
-  function closeDetail() { detail.classList.remove("is-open"); }
+  function closeDetail() {
+    detail.classList.remove("is-open");
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  document.querySelectorAll("[data-entry]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = MODULES.findIndex(m => m.id === btn.dataset.entry);
+      if (idx >= 0) {
+        s = idx; T = idx;
+        renderShelf();
+        openDetail(idx);
+      }
+    });
+  });
+
+  document.getElementById("copyLessonLinkBtn").addEventListener("click", () => {
+    const id = MODULES[active]?.id || "";
+    const url = location.origin + location.pathname + (id ? "#" + id : "");
+    navigator.clipboard?.writeText(url);
+    const btn = document.getElementById("copyLessonLinkBtn");
+    btn.textContent = "已复制链接 ✓";
+    setTimeout(() => { btn.textContent = "复制本课链接"; }, 1400);
+  });
+
+  function openFromHash() {
+    const id = location.hash.replace(/^#/, "");
+    if (!id) return;
+    const idx = MODULES.findIndex(m => m.id === id);
+    if (idx >= 0) {
+      s = idx; T = idx;
+      renderShelf();
+      openDetail(idx, false);
+    }
+  }
+  window.addEventListener("hashchange", openFromHash);
 
   document.getElementById("closeBtn").addEventListener("click", closeDetail);
   document.getElementById("copyBtn").addEventListener("click", () => {
@@ -596,4 +634,5 @@
 
   window.addEventListener("resize", measure);
   measure();
+  openFromHash();
 })();
