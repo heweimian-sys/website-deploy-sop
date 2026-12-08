@@ -86,7 +86,7 @@
 
   const MODULES = [
     {
-      id: "overview", cat: "prep", num: "01",
+      id: "overview", shortTitle: "选型指南", coverDesc: "3 种免费方式怎么选", cat: "prep", num: "01",
       title: "新手先看：3 种免费上线方式怎么选？",
       sub: "OVERVIEW / 01 · 新手选型",
       meta: "第 1 课 · 完全零基础 · 30 秒看懂选哪一种",
@@ -106,7 +106,7 @@
       credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
     },
     {
-      id: "network", cat: "prep", num: "02",
+      id: "network", shortTitle: "网络代理", coverDesc: "分清何时开代理", cat: "prep", num: "02",
       title: "网络环境说明：什么时候要开代理？",
       sub: "NETWORK / 02 · 国内访问与代理",
       meta: "第 2 课 · 避开“打不开”的坑",
@@ -125,7 +125,7 @@
       credit: "第 2 课 · 先分清网络，少走一半弯路"
     },
     {
-      id: "prep", cat: "prep", num: "03",
+      id: "prep", shortTitle: "上线体检", coverDesc: "首页与相对路径检查", cat: "prep", num: "03",
       title: "上线前 30 秒体检：别让首页变 404 或裂图",
       sub: "CHECKLIST / 03 · 上线前准备",
       meta: "第 3 课 · 检查 index.html 与图片路径",
@@ -144,7 +144,7 @@
       credit: "第 3 课 · 体检做完，上线一次性成功"
     },
     {
-      id: "ghpages", cat: "github", num: "04",
+      id: "ghpages", shortTitle: "GitHub 上线", coverDesc: "从网页文件到公开网址", cat: "github", num: "04",
       title: "方式一：GitHub Pages 完整上线路线（附标注图）",
       sub: "METHOD 01 / 04 · GITHUB PAGES",
       meta: "第 4 课 · 上传文件 → 开启 Pages → 复制网址 → 验收",
@@ -156,16 +156,16 @@
         { label: "查看 Actions 官方文档", url: "https://docs.github.com/zh/actions" }
       ],
       steps: [
-        { title: "第 1 步：上传 index.html 和图片资源到公开仓库", desc: "点上方「新建 GitHub 仓库」，填个仓库名并选 <code>Public</code>（公开）。创建后点击页面里的 <code>uploading an existing file</code>，把本地 <code>index.html</code> 和 <code>assets</code> 拖进去，点底部绿色按钮 <code>Commit changes</code>。", linkText: "打开新建 GitHub 仓库页 →", linkUrl: "https://github.com/new" },
-        { title: "第 2 步：进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库主页顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 保持 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "查看 Pages 官方文档 →", linkUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
-        { title: "第 3 步：等 1~2 分钟刷新，看到绿色提示条即成功", desc: "刷新当前 Pages 设置页，顶部出现 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 就说明上线成功，点击 <code>Visit site</code> 复制正式网址。", svg: UI_MOCK.ghLive, caption: "标注图：看到 Your site is live at... 即为上线成功（点击可放大）" },
+        { title: "第 1 步：上传 index.html 和图片资源到公开仓库", desc: "点上方「新建 GitHub 仓库」，填个仓库名并选 <code>Public</code>（公开）。创建后点击页面里的 <code>uploading an existing file</code>，把本地 <code>index.html</code> 和 <code>assets</code> 拖进去，点底部绿色按钮 <code>Commit changes</code>。", done: "在仓库文件列表里能看到 index.html。", linkText: "打开新建 GitHub 仓库页 →", linkUrl: "https://github.com/new" },
+        { title: "第 2 步：进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库主页顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 保持 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", done: "Branch 显示 main 且页面提示已保存。", linkText: "查看 Pages 官方文档 →", linkUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
+        { title: "第 3 步：等 1~2 分钟刷新，看到绿色提示条即成功", desc: "刷新当前 Pages 设置页，顶部出现 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 就说明上线成功，点击 <code>Visit site</code> 复制正式网址。", svg: UI_MOCK.ghLive, done: "出现 Your site is live at... 绿色提示条且 Visit site 可打开。", caption: "标注图：看到 Your site is live at... 即为上线成功（点击可放大）" },
         { title: "第 4 步：用浏览器无痕窗口 + 手机打开验收", desc: "把正式网址放到浏览器无痕窗口和手机浏览器里打开，确认不用登录也能看、图片没裂、手机不横向晃动。" }
       ],
       prompt: "我已经把代码放到 GitHub 仓库【填仓库地址】，请先帮我检查根目录是否有小写的 index.html、图片是否为相对路径，并告诉我 Settings → Pages 的 Branch 应该选哪一项（先说明再操作）。",
       credit: "第 4 课 · 方式一：从上传到验收完整闭环"
     },
     {
-      id: "actions", cat: "github", num: "05",
+      id: "actions", shortTitle: "框架构建", coverDesc: "React / Vue 自动打包", cat: "github", num: "05",
       title: "进阶：如果是 React / Vue / Vite 项目怎么办？",
       sub: "GITHUB ACTIONS / 05 · 框架自动构建",
       meta: "第 5 课 · 方式一进阶 · 交给 AI 配工作流",
@@ -183,26 +183,26 @@
       credit: "第 5 课 · 框架项目全自动打包发布"
     },
     {
-      id: "feishu", cat: "feishu", num: "06",
-      title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
+      id: "feishu", shortTitle: "飞书发布", coverDesc: "用想法生成可分享网页", cat: "feishu", num: "06",
+      title: "用飞书妙搭发布网页",
       sub: "METHOD 02 / 06 · 飞书妙搭",
       meta: "第 6 课 · 国内秒开 · 不用装 Git · 附真实截图",
       accent: "#1F3FB0",
-      syn: "不想折腾 GitHub 账号和代理，或者网站主要给国内团队和客户看，用「飞书妙搭」最省心，国内任何网络打开都是秒开。",
+      syn: "准备一个飞书账号和一段网页需求。完成后，你会拿到一个可分享的链接。",
       links: [
         { label: "打开飞书妙搭平台", url: "https://miaoda.feishu.cn/", primary: true },
         { label: "查看飞书官方图文教程", url: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       steps: [
-        { title: "第 1 步：创建应用——输入需求、选择搭建模式", desc: "打开「飞书妙搭」并登录，输入你想搭建的网页需求并选择搭建模式，AI 会自动帮你生成页面。", img: "assets/feishu-step1-create.png", caption: "真实截图 1：创建应用——输入需求、选择搭建模式（点击可放大）", linkText: "打开飞书妙搭平台 →", linkUrl: "https://miaoda.feishu.cn/" },
-        { title: "第 2 步：预览成品效果（桌面与手机端）", desc: "生成后可以直接预览网页效果（如图为团建活动网页示例），重点检查手机端排版和按钮文字是否正确。", img: "assets/feishu-step2-preview.png", caption: "真实截图 2：成品效果预览——团建活动网页示例（点击可放大）" },
-        { title: "第 3 步：点击「发布应用」，先确认可见范围再试开验收", desc: "点击右上角「发布」，在发布面板中<strong>先确认可见范围</strong>（公开访问 vs 仅组织内可见），复制访问链接后，请目标读者或用未登录窗口试开一次确认权限无误。", img: "assets/feishu-step3-publish.png", caption: "真实截图 3：发布应用——查看发布面板和访问链接（点击可放大）", linkText: "查看飞书官方完整图文教程 →", linkUrl: "https://www.feishu.cn/content/article/7592171136612306139" }
+        { title: "描述你要做的网页", desc: "打开飞书妙搭并登录，在输入框写清楚网页给谁看、要展示什么，选择搭建模式后生成。", done: "妙搭生成了可以打开的网页预览。", img: "assets/feishu-step1-create.png", caption: "真实截图 1：输入需求、选择搭建模式（点击可放大）", linkText: "打开飞书妙搭平台 →", linkUrl: "https://miaoda.feishu.cn/" },
+        { title: "预览桌面与手机效果", desc: "检查生成后的页面内容（如图为团建活动网页示例），确认按钮文字和手机端排版无误。", done: "电脑端和手机端页面都显示完整、无错位。", img: "assets/feishu-step2-preview.png", caption: "真实截图 2：成品效果预览（点击可放大）" },
+        { title: "发布并确认权限", desc: "点击右上角「发布」，设置可见范围后复制链接，请一位目标读者打开，确认权限符合预期。", done: "目标读者在对应网络下能正常打开页面。", img: "assets/feishu-step3-publish.png", caption: "真实截图 3：发布面板与访问链接（点击可放大）", linkText: "查看飞书官方图文教程 →", linkUrl: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
       credit: "第 6 课 · 方式二：国内直连最稳定的方案"
     },
     {
-      id: "cfpages", cat: "cf", num: "07",
+      id: "cfpages", shortTitle: "Cloudflare 部署", coverDesc: "免费不限流托管", cat: "cf", num: "07",
       title: "方式三：Cloudflare Pages 图文上线（真实截图）",
       sub: "METHOD 03 / 07 · CLOUDFLARE PAGES",
       meta: "第 7 课 · 免费不限流 · 附真实中文后台截图",
@@ -225,7 +225,7 @@
       credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
     },
     {
-      id: "cfd1", cat: "cf", num: "08",
+      id: "cfd1", shortTitle: "D1 与令牌", coverDesc: "数据库与自动密钥", cat: "cf", num: "08",
       title: "Cloudflare D1 数据库与 API 令牌（真实截图）",
       sub: "BACKEND & TOKEN / 08 · 数据库与密钥",
       meta: "第 8 课 · 方式三进阶 · 仅需要后端时看",
@@ -245,7 +245,7 @@
       credit: "第 8 课 · 纯静态展示网站可跳过本课"
     },
     {
-      id: "verify", cat: "ops", num: "09",
+      id: "verify", shortTitle: "上线验收", coverDesc: "无痕与手机端检查", cat: "ops", num: "09",
       title: "上线后 1 分钟验收：电脑能看 ≠ 手机能看",
       sub: "QA CHECKLIST / 09 · 上线后验收",
       meta: "第 9 课 · 必做检查 · 避免发给别人打不开",
@@ -264,7 +264,7 @@
       credit: "第 9 课 · 手机验证通过再发出去"
     },
     {
-      id: "trouble", cat: "ops", num: "10",
+      id: "trouble", shortTitle: "报错排查", coverDesc: "404 与裂图快速修复", cat: "ops", num: "10",
       title: "遇到 404 或报错怎么办？（4 种常见情况）",
       sub: "TROUBLESHOOT / 10 · 新手排错",
       meta: "第 10 课 · 不要慌 · 不要反复点部署",
@@ -284,7 +284,7 @@
       credit: "第 10 课 · 报错截图发 AI，30 秒定位原因"
     },
     {
-      id: "prompts", cat: "ops", num: "11",
+      id: "prompts", shortTitle: "AI 模板", coverDesc: "先预览再提交的提示词", cat: "ops", num: "11",
       title: "直接复制给 AI 用的万能提问模板",
       sub: "AI PROMPTS / 11 · 复制即用",
       meta: "第 11 课 · 不会写代码也能轻松维护",
@@ -302,7 +302,7 @@
       credit: "第 11 课 · 模板在手，改版不求人"
     },
     {
-      id: "maintain", cat: "ops", num: "12",
+      id: "maintain", shortTitle: "维护回退", coverDesc: "日常改版与安全撤回", cat: "ops", num: "12",
       title: "以后怎么改网站内容？如何退回旧版？",
       sub: "MAINTENANCE / 12 · 更新与回退",
       meta: "第 12 课 · 推送即更新 · 改坏可随时撤回",
@@ -341,14 +341,14 @@
         <div class="face sp">
           <div class="sp-bar"></div>
           <div class="sp-num">${m.num}</div>
-          <div class="sp-title">${m.title}</div>
+          <div class="sp-title">${m.shortTitle}</div>
           <div class="sp-tag">SOP</div>
         </div>
         <div class="face cv">
           <div class="cv-top">
             <div class="cv-mod">MODULE ${m.num}</div>
-            <div class="cv-title">${m.title}</div>
-            <div class="cv-meta">${m.meta}</div>
+            <div class="cv-title">${m.shortTitle}</div>
+            <div class="cv-meta">${m.coverDesc}</div>
           </div>
           <div class="cv-art"><div class="cv-badge">${m.num}</div></div>
           <div class="cv-foot">
@@ -408,8 +408,7 @@
     capTitle.textContent = m.title;
     capSub.textContent = m.sub;
     capYear.textContent = m.meta;
-    capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开本课图文教程 + 截图</button>` +
-      m.links.map(l => `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("");
+    capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开本课</button>`;
     document.getElementById("openCapBtn").addEventListener("click", () => openDetail(active));
     updateTabs(idx);
   }
@@ -543,9 +542,11 @@
         ? `<div class="step-shot" data-cap="${st.caption || st.title}"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></div>`
         : (st.svg ? `<div class="step-shot" data-cap="${st.caption || st.title}">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></div>` : "");
       const stepUrl = st.linkUrl ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>` : "";
+      const doneHtml = st.done ? `<div class="step-done"><span class="done-tag">完成标志</span><span>${st.done}</span></div>` : "";
       return `<div class="step-card">
         <div class="step-head"><div class="step-num">${i + 1}</div><div class="step-title">${st.title}</div></div>
         <div class="step-desc">${st.desc}</div>
+        ${doneHtml}
         ${stepUrl}
         ${media}
       </div>`;
@@ -554,7 +555,7 @@
     document.getElementById("dCredit").textContent = m.credit;
 
     posterNav.innerHTML = MODULES.map((item, i) =>
-      `<li><button class="poster-nav-btn ${i === idx ? "is-cur" : ""}" data-idx="${i}">${item.num} · ${item.title}</button></li>`
+      `<li><button class="poster-nav-btn ${i === idx ? "is-cur" : ""}" data-idx="${i}">${item.num} · ${item.shortTitle}</button></li>`
     ).join("");
     posterNav.querySelectorAll("button").forEach(b => {
       b.addEventListener("click", () => {
