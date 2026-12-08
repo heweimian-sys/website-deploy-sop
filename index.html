@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站部署上线 SOP · 三大免费方案互动手册</title>
-<meta name="description" content="面向新人的 AI 协同网站部署 SOP 互动手册：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费上线方案、直达操作地址与 AI 排错指南。">
+<title>网站部署上线 SOP · 新手图文实战手册</title>
+<meta name="description" content="面向零基础新人的 AI 协同网站部署 SOP：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费上线方案，附真实操作截图、界面标注与直达网址。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
     --vermilion: #C8432B;
     --rule: rgba(20, 20, 20, .9);
     --ease: cubic-bezier(.2, .8, .2, 1);
-    --H: min(46vh, 31vw);
+    --H: min(44vh, 30vw);
     --sans: "Inter Tight", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     --serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
   }
   @media (max-width: 767px) {
-    :root { --H: min(60vw, 40svh); }
+    :root { --H: min(58vw, 38svh); }
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,7 +40,6 @@
     html, body, button, a { cursor: none !important; }
   }
 
-  /* Paper grain */
   .grain {
     position: fixed; inset: 0;
     z-index: 40;
@@ -50,7 +49,6 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
   }
 
-  /* Label system */
   .lbl {
     font-family: var(--sans);
     font-weight: 600;
@@ -109,7 +107,7 @@
   .tabs-wrap {
     position: fixed;
     left: 50%;
-    top: calc(50% - var(--H) / 2 - 86px);
+    top: calc(50% - var(--H) / 2 - 84px);
     transform: translateX(-50%);
     z-index: 20;
     max-width: 94vw;
@@ -147,8 +145,8 @@
   .shelf {
     position: fixed;
     left: 0; right: 0;
-    top: calc(50% - var(--H) / 2 - 40px);
-    height: calc(var(--H) + 80px);
+    top: calc(50% - var(--H) / 2 - 38px);
+    height: calc(var(--H) + 76px);
     perspective: 2200px;
     perspective-origin: 50% 50%;
     touch-action: pan-y;
@@ -196,10 +194,7 @@
     border: 1px solid rgba(20, 20, 20, .88);
     box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
   }
-  .face svg {
-    display: block;
-    width: 100%; height: 100%;
-  }
+  .face svg { display: block; width: 100%; height: 100%; }
 
   /* Play / Open ring */
   .play-ring {
@@ -209,7 +204,7 @@
     border-radius: 50%;
     border: 1px solid var(--cobalt);
     color: var(--cobalt);
-    background: rgba(237, 235, 230, .82);
+    background: rgba(237, 235, 230, .86);
     display: grid;
     place-items: center;
     z-index: 25;
@@ -222,12 +217,12 @@
   .caption {
     position: fixed;
     left: 50%;
-    top: calc(50% + var(--H) / 2 + 26px);
+    top: calc(50% + var(--H) / 2 + 22px);
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     z-index: 20;
     pointer-events: none;
   }
@@ -241,19 +236,16 @@
   .cap-title {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 30px;
+    font-size: 28px;
     line-height: 1.15;
     letter-spacing: -.01em;
     color: var(--ink);
   }
-  .cap-sub {
-    color: var(--cobalt);
-    font-weight: 500;
-  }
+  .cap-sub { color: var(--cobalt); font-weight: 500; }
   .cap-year {
     font-weight: 500;
     font-size: 11px;
-    letter-spacing: .08em;
+    letter-spacing: .06em;
     color: var(--muted);
   }
   .cap-link-bar {
@@ -268,20 +260,21 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 24px;
-    padding: 0 10px;
+    height: 25px;
+    padding: 0 11px;
     border: 1px solid var(--cobalt);
     color: var(--cobalt);
-    background: rgba(244, 242, 237, .85);
+    background: rgba(244, 242, 237, .9);
     text-decoration: none;
     transition: background .25s var(--ease), color .25s var(--ease);
   }
+  .cap-link.solid { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
   .cap-link:hover { background: var(--cobalt); color: #fff; }
 
   /* Arrows */
   .arrow-btn {
     position: fixed;
-    top: calc(50% + var(--H) / 2 + 36px);
+    top: calc(50% + var(--H) / 2 + 34px);
     width: 44px; height: 44px;
     background: transparent;
     border: 0;
@@ -297,7 +290,7 @@
   /* Footer */
   .foot {
     position: fixed;
-    left: 32px; right: 32px; bottom: 24px;
+    left: 32px; right: 32px; bottom: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -364,31 +357,34 @@
     background: var(--sheet);
     visibility: hidden;
     overflow-y: auto;
+    user-select: text;
   }
   .detail-top {
     position: fixed; top: 0; left: 0; right: 0;
-    height: 84px;
+    height: 78px;
     padding: 0 32px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    background: linear-gradient(to bottom, var(--sheet) 75%, rgba(244, 242, 237, 0));
+    background: rgba(244, 242, 237, .94);
+    border-bottom: 1px solid rgba(20, 20, 20, .12);
     z-index: 5;
   }
   .detail-close { justify-self: start; }
   .detail-grid {
     min-height: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4vw;
-    padding: 104px 6vw 56px 7vw;
-    align-items: center;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
+    gap: 48px;
+    padding: 106px 48px 72px;
+    align-items: start;
   }
   .detail-left {
-    max-width: 560px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
   }
   .d-mask { overflow: hidden; }
   .d-line { will-change: transform; }
@@ -396,39 +392,130 @@
   .d-title {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: clamp(32px, 3.8vw, 58px);
-    line-height: 1.08;
+    font-size: clamp(32px, 3.6vw, 52px);
+    line-height: 1.1;
     letter-spacing: -.02em;
   }
   .d-meta { color: var(--muted); }
   .d-syn {
     font-family: var(--serif);
-    font-size: 16.5px;
-    line-height: 1.6;
+    font-size: 17px;
+    line-height: 1.65;
     color: var(--ink);
+    background: var(--paper);
+    padding: 14px 16px;
+    border-left: 3px solid var(--cobalt);
   }
-  .d-steps {
-    list-style: none;
+  .d-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid var(--cobalt);
+    color: var(--cobalt);
+    background: transparent;
+    text-decoration: none;
+    transition: background .25s var(--ease), color .25s var(--ease);
+  }
+  .d-btn:hover, .d-btn.primary { background: var(--cobalt); color: #fff; }
+  .d-btn.primary:hover { background: #163191; }
+
+  /* Illustrated Step Cards */
+  .d-step-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    border-left: 2px solid var(--cobalt);
-    padding-left: 14px;
+    gap: 16px;
   }
-  .d-steps li {
-    font-size: 13.5px;
-    line-height: 1.55;
+  .step-card {
+    background: #fffdf8;
+    border: 1px solid rgba(20, 20, 20, .18);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 15.5px;
+    font-weight: 600;
     color: var(--ink);
   }
-  .d-steps li strong { color: var(--cobalt); font-weight: 600; }
+  .step-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #2b2b2b;
+  }
+  .step-desc code {
+    background: var(--paper);
+    border: 1px solid rgba(20, 20, 20, .16);
+    padding: 1px 6px;
+    font-size: 12.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--cobalt);
+  }
+  .step-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--cobalt);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cobalt);
+    padding-bottom: 1px;
+  }
+  .step-shot {
+    border: 1px solid rgba(20, 20, 20, .2);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .step-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .step-shot svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot-cap {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+    border-top: 1px solid rgba(20, 20, 20, .12);
+    background: var(--sheet);
+  }
+
   .d-prompt {
     background: var(--paper);
     border: 1px solid rgba(20, 20, 20, .25);
     padding: 12px 14px;
-    font-size: 12.5px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--ink);
-    user-select: text;
     white-space: pre-wrap;
   }
   .d-prompt-head {
@@ -439,35 +526,12 @@
     color: var(--muted);
   }
   .d-copy {
-    height: 20px;
-    padding: 0 8px;
+    height: 22px;
+    padding: 0 9px;
     border: 1px solid var(--rule);
-    background: transparent;
+    background: #fffdf8;
     color: var(--ink);
   }
-  .d-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .d-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 38px;
-    padding: 0 16px;
-    border: 1px solid var(--cobalt);
-    color: var(--cobalt);
-    background: transparent;
-    text-decoration: none;
-    transition: background .25s var(--ease), color .25s var(--ease);
-  }
-  .d-btn:hover, .d-btn.primary {
-    background: var(--cobalt);
-    color: #fff;
-  }
-  .d-btn.primary:hover { background: #163191; }
   .d-credit {
     font-family: var(--serif);
     font-style: italic;
@@ -479,10 +543,10 @@
     display: grid;
     place-items: center;
     position: sticky;
-    top: 104px;
+    top: 106px;
   }
   .poster-svg {
-    height: min(76vh, 660px);
+    height: min(74vh, 620px);
     width: auto;
     aspect-ratio: 474 / 900;
     max-width: 100%;
@@ -497,23 +561,21 @@
     .logo-cn { font-size: 16px; }
     .logo-en { font-size: 7.5px; }
     .lbl { font-size: 9px; }
-    .tabs-wrap { top: calc(50% - var(--H) / 2 - 66px); }
+    .tabs-wrap { top: calc(50% - var(--H) / 2 - 64px); }
     .tab { padding: 0 7px; font-size: 9px; }
-    .cap-title { font-size: 22px; }
+    .cap-title { font-size: 21px; }
     .arrow-btn { width: 34px; }
     .arrow-prev { left: 4px; }
     .arrow-next { right: 4px; }
-    .foot { left: 16px; right: 16px; bottom: 14px; }
+    .foot { left: 16px; right: 16px; bottom: 12px; }
     .detail-top { height: 64px; padding: 0 16px; }
     .detail-grid {
       grid-template-columns: 1fr;
-      padding: 80px 20px 40px;
+      padding: 80px 16px 40px;
       gap: 24px;
     }
-    .detail-right { order: -1; position: static; }
-    .poster-svg { height: 42svh; }
-    .d-title { font-size: 32px; }
-    .d-syn { font-size: 15px; }
+    .detail-right { display: none; }
+    .d-title { font-size: 28px; }
   }
 </style>
 </head>
@@ -523,20 +585,20 @@
 
 <header class="topbar">
   <div class="topbar-left">
-    <a class="box lbl" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">REPO / 仓库</a>
+    <a class="box lbl" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GITHUB 仓库 ↗</a>
   </div>
   <a class="logo" href="#top" onclick="return false;">
     <span class="logo-cn">网站部署上线 SOP</span>
     <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
   </a>
-  <div class="topbar-right lbl">GITHUB · 飞书妙搭 · CLOUDFLARE</div>
+  <div class="topbar-right lbl">新手图文指南 · V7.0</div>
 </header>
 
 <div class="tabs-wrap">
   <nav class="tabs" aria-label="教程分类">
     <div class="tab-ind" id="tabInd"></div>
-    <button class="tab lbl" data-cat="all">ALL / 全部</button>
-    <button class="tab lbl" data-cat="prep">准备与网络</button>
+    <button class="tab lbl" data-cat="all">全部教程</button>
+    <button class="tab lbl" data-cat="prep">新手准备</button>
     <button class="tab lbl" data-cat="github">GitHub Pages</button>
     <button class="tab lbl" data-cat="feishu">飞书妙搭</button>
     <button class="tab lbl" data-cat="cf">Cloudflare</button>
@@ -567,11 +629,11 @@
 </button>
 
 <footer class="foot lbl">
-  <span>SOP V6.2 · 三大免费上线方案 · 点击封面或按 ENTER 展开详情</span>
+  <span>点击封面或「打开图文教程」查看每一步截图与直达地址</span>
   <div class="foot-links">
-    <a href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">PAGES 设置</a>
+    <a href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">PAGES 设置 ↗</a>
     <span>/</span>
-    <a href="https://github.com/heweimian-sys/website-deploy-sop/actions" target="_blank" rel="noopener noreferrer">ACTIONS</a>
+    <a href="https://github.com/heweimian-sys/website-deploy-sop/actions" target="_blank" rel="noopener noreferrer">ACTIONS ↗</a>
   </div>
 </footer>
 
@@ -583,10 +645,10 @@
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="detail-top">
-    <button class="box lbl detail-close" id="closeBtn">CLOSE / 关闭</button>
+    <button class="box lbl detail-close" id="closeBtn">CLOSE / 返回书架</button>
     <div class="logo">
       <span class="logo-cn">网站部署上线 SOP</span>
-      <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
+      <span class="logo-en">STEP-BY-STEP GUIDE</span>
     </div>
     <div></div>
   </div>
@@ -596,17 +658,17 @@
       <div class="d-mask"><h1 class="d-line d-title" id="dTitle"></h1></div>
       <div class="d-mask"><div class="d-line d-meta lbl" id="dMeta"></div></div>
       <div class="d-mask"><p class="d-line d-syn" id="dSyn"></p></div>
-      <div class="d-mask"><ul class="d-line d-steps" id="dSteps"></ul></div>
-      <div class="d-mask" id="dPromptWrap">
+      <div class="d-mask"><div class="d-line d-links" id="dLinks"></div></div>
+      <div class="d-mask"><div class="d-line d-step-list" id="dSteps"></div></div>
+      <div class="d-mask">
         <div class="d-line d-prompt">
           <div class="d-prompt-head lbl">
-            <span>发给 AI 的提示词</span>
-            <button class="d-copy lbl" id="copyBtn" type="button">复制</button>
+            <span>不会操作？复制下面这段话发给 AI 帮你做</span>
+            <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
           </div>
           <div id="dPromptText"></div>
         </div>
       </div>
-      <div class="d-mask"><div class="d-line d-links" id="dLinks"></div></div>
       <div class="d-mask"><div class="d-line d-credit" id="dCredit"></div></div>
     </div>
     <div class="detail-right">
@@ -637,258 +699,481 @@
 
 <script>
 (() => {
+  // Crisp annotated UI mockups for GitHub / Feishu / Path checks where static screenshots aren't in assets/
+  const UI_MOCK = {
+    ghSettings: `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="340" fill="#f6f8fa"/>
+      <rect width="720" height="48" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">heweimian-sys / website-deploy-sop</text>
+      <rect x="275" y="14" width="52" height="22" rx="11" fill="none" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="301" y="29" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1F3FB0">Public</text>
+      <rect x="0" y="48" width="720" height="42" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="26" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Code</text>
+      <text x="86" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Issues</text>
+      <text x="155" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Pull requests</text>
+      <text x="264" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Actions</text>
+      <rect x="336" y="54" width="78" height="30" rx="6" fill="#eaeef2" stroke="#C8432B" stroke-width="2.5"/>
+      <text x="375" y="74" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#C8432B">Settings</text>
+      <circle cx="416" cy="54" r="11" fill="#C8432B"/><text x="416" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+      <rect x="24" y="108" width="180" height="210" fill="#ffffff" stroke="#d0d7de" rx="6"/>
+      <text x="40" y="136" font-family="sans-serif" font-size="12" fill="#656d76">General</text>
+      <text x="40" y="166" font-family="sans-serif" font-size="12" fill="#656d76">Collaborators</text>
+      <rect x="32" y="182" width="164" height="32" rx="6" fill="#e8eefc" stroke="#1F3FB0" stroke-width="2.5"/>
+      <text x="44" y="202" font-family="sans-serif" font-size="13" font-weight="700" fill="#1F3FB0">Pages</text>
+      <circle cx="196" cy="182" r="11" fill="#1F3FB0"/><text x="196" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+      <rect x="224" y="108" width="472" height="210" fill="#ffffff" stroke="#d0d7de" rx="6"/>
+      <text x="246" y="138" font-family="sans-serif" font-size="16" font-weight="600" fill="#1f2328">GitHub Pages</text>
+      <text x="246" y="166" font-family="sans-serif" font-size="12" fill="#656d76">Build and deployment → Source</text>
+      <rect x="246" y="176" width="210" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="258" y="196" font-family="sans-serif" font-size="12" fill="#1f2328">Deploy from a branch ▾</text>
+      <text x="246" y="230" font-family="sans-serif" font-size="12" fill="#656d76">Branch</text>
+      <rect x="246" y="240" width="96" height="32" rx="6" fill="#f6f8fa" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="260" y="260" font-family="sans-serif" font-size="12" font-weight="600" fill="#1f2328">main ▾</text>
+      <rect x="352" y="240" width="106" height="32" rx="6" fill="#f6f8fa" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="366" y="260" font-family="sans-serif" font-size="12" font-weight="600" fill="#1f2328">/ (root) ▾</text>
+      <rect x="470" y="240" width="76" height="32" rx="6" fill="#1F3FB0"/>
+      <text x="508" y="260" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">Save</text>
+      <circle cx="546" cy="240" r="11" fill="#C8432B"/><text x="546" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+    </svg>`,
+    ghLive: `<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="190" fill="#f6f8fa"/>
+      <rect x="24" y="24" width="672" height="142" rx="8" fill="#ffffff" stroke="#1F3FB0" stroke-width="2"/>
+      <rect x="44" y="44" width="632" height="46" rx="6" fill="#eef6ee" stroke="#1a7f37"/>
+      <text x="60" y="72" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a7f37">✓ Your site is live at https://你的用户名.github.io/仓库名/</text>
+      <rect x="44" y="106" width="128" height="36" rx="6" fill="#1F3FB0"/>
+      <text x="108" y="129" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">Visit site ↗</text>
+      <text x="190" y="129" font-family="sans-serif" font-size="13" fill="#656d76">等待 1~2 分钟后刷新页面，点击此按钮即可访问！</text>
+    </svg>`,
+    ghActions: `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="220" fill="#f6f8fa"/>
+      <rect x="24" y="20" width="672" height="180" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="44" y="52" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">仓库顶部 → Actions（查看每次上线是否成功）</text>
+      <rect x="44" y="70" width="632" height="44" rx="6" fill="#f6f8fa" stroke="#1a7f37"/>
+      <circle cx="68" cy="92" r="10" fill="#1a7f37"/><text x="68" y="96" text-anchor="middle" font-size="12" fill="#fff">✓</text>
+      <text x="90" y="97" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2328">pages build and deployment · 绿色对勾 = 已成功上线</text>
+      <rect x="44" y="126" width="632" height="44" rx="6" fill="#fff5f5" stroke="#C8432B"/>
+      <circle cx="68" cy="148" r="10" fill="#C8432B"/><text x="68" y="152" text-anchor="middle" font-size="12" fill="#fff">✕</text>
+      <text x="90" y="153" font-family="sans-serif" font-size="13" font-weight="600" fill="#C8432B">构建失败 = 点进去把红色报错复制给 AI 修复</text>
+    </svg>`,
+    feishuUI: `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="240" fill="#f5f6f7"/>
+      <rect x="20" y="18" width="680" height="48" rx="8" fill="#ffffff" stroke="#dee0e3"/>
+      <text x="40" y="47" font-family="sans-serif" font-size="15" font-weight="700" fill="#1f2329">飞书工作台 → 飞书妙搭</text>
+      <rect x="520" y="27" width="76" height="30" rx="6" fill="#f0f4ff" stroke="#1F3FB0"/>
+      <text x="558" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F3FB0">预览</text>
+      <rect x="606" y="27" width="78" height="30" rx="6" fill="#1F3FB0"/>
+      <text x="645" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">发布 ↗</text>
+      <rect x="20" y="80" width="210" height="140" rx="8" fill="#ffffff" stroke="#dee0e3"/>
+      <text x="38" y="110" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2329">① 新建页面 / AI 生成</text>
+      <text x="38" y="136" font-family="sans-serif" font-size="12" fill="#646a73">输入你想展示的内容</text>
+      <text x="38" y="158" font-family="sans-serif" font-size="12" fill="#646a73">或拖拽组件拼装</text>
+      <rect x="246" y="80" width="454" height="140" rx="8" fill="#ffffff" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="270" y="114" font-family="sans-serif" font-size="14" font-weight="600" fill="#1F3FB0">② 预览电脑与手机效果 → ③ 点击右上角「发布」</text>
+      <text x="270" y="144" font-family="sans-serif" font-size="13" fill="#1f2329">选择「公开访问」或「组织内可见」</text>
+      <text x="270" y="170" font-family="sans-serif" font-size="13" fill="#1a7f37">✓ 国内网络 100% 免翻墙秒开，复制链接即可分享</text>
+    </svg>`,
+    pathCheck: `<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="200" fill="#f4f2ed"/>
+      <rect x="24" y="20" width="320" height="160" rx="8" fill="#fff5f5" stroke="#C8432B" stroke-width="2"/>
+      <text x="44" y="52" font-family="sans-serif" font-size="14" font-weight="700" fill="#C8432B">✕ 错误写法（上线后会裂图/没样式）</text>
+      <text x="44" y="88" font-family="monospace" font-size="13" fill="#141414">&lt;img src="/assets/logo.png"&gt;</text>
+      <text x="44" y="118" font-family="sans-serif" font-size="12.5" fill="#6D6A63">开头带斜杠 / 会找不到仓库子目录里的图片</text>
+      <rect x="376" y="20" width="320" height="160" rx="8" fill="#eef6ee" stroke="#1a7f37" stroke-width="2"/>
+      <text x="396" y="52" font-family="sans-serif" font-size="14" font-weight="700" fill="#1a7f37">✓ 正确写法（相对路径，直接可用）</text>
+      <text x="396" y="88" font-family="monospace" font-size="13" fill="#141414">&lt;img src="assets/logo.png"&gt;</text>
+      <text x="396" y="118" font-family="sans-serif" font-size="12.5" fill="#6D6A63">同时确认仓库根目录有小写的 index.html</text>
+    </svg>`
+  };
+
   const MODULES = [
     {
       id: "overview", cat: "prep", num: "01",
-      title: "三大免费方案总览",
-      sub: "OVERVIEW / 01 · 三大免费方案",
-      meta: "准备篇 · 零成本上线 · 选型指南",
+      title: "新手先看：3 种免费上线方式怎么选？",
+      sub: "OVERVIEW / 01 · 新手选型",
+      meta: "第 1 课 · 完全零基础 · 30 秒看懂选哪一种",
       accent: "#1F3FB0", motif: "trio",
-      syn: "不用买服务器、不用懂运维。本指南汇总了 GitHub Pages、飞书妙搭、Cloudflare Pages 三种完全免费的主流上线方式，按你的网络和项目类型任选其一。",
-      steps: [
-        "<strong>方式一 GitHub Pages</strong>：纯静态网页首选，代码在 GitHub 直接发布，零第三方账号。",
-        "<strong>方式二 飞书妙搭</strong>：国内访客首选，100% 免翻墙秒开，支持可视化与 AI 快速搭页。",
-        "<strong>方式三 Cloudflare Pages</strong>：需要 D1 数据库或函数等免费后端能力时使用（部分网络需代理）。"
-      ],
-      prompt: "我有一个做好的网页项目，想免费上线。请根据我的项目文件结构，帮我判断最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages。",
+      syn: "把做好的网页发到网上，根本不用花钱买服务器！目前最实用、完全免费的上线方式有 3 种，你只需要根据“谁来看”和“有没有代理”挑一种就行：",
       links: [
-        { label: "GitHub 官网", url: "https://github.com/", primary: true },
-        { label: "飞书妙搭", url: "https://www.feishu.cn/product/base" },
-        { label: "Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+        { label: "去 GitHub 登录", url: "https://github.com/login", primary: true },
+        { label: "去飞书官网", url: "https://www.feishu.cn/" },
+        { label: "去 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
-      credit: "你负责点击操作，AI 负责代码与排错 · Module 01"
+      steps: [
+        {
+          title: "方式一：GitHub Pages（最推荐，纯静态网页首选）",
+          desc: "如果你的网页是 AI 帮写的 HTML 页面（没有复杂的数据库），只要代码放在 GitHub 上，打开一个开关就能免费生成正式网址 <code>https://用户名.github.io/仓库名/</code>。",
+          linkText: "点击直达：GitHub 新建仓库 →",
+          linkUrl: "https://github.com/new"
+        },
+        {
+          title: "方式二：飞书妙搭（国内免翻墙秒开首选）",
+          desc: "如果你的网页主要给国内同事、客户或学员看，或者你觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。",
+          linkText: "点击直达：飞书工作台 →",
+          linkUrl: "https://www.feishu.cn/"
+        },
+        {
+          title: "方式三：Cloudflare Pages（带数据库/海外访问首选）",
+          desc: "免费且不限流量，还支持免费的 D1 数据库。需要注意：部分国内网络环境下 Cloudflare 后台或网页可能受限，打不开时请直接改用方式一或方式二。",
+          linkText: "点击直达：Cloudflare 控制台 →",
+          linkUrl: "https://dash.cloudflare.com/"
+        }
+      ],
+      prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？",
+      credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
     },
     {
       id: "network", cat: "prep", num: "02",
-      title: "网络环境与代理指南",
-      sub: "NETWORK / 02 · 网络与访问说明",
-      meta: "准备篇 · 国内直连 vs 代理时机",
+      title: "网络环境说明：什么时候要开代理？",
+      sub: "NETWORK / 02 · 国内访问与代理",
+      meta: "第 2 课 · 避开“打不开”的坑",
       accent: "#C8432B", motif: "signal",
-      syn: "新手最常卡在“明明操作对了却打不开”。不同平台在国内的连通性不同，选对平台能省掉 80% 的网络折腾。",
-      steps: [
-        "<strong>飞书妙搭</strong>：国内网络直连极快，制作与访问都无需代理。",
-        "<strong>GitHub Pages (*.github.io)</strong>：大部分地区可直连；登录 GitHub 后台建议开代理。",
-        "<strong>Cloudflare</strong>：部分地区/网络访问受限，后台操作建议开代理；若受限可直接切方式一或方式二。"
-      ],
-      prompt: "我在推送代码到 GitHub 时提示连接超时，我的系统是【macOS / Windows】，代理软件是【Clash / 无】，请帮我检查并配置 Git 代理。",
+      syn: "很多新手明明每一步都点对了，最后却打不开页面，90% 是因为没分清哪些网站需要开代理（翻墙软件）、哪些不用。",
       links: [
-        { label: "测试 GitHub 连通性", url: "https://github.com/", primary: true },
-        { label: "生成推送 Token", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
+        { label: "打开 GitHub 测试连通", url: "https://github.com/", primary: true },
+        { label: "生成 GitHub 推送密钥", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
       ],
-      credit: "配置时可开代理，访客访问尽量选直连方案 · Module 02"
+      steps: [
+        {
+          title: "操作 GitHub / Cloudflare 后台时：建议开代理",
+          desc: "注册账号、登录后台、或者用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理软件就会瞬间通畅。",
+          linkText: "直达：生成 GitHub 推送 Token（已自动选好权限）→",
+          linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo"
+        },
+        {
+          title: "使用「飞书妙搭」时：完全不用开代理",
+          desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。",
+          linkText: "直达：飞书官网 →",
+          linkUrl: "https://www.feishu.cn/"
+        },
+        {
+          title: "别人访问你上线的网站时：通常不用开代理",
+          desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。"
+        }
+      ],
+      prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。",
+      credit: "第 2 课 · 先分清网络，少走一半弯路"
     },
     {
       id: "prep", cat: "prep", num: "03",
-      title: "上线前体检与路径规范",
-      sub: "CHECKLIST / 03 · 上线前检查",
-      meta: "准备篇 · index.html 与相对路径",
+      title: "上线前 30 秒体检：别让首页变 404 或裂图",
+      sub: "CHECKLIST / 03 · 上线前准备",
+      meta: "第 3 课 · 检查 index.html 与图片路径",
       accent: "#1F3FB0", motif: "folder",
-      syn: "在开启任何托管平台之前，先确认仓库里有首页入口文件 index.html，并且图片/样式用的是相对路径，能避免 90% 的白屏和裂图。",
-      steps: [
-        "<strong>入口文件</strong>：确保项目根目录（或 docs/）下有小写的 <code>index.html</code>。",
-        "<strong>公开仓库</strong>：使用免费版 GitHub Pages 时，仓库必须设为 <code>Public</code>。",
-        "<strong>相对路径</strong>：引用图片写 <code>assets/a.png</code>，不要写成带斜杠开头的 <code>/assets/a.png</code>。"
-      ],
-      prompt: "请检查我的项目根目录是否有 index.html，HTML/CSS 里的图片和资源是否都使用了相对路径，确保能直接在 GitHub Pages 子路径下正常显示。",
+      syn: "在把网站发到 GitHub 之前，只要检查 2 个地方：根目录有没有 index.html，以及图片路径有没有多写开头的斜杠。",
       links: [
         { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
-        { label: "本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
+        { label: "查看本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
       ],
-      credit: "路径写对，上线一次性成功 · Module 03"
+      steps: [
+        {
+          title: "检查 1：必须有一个叫 index.html 的首页文件",
+          desc: "浏览器打开网址时，默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code> 或 <code>网页.html</code>，上线后就会显示 404 找不到页面。"
+        },
+        {
+          title: "检查 2：图片和样式要用「相对路径」",
+          desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠，写成 <code>assets/xxx.png</code>。",
+          svg: UI_MOCK.pathCheck,
+          caption: "图解：去掉路径最前面的斜杠 / ，才能保证 GitHub Pages 不裂图"
+        }
+      ],
+      prompt: "请帮我检查当前项目：1. 根目录有没有小写的 index.html？2. HTML/CSS 里的图片和资源路径有没有带开头的斜杠 / ？如果有请直接帮我改成相对路径。",
+      credit: "第 3 课 · 体检做完，上线一次性成功"
     },
     {
       id: "ghpages", cat: "github", num: "04",
-      title: "方式一：GitHub Pages 上线",
+      title: "方式一：GitHub Pages 手把手上线（附标注图）",
       sub: "METHOD 01 / 04 · GITHUB PAGES",
-      meta: "方式一 · 免费 · 零第三方平台 · 约 2 分钟",
+      meta: "第 4 课 · 最推荐 · 免费 · 按图点击 4 步上线",
       accent: "#1F3FB0", motif: "pages",
-      syn: "最省心的纯静态网页上线方式。只要代码在 GitHub 公开仓库里，在 Settings → Pages 选好分支点保存，1–2 分钟即生成全球可访问的 HTTPS 网址。",
-      steps: [
-        "<strong>1. 进入 Settings</strong>：打开你的 GitHub 仓库，点击顶部导航栏右侧的 <code>Settings</code>。",
-        "<strong>2. 打开 Pages</strong>：在左侧菜单「Code and automation」下点击 <code>Pages</code>。",
-        "<strong>3. 选分支并保存</strong>：Source 选 <code>Deploy from a branch</code>，Branch 选 <code>main</code> 和 <code>/ (root)</code>，点击 <code>Save</code>。",
-        "<strong>4. 获取网址</strong>：等 1–2 分钟刷新，顶部出现 <code>https://用户名.github.io/仓库名/</code>。"
-      ],
-      prompt: "我刚把网页推到了 GitHub 仓库【填地址】，请帮我确认仓库是否为 Public、根目录是否有 index.html，并告诉我 Pages 页面里的 Branch 应该选哪一项。",
+      syn: "这是最简单、零第三方账号的上线方法。你的代码已经在 GitHub 仓库里了，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
       links: [
-        { label: "打开我的 Pages 设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
-        { label: "查看 Actions 状态", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
-        { label: "GitHub Pages 官方文档", url: "https://docs.github.com/zh/pages" }
+        { label: "直达本仓库 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
+        { label: "查看发布进度 (Actions)", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
+        { label: "看已上线的效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
-      credit: "方式一：纯静态网页最推荐方案 · Module 04"
+      steps: [
+        {
+          title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save",
+          desc: "进入你的 GitHub 仓库后，按下面示意图中的红蓝圆圈顺序操作：① 点击顶部的 <code>Settings</code>；② 在左侧菜单找到 <code>Pages</code>；③ 在 Branch 下拉框分别选 <code>main</code> 和 <code>/ (root)</code>，然后点击 <code>Save</code>。",
+          svg: UI_MOCK.ghSettings,
+          caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save",
+          linkText: "点击直接打开你的 Pages 设置页 →",
+          linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages"
+        },
+        {
+          title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问",
+          desc: "点完 Save 后 GitHub 会在后台打包。等大约 1~2 分钟后<strong>刷新当前网页</strong>，页面最上方就会出现绿色成功提示框和你的正式网址！",
+          svg: UI_MOCK.ghLive,
+          caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可打开网站",
+          linkText: "点击查看本教程已上线的网站 →",
+          linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/"
+        }
+      ],
+      prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
+      credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
     },
     {
       id: "actions", cat: "github", num: "05",
-      title: "前端框架自动构建上线",
-      sub: "GITHUB ACTIONS / 05 · 框架打包",
-      meta: "方式一进阶 · Vite / React / Vue · 自动部署",
+      title: "进阶：如果是 React / Vue / Vite 项目怎么办？",
+      sub: "GITHUB ACTIONS / 05 · 框架自动构建",
+      meta: "第 5 课 · 方式一进阶 · 交给 AI 配工作流",
       accent: "#141414", motif: "gear",
-      syn: "如果你的项目包含 package.json（如 Vite、React、Vue），直接选分支发布只会看到空白页。让 AI 帮你配好 GitHub Actions，每次推送都会自动打包上线。",
-      steps: [
-        "<strong>1. 配置 base 路径</strong>：在 <code>vite.config</code> 中设置 <code>base: '/仓库名/'</code>。",
-        "<strong>2. 添加工作流</strong>：在 <code>.github/workflows/deploy.yml</code> 写入自动构建与 Pages 发布脚本。",
-        "<strong>3. 切换 Source</strong>：在仓库 <code>Settings → Pages</code> 将 Source 改为 <code>GitHub Actions</code>。"
-      ],
-      prompt: "我的项目含 package.json（Vite/React/Vue），请帮我配置 base 路径并生成 .github/workflows/deploy.yml，自动构建并发布到 GitHub Pages。",
+      syn: "如果AI帮你建的文件夹里有很多代码文件和 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目需要用 GitHub Actions 自动打包。",
       links: [
-        { label: "GitHub Actions 文档", url: "https://docs.github.com/zh/actions", primary: true },
-        { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "打开 Actions 查看进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
+        { label: "GitHub Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
-      credit: "一次配置工作流，后续推送全自动打包 · Module 05"
+      steps: [
+        {
+          title: "第 1 步：直接把下面提示词发给 AI，让它自动配好",
+          desc: "你不需要懂什么是打包构建，只要把仓库地址发给 AI，让它帮你生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub。"
+        },
+        {
+          title: "第 2 步：去 Actions 页面看是不是绿色对勾",
+          desc: "推送后点开仓库顶部的 <code>Actions</code>，只要看到绿色对勾（✓）就代表上线成功；如果是红色叉号（✕），点进去把红色报错复制给 AI。",
+          svg: UI_MOCK.ghActions,
+          caption: "标注图：绿色对勾代表上线成功，红色叉号代表构建出错",
+          linkText: "点击直达 Actions 状态页 →",
+          linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions"
+        }
+      ],
+      prompt: "我的项目里有 package.json（是 Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。",
+      credit: "第 5 课 · 框架项目全自动打包发布"
     },
     {
       id: "feishu", cat: "feishu", num: "06",
-      title: "方式二：飞书妙搭上线",
+      title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
       sub: "METHOD 02 / 06 · 飞书妙搭",
-      meta: "方式二 · 国内免翻墙 · 秒开直连 · 零 Git",
+      meta: "第 6 课 · 国内秒开 · 不用装 Git · 4 步发布",
       accent: "#1F3FB0", motif: "feishu",
-      syn: "面向国内同事、客户或学员时，飞书妙搭是最稳定的选择：100% 国内网络秒开、无需折腾 Git 或代理，通过对话和可视化即可搭建并一键发布。",
-      steps: [
-        "<strong>1. 进入飞书妙搭</strong>：打开飞书工作台或应用中心，点击进入「飞书妙搭」。",
-        "<strong>2. 搭建或 AI 生成</strong>：新建页面，用自然语言描述需求或导入文案、组件排版。",
-        "<strong>3. 双端预览</strong>：分别预览电脑端和手机端效果，确认按钮与链接正常。",
-        "<strong>4. 一键发布</strong>：点击右上角「发布」，设置公开或组织内可见，复制链接分享。"
-      ],
-      prompt: "我想把这套网页文案和结构搬到飞书妙搭上发布，请帮我整理成清晰的页面模块清单（标题、卡片、步骤、外链）方便我直接搭建。",
+      syn: "如果你不想折腾 GitHub 账号、也不想开代理，或者网站主要是给国内团队和客户看，用「飞书妙搭」是最省心的选择，国内任何网络打开都是秒开。",
       links: [
-        { label: "飞书官网 / 工作台", url: "https://www.feishu.cn/", primary: true },
-        { label: "飞书开放平台", url: "https://open.feishu.cn/" }
+        { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
+        { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
       ],
-      credit: "方式二：国内直连最稳、无需命令行 · Module 06"
+      steps: [
+        {
+          title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布",
+          desc: "登录飞书桌面端或网页版，在工作台找到「飞书妙搭」入口。新建页面后，可以用文字描述需求让 AI 生成，也可以按模块填入文案和链接；预览电脑端与手机端没问题后，直接点击右上角蓝色「发布」按钮。",
+          svg: UI_MOCK.feishuUI,
+          caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程",
+          linkText: "点击直达飞书官网登录 →",
+          linkUrl: "https://www.feishu.cn/"
+        },
+        {
+          title: "第 4 步：设置公开访问权限并复制链接",
+          desc: "发布时根据需要选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接发给其他人就能直接打开，无需翻墙。"
+        }
+      ],
+      prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
+      credit: "第 6 课 · 方式二：国内直连最稳定的方案"
     },
     {
       id: "cfpages", cat: "cf", num: "07",
-      title: "方式三：Cloudflare Pages",
-      sub: "METHOD 03 / 07 · CLOUDFLARE",
-      meta: "方式三 · 免费不限流 · 可切换简体中文",
+      title: "方式三：Cloudflare Pages 图文上线（真实截图）",
+      sub: "METHOD 03 / 07 · CLOUDFLARE PAGES",
+      meta: "第 7 课 · 免费不限流 · 附真实后台截图",
       accent: "#C8432B", motif: "cloud",
-      syn: "Cloudflare Pages 免费且不限流量。先在右上角头像切换为「简体中文」，再通过「Workers 和 Pages」导入 GitHub 仓库即可生成 xxx.pages.dev 网址。",
-      steps: [
-        "<strong>1. 切换中文</strong>：登录控制台 → 右上角头像 → 语言 → 选择「简体中文」。",
-        "<strong>2. 创建应用</strong>：左侧「计算 → Workers 和 Pages」→「创建应用程序」→「Continue with GitHub」。",
-        "<strong>3. 导入仓库</strong>：授权并选择目标仓库，填写构建命令与输出目录（不会填问 AI）。",
-        "<strong>4. 保存并部署</strong>：等待构建完成，复制生成的 <code>https://xxx.pages.dev</code> 正式网址。"
-      ],
-      prompt: "我要把 GitHub 仓库【填地址】部署到 Cloudflare Pages，请告诉我构建命令和输出目录分别填什么，以及是否需要环境变量。",
+      syn: "Cloudflare Pages 同样完全免费、不限流量，而且自带国内可用的访问节点和数据库支持。下面每一步都附带了真实后台截图，跟着红框点就行（注：部分网络下登录后台建议开代理）。",
       links: [
-        { label: "Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
+        { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
         { label: "Cloudflare Pages 文档", url: "https://developers.cloudflare.com/pages/" }
       ],
-      credit: "方式三：部分网络受限时建议切回方式一或方式二 · Module 07"
+      steps: [
+        {
+          title: "第 1 步：先把界面改成简体中文（看着不头疼）",
+          desc: "登录 Cloudflare 后，点击右上角头像图标 → 找到 <code>Language</code> → 选择 <code>简体中文</code>，界面会立刻变成中文。",
+          img: "assets/new-cf-user-menu.png",
+          caption: "真实截图 1：点击右上角头像图标打开用户菜单"
+        },
+        {
+          title: "第 2 步：点击「简体中文」完成切换",
+          desc: "在语言子菜单里选中「简体中文」即可。",
+          img: "assets/new-cf-language-settings.png",
+          caption: "真实截图 2：选择「简体中文」"
+        },
+        {
+          title: "第 3 步：左侧找到「计算 → Workers 和 Pages」",
+          desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。",
+          img: "assets/new-cf-workers-pages-full.png",
+          caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口"
+        },
+        {
+          title: "第 4 步：点击右上角「创建应用程序」",
+          desc: "进入后点击右上角蓝色的「创建应用程序」按钮。",
+          img: "assets/new-cf-workers-pages.png",
+          caption: "真实截图 4：右上角「创建应用程序」按钮位置"
+        },
+        {
+          title: "第 5 步：点击「Continue with GitHub」或底部 Pages 入口",
+          desc: "点击「Continue with GitHub」，或者拉到页面最底部点「想要部署 Pages？开始使用」。",
+          img: "assets/new-cf-create-page-full.png",
+          caption: "真实截图 5：选择「Continue with GitHub」或底部「开始使用」"
+        },
+        {
+          title: "第 6 步：选择「导入现有 Git 存储库」并保存部署",
+          desc: "授权连接你的 GitHub，选中目标仓库，不懂构建命令怎么填就问 AI，点「保存并部署」即可生成 <code>xxx.pages.dev</code> 网址。",
+          img: "assets/new-cf-pages-create.png",
+          caption: "真实截图 6：导入现有 Git 存储库"
+        }
+      ],
+      prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
+      credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
     },
     {
       id: "cfd1", cat: "cf", num: "08",
-      title: "Cloudflare D1 与 API 令牌",
+      title: "Cloudflare D1 数据库与 API 令牌（真实截图）",
       sub: "BACKEND & TOKEN / 08 · 数据库与密钥",
-      meta: "方式三进阶 · D1 SQLite · AI 自动部署密钥",
+      meta: "第 8 课 · 方式三进阶 · 仅需要后端时看",
       accent: "#C8432B", motif: "key",
-      syn: "如果网站带搜索、登录等后端功能，可在 Cloudflare 创建 D1 数据库并绑定到 Pages 函数；申请 API Token 后还能让 AI 直接帮你执行自动部署。",
-      steps: [
-        "<strong>1. 创建 D1</strong>：左侧「存储和数据库 → D1 SQLite 数据库」→ 创建数据库。",
-        "<strong>2. 绑定到 Pages</strong>：进入 Pages 项目「设置 → 函数 → 绑定」，添加 D1 绑定（变量名如 <code>DB</code>）。",
-        "<strong>3. 申请 API Token</strong>：左侧「管理帐户 → 帐户 API 令牌」→ 创建含 Pages 编辑和 D1 编辑权限的令牌。",
-        "<strong>4. 安全保存</strong>：Token 仅显示一次，妥善保管，切勿发到公开群聊或代码仓库。"
-      ],
-      prompt: "这是我的 Cloudflare Pages 后端代码仓库【填地址】，请帮我核对 D1 数据库绑定变量名应该填什么，以及需要哪些初始化 SQL。",
+      syn: "如果你的网站只是一个纯展示页面，可以跳过这一课！只有当你的网站需要保存数据（如搜索、登录、留言），或者你想把密钥交给 AI 让它自动部署 Cloudflare 时才需要看这里。",
       links: [
-        { label: "Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
-        { label: "Cloudflare D1 文档", url: "https://developers.cloudflare.com/d1/" }
+        { label: "直达 Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
+        { label: "直达 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
-      credit: "仅带后端或需要 Cloudflare 自动部署时使用 · Module 08"
+      steps: [
+        {
+          title: "第 1 步：创建 D1 数据库",
+          desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，点击创建数据库并输入名称（如 <code>zhixin-logs</code>）。",
+          img: "assets/new-cf-d1-create-form-detail.png",
+          caption: "真实截图 1：输入数据库名称并创建 D1 数据库"
+        },
+        {
+          title: "第 2 步：回到 Pages 项目绑定数据库",
+          desc: "进入你的 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码里约定的名字（通常是 <code>DB</code>），保存后重新部署。",
+          img: "assets/new-cf-pages-bindings.png",
+          caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库"
+        },
+        {
+          title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）",
+          desc: "左侧菜单进入「管理帐户 → 帐户 API 令牌」，点击「创建令牌」，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。",
+          img: "assets/new-cf-create-token-full.png",
+          caption: "真实截图 3：创建 API 令牌页面与权限配置",
+          linkText: "点击直达：Cloudflare API 令牌管理页 →",
+          linkUrl: "https://dash.cloudflare.com/profile/api-tokens"
+        }
+      ],
+      prompt: "这是我的后端项目仓库【填地址】，请帮我确认 Cloudflare Pages 绑定 D1 数据库时，变量名应该填什么？",
+      credit: "第 8 课 · 纯静态展示网站可跳过本课"
     },
     {
       id: "verify", cat: "ops", num: "09",
-      title: "上线后自检清单",
+      title: "上线后 1 分钟验收：电脑能看 ≠ 手机能看",
       sub: "QA CHECKLIST / 09 · 上线后验收",
-      meta: "验收篇 · 电脑端 + 手机端 + 无痕测试",
+      meta: "第 9 课 · 必做检查 · 避免发给别人打不开",
       accent: "#1F3FB0", motif: "check",
-      syn: "看到后台显示绿色成功只是第一步，对外分享前务必在电脑和手机上亲自点开验收，确认没有排版错位或权限拦截。",
-      steps: [
-        "<strong>1. 无痕打开</strong>：用浏览器无痕/隐私窗口打开正式网址，确认访客无需登录即可查看。",
-        "<strong>2. 检查资源</strong>：确认图片、字体、图标、按钮跳转和页内锚点都能正常显示和点击。",
-        "<strong>3. 手机实测</strong>：用手机浏览器打开网址，检查是否有横向滚动条或文字挤压重叠。"
-      ],
-      prompt: "我的网站已经上线在【填网址】，但在手机端打开时出现了排版错位/横向滚动条，请帮我检查并修复响应式 CSS。",
+      syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，一定要自己花 1 分钟按下面 3 步验收一遍。",
       links: [
-        { label: "打开已上线示例页", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
-        { label: "GitHub Pages 状态检查", url: "https://www.githubstatus.com/" }
+        { label: "打开本 SOP 正式网址验收", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
+        { label: "GitHub 服务状态监控", url: "https://www.githubstatus.com/" }
       ],
-      credit: "手机能正常看，才算真正上线 · Module 09"
+      steps: [
+        {
+          title: "1. 用浏览器的「无痕/隐私窗口」打开网址",
+          desc: "因为你自己的浏览器登录了账号，别人不一定登了。用无痕窗口打开，能正常看到才说明所有人都能看。"
+        },
+        {
+          title: "2. 一定要用微信或手机浏览器打开看看",
+          desc: "很多网页在电脑上很漂亮，到手机上字会挤在一起或出现左右晃动。如果手机上不好看，直接手机截图发给 AI 让它改。"
+        },
+        {
+          title: "3. 点一遍页面里的按钮和链接",
+          desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址没有报错。"
+        }
+      ],
+      prompt: "我的网站已经上线在【填网址】，但在手机浏览器打开时排版有点乱/有横向滚动条，请帮我修改移动端响应式样式并推送更新。",
+      credit: "第 9 课 · 手机验证通过再发出去"
     },
     {
       id: "trouble", cat: "ops", num: "10",
-      title: "常见报错与排错指南",
-      sub: "TROUBLESHOOT / 10 · 故障排查",
-      meta: "排错篇 · 404 / 裂图 / 构建失败 / 缓存",
+      title: "遇到 404 或报错怎么办？（4 种常见情况）",
+      sub: "TROUBLESHOOT / 10 · 新手排错",
+      meta: "第 10 课 · 不要慌 · 不要反复点部署",
       accent: "#C8432B", motif: "bug",
-      syn: "遇到 404、样式全无或红色构建失败不要慌，也不要反复点击重新部署。对照下面 4 类高频原因，把日志发给 AI 即可快速定位。",
-      steps: [
-        "<strong>显示 404</strong>：刚开启 Pages 等 1–2 分钟再刷新；检查根目录是否有 <code>index.html</code> 且仓库为 Public。",
-        "<strong>样式/图片全裂</strong>：HTML 里写了 <code>/assets/</code> 绝对路径，改为相对路径 <code>assets/</code>。",
-        "<strong>构建红色失败</strong>：点开 Actions 或 Cloudflare 构建日志，复制红色报错发给 AI。",
-        "<strong>推送后还是旧页面</strong>：按 <code>Cmd+Shift+R</code>（Win 按 <code>Ctrl+Shift+R</code>）强刷清缓存。"
-      ],
-      prompt: "我的网站部署后遇到【404 / 样式丢失 / 构建报错】，仓库是【填地址】，报错日志如下：\n【粘贴报错】\n请帮我判断原因并直接修改推送。",
+      syn: "遇到报错千万不要慌，也不要反复点击重新部署。99% 的新手问题都逃不出下面这 4 种，对号入座或直接截图发给 AI 就行。",
       links: [
         { label: "查看 Actions 报错日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
-        { label: "GitHub 状态监控", url: "https://www.githubstatus.com/" }
+        { label: "检查 Pages 分支设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
-      credit: "复制报错给 AI，不要盲目重复部署 · Module 10"
+      steps: [
+        {
+          title: "情况 1：打开显示 404（找不到网页）",
+          desc: "刚点 Save 时 GitHub 还在发布，先等 1–2 分钟刷新；如果还不行，检查仓库是不是设为 <code>Public</code> 了、根目录有没有 <code>index.html</code>。"
+        },
+        {
+          title: "情况 2：网页能打开，但排版全乱、图片全裂了",
+          desc: "这是因为代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并重新推送即可。"
+        },
+        {
+          title: "情况 3：改了代码推送后，网页还是老样子",
+          desc: "这是浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Windows 按 <code>Ctrl + Shift + R</code> 强制刷新一下就能看到最新版。"
+        },
+        {
+          title: "情况 4：Actions 或 Cloudflare 出现红色报错",
+          desc: "点开红色报错记录，把红色文字全选复制发给 AI，AI 会直接告诉你哪里错了并帮你改好。",
+          svg: UI_MOCK.ghActions,
+          caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI"
+        }
+      ],
+      prompt: "我的网站上线遇到问题（404 / 裂图 / 红色报错），仓库是【填地址】，网址是【填网址】，报错内容如下：\n【粘贴报错或描述现象】\n请直接帮我修好并推送。",
+      credit: "第 10 课 · 报错截图发 AI，30 秒定位原因"
     },
     {
       id: "prompts", cat: "ops", num: "11",
-      title: "给 AI 的万能提问模板",
-      sub: "AI PROMPTS / 11 · 提问模板库",
-      meta: "效率篇 · 复制即用 · 信息越全越准",
+      title: "直接复制给 AI 用的万能提问模板",
+      sub: "AI PROMPTS / 11 · 复制即用",
+      meta: "第 11 课 · 不会写代码也能轻松维护",
       accent: "#1F3FB0", motif: "spark",
-      syn: "与 AI 协作部署时，一次提供「仓库地址 + 上线网址 + 报错截图/日志 + 期望结果」，AI 就能直接帮你改代码并推送上线。",
-      steps: [
-        "<strong>场景 A（从零上线）</strong>：提供本地项目文件夹，让 AI 检查相对路径并推送到 GitHub。",
-        "<strong>场景 B（页面改版）</strong>：说明要改的标题、文案或布局，让 AI 改好并 push 自动更新。",
-        "<strong>场景 C（故障排查）</strong>：附上仓库地址、上线链接和红色报错截图，让 AI 一步修好。"
-      ],
-      prompt: "我想更新已上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n修改要求：【比如：把首页标题改成…… / 增加一个直达按钮】\n请直接改好代码、提交并推送到 main 分支。",
+      syn: "你不需要记住任何专业术语。以后不管是要新上线一个网站、修改文字图片、还是排查错误，直接复制下面这段模板发给 AI 最省事。",
       links: [
-        { label: "GitHub Token 生成页", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo", primary: true },
-        { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories" }
+        { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories", primary: true },
+        { label: "生成新的推送 Token", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo" }
       ],
-      credit: "把仓库地址和报错一次给齐 · Module 11"
+      steps: [
+        {
+          title: "技巧 1：一次给齐 3 样东西",
+          desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 就能一次性帮你搞定，不用来回问。"
+        },
+        {
+          title: "技巧 2：明确让 AI 帮你推送到 GitHub",
+          desc: "在最后加上一句“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。"
+        }
+      ],
+      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。",
+      credit: "第 11 课 · 模板在手，改版不求人"
     },
     {
       id: "maintain", cat: "ops", num: "12",
-      title: "后续维护与版本回退",
+      title: "以后怎么改网站内容？如何退回旧版？",
       sub: "MAINTENANCE / 12 · 更新与回退",
-      meta: "维护篇 · 推送即更新 · 一键回滚",
+      meta: "第 12 课 · 推送即更新 · 改坏可随时撤回",
       accent: "#141414", motif: "loop",
-      syn: "网站上线不是终点。无论是 GitHub Pages 还是 Cloudflare Pages，以后每次改完代码推送到 main 分支，1–2 分钟内就会自动同步到线上。",
-      steps: [
-        "<strong>自动更新</strong>：修改代码并 <code>git push</code> 到 <code>main</code>，无需再进后台设置，1–2 分钟生效。",
-        "<strong>飞书妙搭更新</strong>：直接在妙搭画布修改内容后，重新点击右上角「发布」。",
-        "<strong>版本回退</strong>：新版本改坏时，让 AI 执行 <code>git revert</code> 回退并推送，或在 Cloudflare 点击「提升到生产环境」。"
-      ],
-      prompt: "刚才推送的新版本上线后有问题，请帮我用 git 回退到上一个正常提交的版本并推送到 GitHub 让网站恢复。",
+      syn: "网站上线后不是一成不变的。无论是 GitHub Pages 还是 Cloudflare Pages，以后只要改完代码推送到 GitHub，1~2 分钟后网站就会自动变成新版！",
       links: [
-        { label: "查看仓库提交历史", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
-        { label: "Pages 发布设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "查看仓库历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
+        { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
-      credit: "每次提交都有记录，随时可安全回退 · Module 12"
+      steps: [
+        {
+          title: "日常更新：只需要推送到 main 分支",
+          desc: "你不需要再进 Settings 重新配置任何东西。让 AI 把新代码推送到 GitHub 的 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。"
+        },
+        {
+          title: "飞书妙搭更新：画布修改后点「发布」",
+          desc: "如果你用的是飞书妙搭，直接在页面编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。"
+        },
+        {
+          title: "万一改坏了怎么办？随时回退",
+          desc: "GitHub 会记住每一次修改。如果新版本不小心改坏了，直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。"
+        }
+      ],
+      prompt: "刚才更新上去的新版本有问题，请帮我用 git 回退到上一个正常的版本，并推送到 GitHub 让网站恢复。",
+      credit: "第 12 课 · 恭喜你已经掌握全部上线流程"
     }
   ];
 
-  const CAT_TARGET = {
-    all: 0,
-    prep: 0,
-    github: 3,
-    feishu: 5,
-    cf: 6,
-    ops: 8
-  };
+  const CAT_TARGET = { all: 0, prep: 0, github: 3, feishu: 5, cf: 6, ops: 8 };
 
-  function catOf(cat) {
-    return cat;
-  }
-
-  // Generate crisp duotone vector artwork for spine & cover/poster
   function makeSpineSVG(m) {
     return `<svg viewBox="0 0 142 840" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <rect width="142" height="840" fill="#EAE6DC"/>
@@ -896,7 +1181,7 @@
       <text x="71" y="54" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="22" fill="${m.accent}">${m.num}</text>
       <line x1="28" y1="74" x2="114" y2="74" stroke="#141414" stroke-width="1.5"/>
       <g transform="translate(71,415) rotate(-90)">
-        <text x="0" y="7" text-anchor="middle" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="24" letter-spacing="3" fill="#141414">${m.title}</text>
+        <text x="0" y="7" text-anchor="middle" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="20" letter-spacing="2" fill="#141414">${m.title.slice(0, 14)}</text>
       </g>
       <line x1="28" y1="740" x2="114" y2="740" stroke="#141414" stroke-width="1.5"/>
       <text x="71" y="772" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#141414">SOP</text>
@@ -906,8 +1191,7 @@
   }
 
   function motifGraphic(motif, accent) {
-    const c = accent;
-    const k = "#141414";
+    const c = accent, k = "#141414";
     const shapes = {
       trio: `<circle cx="160" cy="480" r="88" fill="none" stroke="${k}" stroke-width="3"/>
              <circle cx="314" cy="480" r="88" fill="${c}" opacity=".9"/>
@@ -964,18 +1248,17 @@
       <rect x="24" y="24" width="426" height="18" fill="${m.accent}"/>
       <text x="46" y="82" font-family="Inter Tight,sans-serif" font-weight="600" font-size="14" letter-spacing="3" fill="${m.accent}">WEBSITE DEPLOY SOP · MODULE ${m.num}</text>
       <line x1="46" y1="100" x2="428" y2="100" stroke="#141414" stroke-width="1.2"/>
-      <text x="46" y="166" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="34" fill="#141414">${m.title}</text>
-      <text x="46" y="206" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="1.8" fill="#6D6A63">${m.meta}</text>
+      <text x="46" y="166" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="26" fill="#141414">${m.title.slice(0, 14)}</text>
+      <text x="46" y="206" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="1.2" fill="#6D6A63">${m.meta}</text>
       <g>${motifGraphic(m.motif, m.accent)}</g>
       <line x1="46" y1="730" x2="428" y2="730" stroke="#141414" stroke-width="1.2"/>
       <text x="46" y="770" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#141414">CLICK COVER OR PRESS ENTER</text>
-      <text x="46" y="796" font-family="Inter Tight,sans-serif" font-weight="500" font-size="12" letter-spacing="1.5" fill="${m.accent}">点击封面展开完整步骤与直达链接</text>
+      <text x="46" y="796" font-family="Inter Tight,sans-serif" font-weight="500" font-size="12" letter-spacing="1.5" fill="${m.accent}">点击封面展开手把手截图与直达链接</text>
       <rect x="348" y="814" width="80" height="34" fill="none" stroke="#141414" stroke-width="1.5"/>
       <text x="388" y="836" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="14" letter-spacing="2" fill="${m.accent}">FREE</text>
     </svg>`;
   }
 
-  // Build 3x12 = 36 tapes
   const stage = document.getElementById("stage");
   const shelf = document.getElementById("shelf");
   const tapes = [];
@@ -992,19 +1275,13 @@
       el.dataset.i = i;
       el.innerHTML = `<div class="face sp">${makeSpineSVG(m)}</div><div class="face cv">${makeCoverSVG(m)}</div>`;
       stage.appendChild(el);
-      const t = {
-        v, i, el,
-        sp: el.querySelector(".sp"),
-        cv: el.querySelector(".cv"),
-        lift: 0, liftTarget: 0
-      };
+      const t = { v, i, el, sp: el.querySelector(".sp"), cv: el.querySelector(".cv"), lift: 0, liftTarget: 0 };
       el.addEventListener("pointerenter", () => { hover = v; });
       el.addEventListener("pointerleave", () => { if (hover === v) hover = -1; });
       tapes.push(t);
     }
   }
 
-  // Dimensions
   let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth, Hview = window.innerHeight;
   function measure() {
     W = window.innerWidth;
@@ -1022,17 +1299,11 @@
     updateTabs();
   }
 
-  // State: open on Module 04 (GitHub Pages, index 3) in middle copy -> 3 + 12 = 15
   let s = 15, T = 15;
-  let hover = -1;
-  let active = -1;
-  let mx = W / 2, my = Hview / 2;
-  let cx = mx, cy = my;
-  let tiltX = 0, tiltY = 0;
-  let onCover = false;
-  let isOpen = false;
-  let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0;
-  let wheelTimer = null;
+  let hover = -1, active = -1;
+  let mx = W / 2, my = Hview / 2, cx = mx, cy = my;
+  let tiltX = 0, tiltY = 0, onCover = false, isOpen = false;
+  let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0, wheelTimer = null;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const capTitle = document.getElementById("capTitle");
@@ -1046,7 +1317,7 @@
 
   function updateTabs(idx = active) {
     if (idx < 0) return;
-    const cat = catOf(MODULES[idx].cat);
+    const cat = MODULES[idx].cat;
     let activeBtn = tabBtns.find(b => b.dataset.cat === cat) || tabBtns[0];
     tabBtns.forEach(b => b.classList.toggle("is-active", b === activeBtn));
     tabInd.style.width = activeBtn.offsetWidth + "px";
@@ -1062,13 +1333,11 @@
     const next = document.createElement("span");
     next.textContent = newText;
     maskEl.appendChild(next);
-    oldSpans.forEach((sp, idx) => {
+    oldSpans.forEach(sp => {
       if (sp.dataset.leaving) return;
       sp.dataset.leaving = "1";
       sp.style.position = "absolute";
-      sp.style.left = "0";
-      sp.style.right = "0";
-      sp.style.top = "0";
+      sp.style.left = "0"; sp.style.right = "0"; sp.style.top = "0";
       const cur = getComputedStyle(sp).transform;
       sp.animate(
         [{ transform: cur === "none" ? "translateY(0)" : cur }, { transform: `translateY(${-dir * 105}%)` }],
@@ -1088,9 +1357,9 @@
     swapText(capTitle.parentElement, m.title, dir);
     swapText(capSub.parentElement, m.sub, dir);
     swapText(capYear.parentElement, m.meta, dir);
-    capLinks.innerHTML = m.links.map(l =>
-      `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
-    ).join("");
+    capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开图文教程 + 截图</button>` +
+      m.links.map(l => `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("");
+    document.getElementById("openCapBtn").addEventListener("click", openDetail);
     updateTabs(idx);
   }
 
@@ -1100,38 +1369,30 @@
     return r > 0 ? 0.5 : -0.5;
   }
 
-  // Main animation loop
   let lastTime = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
 
-    // Spring scroll
-    if (reduced) {
-      s = T;
-    } else {
+    if (reduced) s = T;
+    else {
       const k = dragging ? 18 : 5.2;
       const diff = T - s;
       if (Math.abs(diff) < 1e-4) s = T;
       else s += diff * (1 - Math.exp(-k * dt));
     }
 
-    // Normalize loop
     if (s > N * 4 || s < -N * 4) {
       const shift = Math.round(s / N) * N;
-      s -= shift;
-      T -= shift;
+      s -= shift; T -= shift;
     }
 
     const curIdx = ((Math.round(s) % N) + N) % N;
-    const dir = T >= s ? 1 : -1;
-    setActive(curIdx, dir);
+    setActive(curIdx, T >= s ? 1 : -1);
 
     const shelfCenterY = Hview / 2;
     const settled = Math.abs(T - s) < 0.3;
-    onCover = !isOpen && settled &&
-      Math.abs(mx - W / 2) < 0.55 * d &&
-      Math.abs(my - shelfCenterY) < 0.55 * H;
+    onCover = !isOpen && settled && Math.abs(mx - W / 2) < 0.55 * d && Math.abs(my - shelfCenterY) < 0.55 * H;
 
     const targetTiltY = onCover ? ((mx - W / 2) / (0.55 * d)) * 9 : ((mx - W / 2) / W) * 5;
     const targetTiltX = onCover ? -((my - shelfCenterY) / (H / 2)) * 6 : 0;
@@ -1145,16 +1406,11 @@
     for (const t of tapes) {
       let r = ((t.v - s) % TOTAL + TOTAL) % TOTAL;
       if (r > TOTAL / 2) r -= TOTAL;
-
       const x = r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
-      if (Math.abs(x) > maxVis) {
-        t.el.style.visibility = "hidden";
-        continue;
-      }
+      if (Math.abs(x) > maxVis) { t.el.style.visibility = "hidden"; continue; }
       t.el.style.visibility = "visible";
 
-      const isHov = (hover === t.v) && Math.abs(r) > 0.5 && !isOpen;
-      t.liftTarget = isHov ? 1 : 0;
+      t.liftTarget = (hover === t.v && Math.abs(r) > 0.5 && !isOpen) ? 1 : 0;
       t.lift += (t.liftTarget - t.lift) * liftEase;
 
       const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
@@ -1170,14 +1426,12 @@
       t.cv.style.setProperty("--shade", ((1 - o) * 0.5).toFixed(3));
     }
 
-    // Play ring
     const ringScale = isOpen ? 0 : smoothstep(Math.max(0, 1 - Math.abs(T - s) * 3));
     playRing.style.left = (W / 2 - 0.5 * d - 6) + "px";
     playRing.style.top = (shelfCenterY + 0.36 * H) + "px";
     playRing.style.transform = `scale(${ringScale})`;
     playRing.style.pointerEvents = ringScale > 0.5 ? "auto" : "none";
 
-    // Cursor follow
     const curEase = 1 - Math.exp(-16 * dt);
     cx += (mx - cx) * curEase;
     cy += (my - cy) * curEase;
@@ -1191,15 +1445,11 @@
     requestAnimationFrame(tick);
   }
 
-  // Inputs
   window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
 
   shelf.addEventListener("pointerdown", e => {
     if (isOpen) return;
-    dragging = true;
-    dragMoved = false;
-    dragStartX = e.clientX;
-    dragT0 = T;
+    dragging = true; dragMoved = false; dragStartX = e.clientX; dragT0 = T;
     shelf.setPointerCapture(e.pointerId);
   });
   shelf.addEventListener("pointermove", e => {
@@ -1211,9 +1461,8 @@
   shelf.addEventListener("pointerup", e => {
     if (!dragging) return;
     dragging = false;
-    if (dragMoved) {
-      T = Math.round(T);
-    } else {
+    if (dragMoved) { T = Math.round(T); }
+    else {
       const tapeEl = e.target.closest(".tape");
       if (tapeEl) {
         const v = Number(tapeEl.dataset.v);
@@ -1256,7 +1505,6 @@
     else if (e.key === "Escape" && isOpen) closeDetail();
   });
 
-  // Detail sheet open & close
   const detail = document.getElementById("detail");
   const closeBtn = document.getElementById("closeBtn");
   const dSub = document.getElementById("dSub");
@@ -1270,14 +1518,13 @@
   const posterArt = document.getElementById("posterArt");
   const blobs = [...document.querySelectorAll("#blobGroup circle")];
   const blobDelays = [0, 120, 220, 300, 360, 420, 180];
-  let inkRaf = null;
-  let lastRect = null;
+  let inkRaf = null, lastRect = null;
 
   document.getElementById("copyBtn").addEventListener("click", () => {
     navigator.clipboard?.writeText(dPromptText.textContent || "");
     const btn = document.getElementById("copyBtn");
     btn.textContent = "已复制";
-    setTimeout(() => { btn.textContent = "复制"; }, 1400);
+    setTimeout(() => { btn.textContent = "复制提示词"; }, 1400);
   });
 
   function getActiveCoverRect() {
@@ -1293,19 +1540,31 @@
   function openDetail() {
     if (isOpen) return;
     isOpen = true;
-    T = Math.round(T);
-    s = T;
+    T = Math.round(T); s = T;
     const m = MODULES[active];
 
     dSub.textContent = m.sub;
     dTitle.textContent = m.title;
     dMeta.textContent = m.meta;
     dSyn.textContent = m.syn;
-    dSteps.innerHTML = m.steps.map(st => `<li>${st}</li>`).join("");
-    dPromptText.textContent = m.prompt;
     dLinks.innerHTML = m.links.map(l =>
       `<a class="d-btn lbl ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
     ).join("");
+    dSteps.innerHTML = m.steps.map((st, idx) => {
+      const media = st.img
+        ? `<div class="step-shot"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></div>`
+        : (st.svg ? `<div class="step-shot">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></div>` : "");
+      const stepUrl = st.linkUrl
+        ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>`
+        : "";
+      return `<div class="step-card">
+        <div class="step-head"><div class="step-num">${idx + 1}</div><div class="step-title">${st.title}</div></div>
+        <div class="step-desc">${st.desc}</div>
+        ${stepUrl}
+        ${media}
+      </div>`;
+    }).join("");
+    dPromptText.textContent = m.prompt;
     dCredit.textContent = m.credit;
 
     posterArt.innerHTML = makeCoverSVG(m);
@@ -1313,38 +1572,28 @@
 
     const rect = getActiveCoverRect();
     lastRect = rect;
-    const top = Math.max(0, rect.top);
-    const left = Math.max(0, rect.left);
-    const right = Math.max(0, W - rect.right);
-    const bottom = Math.max(0, Hview - rect.bottom);
+    const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
+    const right = Math.max(0, W - rect.right), bottom = Math.max(0, Hview - rect.bottom);
 
     detail.style.visibility = "visible";
     detail.scrollTop = 0;
     detail.style.transformOrigin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
 
-    const dur = reduced ? 1 : 1050;
     detail.animate(
       [
         { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`, transform: "rotate(-4.5deg)" },
         { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "rotate(0deg)" }
       ],
-      { duration: dur, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
+      { duration: reduced ? 1 : 1050, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
     );
 
-    const lines = [...detail.querySelectorAll(".d-line")];
-    lines.forEach((line, idx) => {
+    [...detail.querySelectorAll(".d-line")].forEach((line, idx) => {
       line.animate(
-        [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }],
-        {
-          duration: reduced ? 1 : 900,
-          delay: reduced ? 0 : 520 + idx * 65,
-          easing: "cubic-bezier(.2,.8,.2,1)",
-          fill: "both"
-        }
+        [{ transform: "translateY(80px)" }, { transform: "translateY(0)" }],
+        { duration: reduced ? 1 : 850, delay: reduced ? 0 : 480 + idx * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
       );
     });
 
-    // Ink-blot reveal
     const startInk = performance.now() + (reduced ? -5000 : 480);
     cancelAnimationFrame(inkRaf);
     function runInk(now) {
@@ -1353,8 +1602,7 @@
       blobs.forEach((b, idx) => {
         const p = Math.min(1, Math.max(0, (elapsed - blobDelays[idx]) / 1250));
         if (p < 1) done = false;
-        const eased = 1 - Math.pow(1 - p, 3);
-        b.setAttribute("r", (eased * 720).toFixed(1));
+        b.setAttribute("r", ((1 - Math.pow(1 - p, 3)) * 720).toFixed(1));
       });
       if (!done && elapsed < 2400 && isOpen) inkRaf = requestAnimationFrame(runInk);
     }
@@ -1366,10 +1614,8 @@
     isOpen = false;
     cancelAnimationFrame(inkRaf);
     const rect = lastRect || getActiveCoverRect();
-    const top = Math.max(0, rect.top);
-    const left = Math.max(0, rect.left);
-    const right = Math.max(0, W - rect.right);
-    const bottom = Math.max(0, Hview - rect.bottom);
+    const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
+    const right = Math.max(0, W - rect.right), bottom = Math.max(0, Hview - rect.bottom);
 
     const anim = detail.animate(
       [
