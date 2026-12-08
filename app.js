@@ -81,18 +81,18 @@
       id: "overview", cat: "prep", num: "01",
       shortTitle: "选型指南",
       coverDesc: "按手头材料选对免费路线",
-      title: "3 种免费上线方式怎么选",
+      title: "我不会写代码，从哪里开始",
       outcome: "按手头材料选对路线，不走弯路",
       accent: "#1F3FB0",
-      syn: "准备你手头的材料（想法、HTML 文件或代码仓库）。完成后，你会确定自己该走哪一条免费路线。",
-      sourceLabel: "GitHub Pages / 飞书妙搭 / Cloudflare 官方文档",
+      syn: "上线就是把网页变成别人也能打开的网址。先看你现在手里有什么，选下面第一条符合你情况的路线。",
+      sourceLabel: "GitHub Pages 官网",
       sourceUrl: "https://pages.github.com/",
       steps: [
-        { title: "我有想法（还没有代码）→ 选飞书妙搭", desc: "直接输入需求让妙搭生成页面并发布，不用写代码也不用装 Git。", done: "决定用飞书妙搭，进入第 06 课开始搭建。", jumpId: "feishu", jumpLabel: "进入飞书妙搭教程 →" },
-        { title: "已有 HTML（纯静态网页文件）→ 选 GitHub Pages", desc: "把 <code>index.html</code> 和图片资源传到公开仓库，打开 Pages 开关即可拿到公开网址。", done: "决定用 GitHub Pages，进入第 04 课开始上传。", jumpId: "ghpages", jumpLabel: "进入 GitHub Pages 教程 →" },
-        { title: "已有仓库（或需要免费数据库）→ 选 Cloudflare Pages", desc: "适合已有 GitHub 仓库或需要 D1 数据库的项目，免费且不限流量。", done: "决定用 Cloudflare Pages，进入第 07 课开始部署。", jumpId: "cfpages", jumpLabel: "进入 Cloudflare 教程 →" }
+        { title: "只有想法，电脑里还没有网页", desc: "选飞书妙搭。比如你想做活动报名介绍页，可以用一句话告诉它网页给谁看、要放哪些内容。教程里有一段可以直接用的例子。", done: "决定用飞书妙搭，进入第 06 课开始搭建。", jumpId: "feishu", jumpLabel: "进入飞书妙搭教程 →" },
+        { title: "AI 给了我一个网页文件或文件夹", desc: "如果收到的是压缩包，先解压。打开文件夹，找名为 <code>index.html</code> 的首页，双击后如果能在浏览器看到完整网页，可以先走 GitHub Pages。只有代码文本、找不到首页，或双击后不能正常显示时，先用本课底部的提示词请 AI 帮你判断。", done: "决定用 GitHub Pages，进入第 04 课开始上传。", jumpId: "ghpages", jumpLabel: "进入 GitHub Pages 教程 →" },
+        { title: "项目已经在 GitHub 上", desc: "如果你能在 GitHub 打开自己的项目并看到文件列表，就已经有了「仓库」。希望以后上传新版时让平台自动重新部署，可以选 Cloudflare Pages。已有普通展示网页的话，GitHub Pages 也可以继续用。", done: "决定用 Cloudflare Pages，进入第 07 课开始部署。", jumpId: "cfpages", jumpLabel: "进入 Cloudflare 教程 →" }
       ],
-      prompt: "我手头现在有【一个想法 / HTML 网页文件 / React 代码仓库】，访客主要是【国内同事 / 公开用户】，请帮我推荐最省事的上线方案。"
+      prompt: "我第一次发布网页。下面是我手上有的东西：【描述一下，或者贴文件列表；可以只贴文件名】。请先告诉我有没有可以直接打开的首页、是否需要先打包，以及我该看飞书妙搭、GitHub Pages 还是 Cloudflare Pages。请用中文告诉我第一步要做什么。"
     },
     {
       id: "network", cat: "prep", num: "02",
@@ -124,8 +124,8 @@
       sourceLabel: "GitHub Pages 官方目录规范",
       sourceUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site",
       steps: [
-        { title: "确认根目录有小写的 index.html", desc: "打开你的网页文件夹，检查首页文件名是不是全小写的 <code>index.html</code>（不要叫 <code>home.html</code> 或中文名），否则上线后会报 404。", done: "文件夹第一层能直接看到 index.html。" },
-        { title: "检查图片和 CSS/JS 是否使用相对路径", desc: "代码里引用图片应写成 <code>assets/logo.png</code>，不要写成开头带斜杠的 <code>/assets/logo.png</code>，否则在子路径仓库下会裂图。", done: "HTML 和 CSS 中没有以 / 开头的本地资源路径。", svg: UI_MOCK.pathCheck, caption: "路径对比图：去掉开头的 / ，避免子路径下找不到图片" }
+        { title: "打开文件夹，找到网页首页", desc: "解压后打开装网页的那一层文件夹，找全小写的 <code>index.html</code>，然后双击它。Windows 隐藏扩展名时，可能只显示 <code>index</code>，文件类型应是 HTML 文档。", done: "第一层能找到 index.html，双击可以看到网页。" },
+        { title: "先看图片、排版和按钮是否正常", desc: "在浏览器里看看图片和排版，再点一次主要按钮。如果发布后图片消失，把截图和文件列表交给 AI，请它重点检查以斜杠开头的本地资源路径。下图给出了可对照的例子。", done: "页面能正常显示，图片和主要按钮都能用。", svg: UI_MOCK.pathCheck, caption: "路径对比图：去掉开头的 / ，避免子路径下找不到图片" }
       ],
       prompt: "请帮我检查当前网页文件夹：1. 根目录有没有小写的 index.html？2. 里面引用图片、CSS、JS 有没有以 / 开头的绝对路径？请先列出修改建议，我确认后再改。"
     },
@@ -137,15 +137,15 @@
       outcome: "上传网页文件，拿到可分享的网址",
       accent: "#1F3FB0",
       hasChecklist: true,
-      syn: "准备一个 GitHub 账号，以及本地的 HTML、CSS、JS 和图片资源文件夹。完成后，你会拿到一个 <code>https://用户名.github.io/仓库名/</code> 正式网址。",
+      syn: "先登录 GitHub，并在电脑上找到能双击打开的 <code>index.html</code>。把它和同一层里的图片、样式等文件准备好，上传时保持原来的文件夹结构。「仓库」就是 GitHub 上存放这组文件的地方。发布后，知道网址的人就能访问页面；上传前先移走密码、密钥和私人资料。",
       primaryCta: { label: "新建 GitHub 仓库 ↗", url: "https://github.com/new" },
       docLink: { label: "查看 Pages 官方文档 ↗", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
       sourceLabel: "GitHub Pages 发布设置文档",
       sourceUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
       steps: [
-        { title: "新建公开仓库并上传 HTML、CSS、JS 和资源文件", desc: "点上方「新建 GitHub 仓库」，填仓库名并选 <code>Public</code>（公开）。创建后点击页面上的 <code>uploading an existing file</code>，把 <code>index.html</code>、CSS/JS 和图片文件夹一起拖进去，点 <code>Commit changes</code>。", done: "在仓库文件列表里能看到 index.html 和你的资源文件夹。" },
-        { title: "进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 选 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", done: "Branch 显示 main 且页面提示已保存。", svg: UI_MOCK.ghSettings, caption: "GitHub 仓库设置页：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", troubleTitle: "没看到 Visit site？", troubleBody: "1. 刚点 Save 需要等 1~2 分钟，先刷新页面或去仓库顶栏 Actions 看是否出现绿色对勾；<br>2. 若一直没出现，检查仓库是否为 Public 以及根目录是否有小写的 index.html。" },
-        { title: "等待 1~2 分钟刷新，复制正式网址", desc: "刷新当前 Pages 页面，顶部出现绿色提示条 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 后，点击 <code>Visit site</code> 复制网址。", done: "出现 Your site is live at... 绿色提示条，且 Visit site 能打开页面。", svg: UI_MOCK.ghLive, caption: "上线成功提示条：看到绿框后点 Visit site 打开网站" },
+        { title: "把整个网页需要的文件上传到 GitHub", desc: "点上方「新建 GitHub 仓库」，填一个名字，例如 <code>my-first-site</code>，选 <code>Public</code>（公开），再点 <code>Create repository</code>（创建仓库）。进入后点 <code>uploading an existing file</code>，把网页文件夹里的内容一起拖进去，最后点 <code>Commit changes</code>（保存这次上传）。如果仓库已经有文件，入口是 <code>Add file → Upload files</code>。", done: "在仓库文件列表里能看到 index.html 和你的资源文件夹。" },
+        { title: "打开 Pages 发布开关", desc: "在你刚建好的仓库顶部点 <code>Settings</code>（设置），再点左侧 <code>Pages</code>。<code>Source</code> 选 <code>Deploy from a branch</code>，意思是发布你上传到 GitHub 的那组文件。<code>Branch</code> 选存放文件的分支，通常叫 <code>main</code>；首页在文件列表第一层时，目录选 <code>/ (root)</code>。点 <code>Save</code> 保存。", done: "页面显示你选的分支和 / (root)，设置已保存。", svg: UI_MOCK.ghSettings, caption: "GitHub 仓库设置页：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", troubleTitle: "没看到 Visit site？", troubleBody: "1. 刚点 Save 需要等 1~2 分钟，先刷新页面或去仓库顶栏 Actions 看是否出现绿色对勾；<br>2. 若一直没出现，检查仓库是否为 Public 以及根目录是否有小写的 index.html。" },
+        { title: "等发布完成，复制正式网址", desc: "刷新当前 Pages 页面，顶部出现绿色提示条 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 后，点击 <code>Visit site</code> 复制网址。", done: "出现 Your site is live at... 绿色提示条，且 Visit site 能打开页面。", svg: UI_MOCK.ghLive, caption: "上线成功提示条：看到绿框后点 Visit site 打开网站" },
         { title: "用无痕窗口和手机打开验收", desc: "把正式网址贴到浏览器无痕窗口和手机浏览器里分别打开一次，确认图片完整、无需登录、手机不左右晃动。", done: "无痕窗口和手机都能正常访问你的网页。" }
       ],
       prompt: "我已经把网页文件放进了 GitHub 仓库【填仓库地址】，请先帮我检查 index.html 和相对路径是否正确，再告诉我 Settings → Pages 的 Branch 应该选哪一项。"
@@ -157,7 +157,7 @@
       title: "前端框架项目自动构建上线",
       outcome: "用 GitHub Actions 打包需要构建的项目",
       accent: "#141414",
-      syn: "如果你在仓库里看到 <code>package.json</code>，通常说明这是一个 Vite / React / Vue 项目（不是直接写好的纯 HTML）。需要先确认构建命令和产物目录，再用 Actions 自动上线。",
+      syn: "如果项目文件里有 <code>package.json</code>，它可能需要先把代码加工成浏览器能打开的网页，这一步叫「构建」。先确认项目是怎么启动和打包的，再决定是否需要 GitHub Actions 代你执行发布。",
       docLink: { label: "查看 Actions 官方文档 ↗", url: "https://docs.github.com/zh/actions" },
       sourceLabel: "GitHub Actions 官方文档",
       sourceUrl: "https://docs.github.com/zh/actions",
@@ -176,15 +176,15 @@
       outcome: "输入需求生成网页，拿到可分享链接",
       accent: "#1F3FB0",
       hasChecklist: true,
-      syn: "准备一个飞书账号和一段网页需求。完成后，你会拿到一个可分享的链接。",
+      syn: "只有一个想法也可以从这里开始。准备一个飞书账号，想好网页给谁看、要放哪些内容。下面用一张活动介绍页做示例。",
       primaryCta: { label: "打开飞书妙搭平台 ↗", url: "https://miaoda.feishu.cn/" },
       docLink: { label: "查看飞书官方图文教程 ↗", url: "https://www.feishu.cn/content/article/7592171136612306139" },
       sourceLabel: "飞书妙搭官方图文教程",
       sourceUrl: "https://www.feishu.cn/content/article/7592171136612306139",
       steps: [
-        { title: "描述你要做的网页", desc: "在输入框写清楚网页给谁看、要展示什么，选择搭建模式后开始生成。", done: "妙搭生成了可以打开的网页预览。", img: "assets/feishu-step1-create.png", caption: "创建应用界面：在输入框填写需求并选择搭建模式" },
-        { title: "预览桌面与手机效果", desc: "查看生成的网页成品效果（如图为团建活动网页示例），重点检查手机端文字排版和按钮跳转。", done: "电脑端和手机端页面都显示完整、无错位。", img: "assets/feishu-step2-preview.png", caption: "成品预览界面：检查排版、图片与按钮是否正常" },
-        { title: "发布并确认可见范围", desc: "点击右上角「发布」，先在发布面板确认可见范围，再复制链接，请一位目标读者打开确认权限符合预期。", done: "一位目标读者已成功打开页面。", img: "assets/feishu-step3-publish.png", caption: "发布面板：先确认右上角可见范围，再复制下方的访问链接", troubleTitle: "别人打不开链接怎么办？", troubleBody: "1. 检查发布面板里的可见范围是否误选成「仅自己可见」或「仅组织内」；<br>2. 重新保存权限后，请目标读者刷新原链接重试。" }
+        { title: "描述你要做的网页", desc: "打开飞书妙搭，把这句话粘到输入框，再换成自己的内容。<br><br>「帮我做一个活动介绍页，给第一次参加的人看。放上活动时间、地点和报名方式，手机上也能看清。还没确定的信息先写『待补充』。」<br><br>如果界面让你选模式，做介绍页时选仅前端页面或对应的网页模式，然后开始生成。", done: "妙搭生成了可以打开的网页预览。", img: "assets/feishu-step1-create.png", caption: "创建应用界面：在输入框填写需求并选择搭建模式" },
+        { title: "预览桌面与手机效果", desc: "在预览里核对活动时间、地点和报名链接，再试一下手机布局。想改哪里就在对话里直接说，例如「把报名按钮放到活动时间下面」。发布前把剩下的「待补充」换成真实信息。", done: "电脑端和手机端页面都显示完整、无错位。", img: "assets/feishu-step2-preview.png", caption: "成品预览界面：检查排版、图片与按钮是否正常" },
+        { title: "发布并确认可见范围", desc: "点右上角「发布」，先看发布面板里谁能访问。只给组织内同事看，就选对应的组织范围；要发给外部的人，确认界面允许并选了适合的访问范围。发布后复制网址，发给一位目标读者试开。", done: "一位目标读者已成功打开页面。", img: "assets/feishu-step3-publish.png", caption: "发布面板：先确认右上角可见范围，再复制下方的访问链接", troubleTitle: "别人打不开链接怎么办？", troubleBody: "1. 检查发布面板里的可见范围是否误选成「仅自己可见」或「仅组织内」；<br>2. 重新保存权限后，请目标读者刷新原链接重试。" }
       ],
       prompt: "我想用飞书妙搭做一个【填网页主题】页面，目标读者是【填人群】，请帮我写一段清晰的妙搭需求描述和页面模块清单。"
     },
@@ -196,7 +196,7 @@
       outcome: "连接 GitHub 仓库，拿到 pages.dev 网址",
       accent: "#C8432B",
       hasChecklist: true,
-      syn: "准备一个 Cloudflare 账号和已上传代码的 GitHub 仓库。完成后，你会拿到一个免费的 <code>https://xxx.pages.dev</code> 正式网址。",
+      syn: "准备一个 Cloudflare 账号，再打开你的 GitHub 项目，确认能看到网页文件。Cloudflare 会读取这个项目并给你一个 <code>pages.dev</code> 网址。如果文件仍只在电脑里，先看第 04 课的上传步骤。",
       primaryCta: { label: "打开 Cloudflare 控制台 ↗", url: "https://dash.cloudflare.com/" },
       docLink: { label: "查看构建配置文档 ↗", url: "https://developers.cloudflare.com/pages/configuration/build-configuration/" },
       sourceLabel: "Cloudflare Pages 构建配置文档",
@@ -221,7 +221,7 @@
         { title: "进入左侧菜单「计算 → Workers 和 Pages」", desc: "在 Cloudflare 控制台左侧菜单展开「计算」，点击「Workers 和 Pages」。", done: "进入 Workers 和 Pages 管理列表页。", img: "assets/new-cf-workers-pages-full.png", caption: "左侧导航栏：展开「计算」并点击「Workers 和 Pages」" },
         { title: "点击右上角「创建应用程序」", desc: "在页面右上角找到并点击蓝色的「创建应用程序」按钮。", done: "跳转到创建应用程序选择页。", img: "assets/new-cf-workers-pages.png", caption: "页面右上角的蓝色「创建应用程序」按钮" },
         { title: "选择「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或滚动到底部点击「想要部署 Pages？开始使用」。", done: "进入导入 Git 存储库界面。", img: "assets/new-cf-create-page-full.png", caption: "点击「Continue with GitHub」或底部「开始使用」" },
-        { title: "导入仓库并填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite 前端项目</strong>：构建命令 <code>npm run build</code>，输出目录 <code>dist</code>", done: "构建命令和输出目录填写完毕，点击「保存并部署」。", img: "assets/new-cf-pages-create.png", caption: "导入 Git 存储库：选择对应仓库并配置构建参数", troubleTitle: "不知道输出目录怎么填？", troubleBody: "1. 根目录直接有 index.html 的纯静态网站：构建命令留空，输出目录填 /；<br>2. Vite 项目填 dist；Create React App 项目填 build；不清楚时直接把 package.json 发给 AI 确认。" },
+        { title: "选中项目，再决定发布哪一层文件", desc: "允许 Cloudflare 读取要发布的 GitHub 仓库，再选你的项目。「构建命令」是发布前用来生成网页的指令；「输出目录」是装着成品网页的文件夹。<br>• <strong>第一层就是能直接打开的网页首页</strong>：构建命令留空，输出目录指向首页所在位置；首页在项目第一层时填 <code>/</code>。<br>• <strong>确认是 Vite 项目</strong>：常见填法是 <code>npm run build</code> 和 <code>dist</code>，以项目实际生成的文件夹为准。", done: "构建命令和输出目录填写完毕，点击「保存并部署」。", img: "assets/new-cf-pages-create.png", caption: "导入 Git 存储库：选择对应仓库并配置构建参数", troubleTitle: "不知道输出目录怎么填？", troubleBody: "1. 根目录直接有 index.html 的纯静态网站：构建命令留空，输出目录填 /；<br>2. Vite 项目填 dist；Create React App 项目填 build；分不清时，把仓库首页的文件列表和 package.json 里的 scripts 一栏发给 AI，问清楚怎么填再保存。" },
         { title: "查看部署列表并验收 pages.dev 网址", desc: "等待构建完成，在「部署」列表确认状态为成功，复制生成的 <code>https://xxx.pages.dev</code> 网址并用无痕窗口和手机试开。", done: "部署列表显示成功，并出现 pages.dev 网址。", img: "assets/new-cf-pages-deployments-list.png", caption: "部署列表：状态为成功后点击右侧访问链接验收" }
       ],
       prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请帮我查看项目结构，告诉我「构建命令」和「输出目录」分别填什么。"
