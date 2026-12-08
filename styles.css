@@ -87,12 +87,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   cursor: pointer;
 }
 
-/* Hero Cover Header */
+/* Hero Cover Header: Left Text + Right Featured Book */
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 40px;
+  align-items: center;
+  padding: 16px 0 28px;
+  border-bottom: 1px solid var(--border-paper);
+}
 .home-hero {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-top: 8px;
+  gap: 16px;
 }
 .home-title {
   font-family: var(--serif);
@@ -105,39 +112,15 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   font-size: 16px;
   line-height: 1.65;
   color: var(--muted);
-  max-width: 680px;
+  max-width: 560px;
 }
 
-/* Resume Last Step Banner */
-.resume-banner {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
-  background: var(--cobalt-soft);
-  border-radius: 4px;
-}
-.resume-banner.is-show { display: flex; flex-wrap: wrap; }
-.resume-text { font-size: 14px; color: var(--ink); }
-.resume-text strong { color: var(--cobalt); }
-.resume-go {
-  min-height: 36px;
-  padding: 0 14px;
-  background: var(--cobalt);
-  color: #fff;
-  border: none;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.resume-go:hover { background: var(--cobalt-hover); }
-
-/* 3-Route Quick Entry */
+/* 3-Route Quick Entry (Stacked cleanly in left column) */
 .entry-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
 }
 .entry-pill {
   display: flex;
@@ -151,15 +134,108 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   color: var(--ink);
   font-size: 14px;
   cursor: pointer;
-  transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease);
+  transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
 }
 .entry-pill strong { font-weight: 600; color: var(--cobalt); white-space: nowrap; }
+.entry-pill.is-featured,
 .entry-pill:hover {
   background: var(--cobalt);
   color: #fff;
   border-color: var(--cobalt);
 }
+.entry-pill.is-featured strong,
 .entry-pill:hover strong { color: #fff; }
+
+/* Right Featured Book Showcase */
+.hero-book-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.hero-book-stage {
+  position: relative;
+  width: 260px;
+  height: 360px;
+  perspective: 1200px;
+}
+.hero-book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--sheet);
+  border: 1px solid var(--border-paper);
+  border-left: 6px solid var(--book-accent, #3D5A80);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -22px rgba(20, 16, 10, .35);
+  transition: transform .22s var(--ease), opacity .22s var(--ease);
+}
+.hero-book.is-swapping {
+  transform: translateX(10px) scale(0.96);
+  opacity: 0.72;
+}
+.hero-book-ripple {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 60%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-book.is-rippling .hero-book-ripple {
+  animation: bookRipple .65s var(--ease) forwards;
+}
+@keyframes bookRipple {
+  0% { transform: scale(0.2); opacity: 0.75; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.hero-book-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--book-accent, #3D5A80);
+}
+.hero-book-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 6px;
+}
+.hero-book-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 10px 0;
+}
+.hero-book-art svg { width: 100%; height: auto; display: block; }
+.hero-book-foot {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cobalt);
+  border-top: 1px solid var(--border-paper);
+  padding-top: 10px;
+}
+.hero-book-outcome {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.shelf-section-head {
+  text-align: center;
+  padding-top: 12px;
+}
+.shelf-section-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
 
 /* Single Tab Bar */
 .tabs-wrap {
@@ -338,17 +414,45 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .foot a { color: var(--cobalt); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
 
-/* Book / Detail Sheet */
+/* Resume Last Step Banner */
+.resume-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--cobalt-soft);
+  border-radius: 4px;
+}
+.resume-banner.is-show { display: flex; flex-wrap: wrap; }
+.resume-text { font-size: 14px; color: var(--ink); }
+.resume-text strong { color: var(--cobalt); }
+.resume-go {
+  min-height: 36px;
+  padding: 0 14px;
+  background: var(--cobalt);
+  color: #fff;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.resume-go:hover { background: var(--cobalt-hover); }
+
+/* Book / Detail Sheet (~300ms page-turn feel) */
 .detail {
   position: fixed; inset: 0; z-index: 60;
   background: var(--sheet);
-  opacity: 0; visibility: hidden; transform: translateY(16px);
-  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
+  opacity: 0; visibility: hidden;
+  transform-origin: right center;
+  transform: translateX(24px) scale(0.985);
+  transition: opacity .28s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
   overflow-y: auto;
 }
 .detail.is-open {
-  opacity: 1; visibility: visible; transform: translateY(0);
-  transition: opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear 0s;
+  opacity: 1; visibility: visible;
+  transform: translateX(0) scale(1);
+  transition: opacity .28s var(--ease), transform .3s var(--ease), visibility 0s linear 0s;
 }
 .detail-top {
   position: sticky; top: 0; height: 64px; padding: 0 28px;
@@ -617,7 +721,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   .home-shell { padding: 0 14px 28px; gap: 16px; }
   .topbar { height: 56px; }
   .logo { font-size: 18px; }
-  .entry-bar { grid-template-columns: 1fr; gap: 8px; }
+  .hero-split { grid-template-columns: 1fr; gap: 20px; padding: 8px 0 20px; }
+  .hero-book-col { display: none; }
   .entry-pill { min-height: 48px; }
   .tabs-wrap { justify-content: flex-start; }
   .tab, .tab-ind { height: 44px; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网站部署上线 SOP · 新手图文手册</title>
 <meta name="description" content="把你的网页发布到网上：飞书妙搭、GitHub Pages、Cloudflare Pages 三大免费方案，步骤直达链接、真实截图与断点续读。">
-<link rel="stylesheet" href="styles.css?v=18.0">
+<link rel="stylesheet" href="styles.css?v=19.0">
 </head>
 <body>
 
@@ -18,19 +18,39 @@
     <div class="topbar-right"></div>
   </header>
 
-  <section class="home-hero">
-    <h1 class="home-title">把你的网页发布到网上</h1>
-    <p class="home-sub">按你手头的材料选一条免费路线，跟着截图做完，拿到可分享给别人的正式网址。</p>
-    <div class="resume-banner" id="resumeBanner">
-      <span class="resume-text" id="resumeText"></span>
-      <button class="resume-go" id="resumeGoBtn" type="button">继续上次进度 →</button>
+  <section class="hero-split" aria-label="选择你的上线路线">
+    <div class="home-hero">
+      <h1 class="home-title">把你的网页发布到网上</h1>
+      <p class="home-sub">按你手头的材料选一条免费路线，跟着截图做完，拿到可分享给别人的正式网址。</p>
+      <div class="resume-banner" id="resumeBanner">
+        <span class="resume-text" id="resumeText"></span>
+        <button class="resume-go" id="resumeGoBtn" type="button">继续上次进度 →</button>
+      </div>
+      <div class="entry-bar" aria-label="按手头材料选择路线">
+        <button class="entry-pill" type="button" data-entry="feishu"><span>我想用文字生成网页</span><strong>飞书妙搭 →</strong></button>
+        <button class="entry-pill is-featured" type="button" data-entry="ghpages"><span>我已有 HTML 网页文件</span><strong>GitHub Pages →</strong></button>
+        <button class="entry-pill" type="button" data-entry="cfpages"><span>我想从仓库自动部署</span><strong>Cloudflare Pages →</strong></button>
+      </div>
+    </div>
+
+    <div class="hero-book-col">
+      <div class="hero-book-stage">
+        <div class="hero-book" id="heroBook" tabindex="0" role="button" aria-label="打开当前选中路线的教程">
+          <div class="hero-book-ripple"></div>
+          <div>
+            <div class="hero-book-kicker" id="heroBookKicker">第 04 课 · GitHub Pages</div>
+            <div class="hero-book-title" id="heroBookTitle">GitHub 上线</div>
+          </div>
+          <div class="hero-book-art" id="heroBookArt"></div>
+          <div class="hero-book-foot" id="heroBookFoot">点击封面翻开正文 →</div>
+        </div>
+      </div>
+      <p class="hero-book-outcome" id="heroBookOutcome">上传网页文件，拿到可分享的网址</p>
     </div>
   </section>
 
-  <div class="entry-bar" aria-label="按手头材料选择路线">
-    <button class="entry-pill" type="button" data-entry="feishu"><span>我想用文字生成网页</span><strong>飞书妙搭 →</strong></button>
-    <button class="entry-pill" type="button" data-entry="ghpages"><span>我已有 HTML 网页文件</span><strong>GitHub Pages →</strong></button>
-    <button class="entry-pill" type="button" data-entry="cfpages"><span>我想从仓库自动部署</span><strong>Cloudflare Pages →</strong></button>
+  <div class="shelf-section-head">
+    <div class="shelf-section-label">全部 12 课书架 · 左右翻阅或按分类筛选</div>
   </div>
 
   <div class="tabs-wrap">
@@ -67,7 +87,7 @@
 
   <footer class="foot">
     <span>左右切换章节，点「打开本课」查看步骤</span>
-    <span>V18.0 · <a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span>
+    <span>V19.0 · <a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span>
   </footer>
 </div>
 
@@ -78,7 +98,6 @@
     <div class="detail-top-center" id="detailTopTitle">网站部署上线 SOP</div>
     <button class="text-btn detail-copy-link" id="copyLessonLinkBtn" type="button">复制链接</button>
   </div>
-  <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
 
   <div class="mobile-toc-bar">
     <button class="mobile-toc-toggle" id="mobileTocBtn" type="button" aria-expanded="false">
@@ -132,6 +151,6 @@
   </div>
 </div>
 
-<script src="app.js?v=18.0"></script>
+<script src="app.js?v=19.0"></script>
 </body>
 </html>

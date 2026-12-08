@@ -344,7 +344,6 @@
   const mobileTocBtn = document.getElementById("mobileTocBtn");
   const mobileTocDrawer = document.getElementById("mobileTocDrawer");
   const lightbox = document.getElementById("lightbox");
-  const copyFeedback = document.getElementById("copyFeedback");
   const resumeBanner = document.getElementById("resumeBanner");
   const resumeText = document.getElementById("resumeText");
   const resumeGoBtn = document.getElementById("resumeGoBtn");
@@ -598,7 +597,108 @@
   });
   document.getElementById("logoHomeBtn").addEventListener("click", () => buildShelf("all", 3));
 
-  document.querySelectorAll("[data-entry]").forEach(btn => {
+  const HERO_BOOKS = {
+    feishu: {
+      accent: "#1B2A4A",
+      kicker: "第 06 课 · 飞书妙搭",
+      title: "飞书发布",
+      outcome: "输入需求生成网页，拿到可分享链接",
+      svg: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="200" height="130" rx="6" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+        <rect x="10" y="10" width="200" height="24" rx="6" fill="#1B2A4A"/>
+        <circle cx="24" cy="22" r="3.5" fill="#EDEBE6"/><circle cx="35" cy="22" r="3.5" fill="#EDEBE6"/>
+        <rect x="24" y="46" width="84" height="46" rx="4" fill="#E9EEFF" stroke="#1B2A4A"/>
+        <line x1="120" y1="52" x2="192" y2="52" stroke="#1B2A4A" stroke-width="2"/>
+        <line x1="120" y1="64" x2="180" y2="64" stroke="#6D6A63" stroke-width="1.5"/>
+        <line x1="120" y1="76" x2="165" y2="76" stroke="#6D6A63" stroke-width="1.5"/>
+        <rect x="24" y="106" width="172" height="20" rx="4" fill="#1F3FB0"/>
+        <text x="110" y="120" text-anchor="middle" font-size="9" fill="#FFFFFF">生成页面预览</text>
+      </svg>`
+    },
+    ghpages: {
+      accent: "#3D5A80",
+      kicker: "第 04 课 · GitHub Pages",
+      title: "GitHub 上线",
+      outcome: "上传网页文件，拿到可分享的网址",
+      svg: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="14" width="110" height="80" rx="4" fill="#FFFFFF" stroke="#3D5A80" stroke-width="1.5"/>
+        <text x="28" y="36" font-family="monospace" font-size="10" fill="#141414">index.html</text>
+        <text x="28" y="54" font-family="monospace" font-size="10" fill="#6D6A63">styles.css</text>
+        <text x="28" y="72" font-family="monospace" font-size="10" fill="#6D6A63">assets/</text>
+        <path d="M134 54 H158" stroke="#1F3FB0" stroke-width="2" stroke-dasharray="3 2"/>
+        <rect x="34" y="106" width="170" height="30" rx="15" fill="#E9EEFF" stroke="#1F3FB0" stroke-width="1.5"/>
+        <text x="119" y="125" text-anchor="middle" font-family="monospace" font-size="10" font-weight="600" fill="#1F3FB0">username.github.io</text>
+      </svg>`
+    },
+    cfpages: {
+      accent: "#4A607A",
+      kicker: "第 07 课 · Cloudflare Pages",
+      title: "Cloudflare 部署",
+      outcome: "连接 GitHub 仓库，拿到 pages.dev 网址",
+      svg: `<svg viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="24" width="54" height="44" rx="4" fill="#FFFFFF" stroke="#4A607A" stroke-width="1.5"/>
+        <text x="43" y="50" text-anchor="middle" font-size="10" fill="#141414">Git</text>
+        <path d="M74 46 H94" stroke="#4A607A" stroke-width="1.5"/>
+        <rect x="96" y="24" width="54" height="44" rx="4" fill="#E9EEFF" stroke="#1F3FB0" stroke-width="1.5"/>
+        <text x="123" y="50" text-anchor="middle" font-size="10" fill="#1F3FB0">Build</text>
+        <path d="M154 46 H172" stroke="#4A607A" stroke-width="1.5"/>
+        <rect x="30" y="96" width="166" height="32" rx="4" fill="#4A607A"/>
+        <text x="113" y="116" text-anchor="middle" font-family="monospace" font-size="10" fill="#FFFFFF">https://xxx.pages.dev</text>
+      </svg>`
+    }
+  };
+
+  let featuredRouteId = "ghpages";
+  const heroBook = document.getElementById("heroBook");
+  const heroBookKicker = document.getElementById("heroBookKicker");
+  const heroBookTitle = document.getElementById("heroBookTitle");
+  const heroBookArt = document.getElementById("heroBookArt");
+  const heroBookOutcome = document.getElementById("heroBookOutcome");
+  const entryPills = [...document.querySelectorAll("[data-entry]")];
+
+  function setHeroBook(routeId, animate = true) {
+    if (!HERO_BOOKS[routeId] || (routeId === featuredRouteId && animate)) return;
+    featuredRouteId = routeId;
+    entryPills.forEach(p => p.classList.toggle("is-featured", p.dataset.entry === routeId));
+    const b = HERO_BOOKS[routeId];
+    const apply = () => {
+      heroBook.style.setProperty("--book-accent", b.accent);
+      heroBookKicker.textContent = b.kicker;
+      heroBookTitle.textContent = b.title;
+      heroBookArt.innerHTML = b.svg;
+      heroBookOutcome.textContent = b.outcome;
+    };
+    if (!animate || reducedMotion) {
+      apply();
+      return;
+    }
+    heroBook.classList.add("is-swapping");
+    setTimeout(() => {
+      apply();
+      heroBook.classList.remove("is-swapping");
+    }, 110);
+  }
+
+  heroBook.addEventListener("pointerenter", () => {
+    if (reducedMotion) return;
+    heroBook.classList.remove("is-rippling");
+    void heroBook.offsetWidth;
+    heroBook.classList.add("is-rippling");
+  });
+  heroBook.addEventListener("click", () => {
+    const idx = MODULES.findIndex(m => m.id === featuredRouteId);
+    if (idx >= 0) { buildShelf("all", idx); openDetail(idx, heroBook); }
+  });
+  heroBook.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      heroBook.click();
+    }
+  });
+
+  entryPills.forEach(btn => {
+    btn.addEventListener("mouseenter", () => setHeroBook(btn.dataset.entry, true));
+    btn.addEventListener("focus", () => setHeroBook(btn.dataset.entry, true));
     btn.addEventListener("click", () => {
       const idx = MODULES.findIndex(m => m.id === btn.dataset.entry);
       if (idx >= 0) {
@@ -607,6 +707,8 @@
       }
     });
   });
+
+  setHeroBook("ghpages", false);
 
   function renderTocList(container, curIdx) {
     container.innerHTML = MODULES.map((item, i) => `
@@ -700,13 +802,16 @@
     renderTocList(mobilePosterNav, idx);
 
     if (targetStepNum) {
-      requestAnimationFrame(() => {
+      const scrollToStep = (smooth) => {
         const card = document.getElementById(`step-card-${targetStepNum}`);
-        if (card) {
-          card.classList.add("is-highlighted");
-          card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-        }
-      });
+        if (!card) return;
+        card.classList.add("is-highlighted");
+        const topH = detail.querySelector(".detail-top")?.offsetHeight || 64;
+        const targetTop = Math.max(0, card.offsetTop - topH - 12);
+        detail.scrollTo({ top: targetTop, behavior: smooth && !reducedMotion ? "smooth" : "auto" });
+      };
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToStep(false)));
+      setTimeout(() => scrollToStep(true), 320);
     }
   }
 
@@ -744,41 +849,28 @@
     mobileTocBtn.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  let feedbackTimer = null;
-  function showFeedback(msg) {
-    copyFeedback.textContent = msg;
-    copyFeedback.classList.add("is-show");
-    clearTimeout(feedbackTimer);
-    feedbackTimer = setTimeout(() => copyFeedback.classList.remove("is-show"), 2000);
-  }
-
-  async function copyToClipboard(text, okMsg) {
+  async function copyInPlace(btn, text, origLabel, okLabel = "已复制 ✓") {
     try {
       await navigator.clipboard.writeText(text);
-      showFeedback(okMsg);
+      btn.textContent = okLabel;
     } catch {
-      showFeedback("复制失败，请从地址栏复制");
+      btn.textContent = "复制失败";
     }
+    setTimeout(() => { btn.textContent = origLabel; }, 1600);
   }
 
   document.getElementById("copyLessonLinkBtn").addEventListener("click", () => {
+    const btn = document.getElementById("copyLessonLinkBtn");
     const idx = openedModuleIdx >= 0 ? openedModuleIdx : activeModuleIdx;
     const id = MODULES[idx]?.id || "";
     const url = location.origin + location.pathname + (id ? "#" + id : "");
-    copyToClipboard(url, "已复制本课链接");
+    copyInPlace(btn, url, "复制链接");
   });
 
-  document.getElementById("copyBtn").addEventListener("click", async () => {
+  document.getElementById("copyBtn").addEventListener("click", () => {
     const text = document.getElementById("dPromptText").textContent || "";
     const btn = document.getElementById("copyBtn");
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = "已复制";
-      setTimeout(() => { btn.textContent = "复制提示词"; }, 1400);
-    } catch {
-      btn.textContent = "复制失败";
-      setTimeout(() => { btn.textContent = "复制提示词"; }, 1400);
-    }
+    copyInPlace(btn, text, "复制提示词");
   });
 
   detail.addEventListener("click", e => {
@@ -789,7 +881,7 @@
       const id = MODULES[idx]?.id || "";
       saveLastStep(idx, stepNum);
       const url = location.origin + location.pathname + `#${id}/step-${stepNum}`;
-      copyToClipboard(url, `已复制第 ${stepNum} 步链接`);
+      copyInPlace(shareBtn, url, "分享这步");
       return;
     }
 
