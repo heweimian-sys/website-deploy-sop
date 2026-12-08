@@ -1,382 +1,594 @@
 (() => {
   const UI_MOCK = {
-    pathCheck: `<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
-      <rect width="720" height="190" fill="#F8FAFC"/>
-      <rect x="20" y="18" width="330" height="154" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
-      <text x="38" y="48" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#B91C1C">✕ 错误写法（上线后会裂图/没样式）</text>
-      <text x="38" y="84" font-family="monospace" font-size="13" fill="#0F172A">&lt;img src="/assets/logo.png"&gt;</text>
-      <text x="38" y="114" font-family="sans-serif" font-size="12" fill="#64748B">开头带斜杠 / 会找不到仓库子目录里的图片</text>
-      <rect x="370" y="18" width="330" height="154" rx="8" fill="#ECFDF5" stroke="#0D9373" stroke-width="1.5"/>
-      <text x="388" y="48" font-family="sans-serif" font-size="13.5" font-weight="700" fill="#0D9373">✓ 正确写法（相对路径，直接可用）</text>
-      <text x="388" y="84" font-family="monospace" font-size="13" fill="#0F172A">&lt;img src="assets/logo.png"&gt;</text>
-      <text x="388" y="114" font-family="sans-serif" font-size="12" fill="#334155">同时确认仓库根目录有小写的 index.html</text>
+    ghSettings: `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="340" fill="#f6f8fa"/>
+      <rect width="720" height="48" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">heweimian-sys / website-deploy-sop</text>
+      <rect x="275" y="14" width="52" height="22" rx="11" fill="none" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="301" y="29" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1F3FB0">Public</text>
+      <rect x="0" y="48" width="720" height="42" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="26" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Code</text>
+      <text x="86" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Issues</text>
+      <text x="155" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Pull requests</text>
+      <text x="264" y="74" font-family="sans-serif" font-size="13" fill="#656d76">Actions</text>
+      <rect x="336" y="54" width="78" height="30" rx="6" fill="#eaeef2" stroke="#C8432B" stroke-width="2.5"/>
+      <text x="375" y="74" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#C8432B">Settings</text>
+      <circle cx="416" cy="54" r="11" fill="#C8432B"/><text x="416" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+      <rect x="24" y="108" width="180" height="210" fill="#ffffff" stroke="#d0d7de" rx="6"/>
+      <text x="40" y="136" font-family="sans-serif" font-size="12" fill="#656d76">General</text>
+      <text x="40" y="166" font-family="sans-serif" font-size="12" fill="#656d76">Collaborators</text>
+      <rect x="32" y="182" width="164" height="32" rx="6" fill="#e8eefc" stroke="#1F3FB0" stroke-width="2.5"/>
+      <text x="44" y="202" font-family="sans-serif" font-size="13" font-weight="700" fill="#1F3FB0">Pages</text>
+      <circle cx="196" cy="182" r="11" fill="#1F3FB0"/><text x="196" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+      <rect x="224" y="108" width="472" height="210" fill="#ffffff" stroke="#d0d7de" rx="6"/>
+      <text x="246" y="138" font-family="sans-serif" font-size="16" font-weight="600" fill="#1f2328">GitHub Pages</text>
+      <text x="246" y="166" font-family="sans-serif" font-size="12" fill="#656d76">Build and deployment → Source</text>
+      <rect x="246" y="176" width="210" height="30" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="258" y="196" font-family="sans-serif" font-size="12" fill="#1f2328">Deploy from a branch ▾</text>
+      <text x="246" y="230" font-family="sans-serif" font-size="12" fill="#656d76">Branch</text>
+      <rect x="246" y="240" width="96" height="32" rx="6" fill="#f6f8fa" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="260" y="260" font-family="sans-serif" font-size="12" font-weight="600" fill="#1f2328">main ▾</text>
+      <rect x="352" y="240" width="106" height="32" rx="6" fill="#f6f8fa" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="366" y="260" font-family="sans-serif" font-size="12" font-weight="600" fill="#1f2328">/ (root) ▾</text>
+      <rect x="470" y="240" width="76" height="32" rx="6" fill="#1F3FB0"/>
+      <text x="508" y="260" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">Save</text>
+      <circle cx="546" cy="240" r="11" fill="#C8432B"/><text x="546" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
     </svg>`,
-    ghSettings: `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg">
-      <rect width="720" height="330" fill="#F8FAFC"/>
-      <rect width="720" height="46" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="24" y="28" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F172A">heweimian-sys / website-deploy-sop</text>
-      <rect x="275" y="12" width="52" height="22" rx="11" fill="#ECFDF5" stroke="#0D9373" stroke-width="1.5"/>
-      <text x="301" y="27" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#0D9373">Public</text>
-      <rect x="0" y="46" width="720" height="40" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="26" y="71" font-family="sans-serif" font-size="13" fill="#64748B">Code</text>
-      <text x="86" y="71" font-family="sans-serif" font-size="13" fill="#64748B">Issues</text>
-      <text x="155" y="71" font-family="sans-serif" font-size="13" fill="#64748B">Pull requests</text>
-      <text x="264" y="71" font-family="sans-serif" font-size="13" fill="#64748B">Actions</text>
-      <rect x="336" y="51" width="78" height="30" rx="6" fill="#ECFDF5" stroke="#0D9373" stroke-width="2"/>
-      <text x="375" y="71" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9373">Settings</text>
-      <circle cx="416" cy="51" r="11" fill="#0D9373"/><text x="416" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
-      <rect x="24" y="102" width="180" height="206" fill="#FFFFFF" stroke="#E2E8F0" rx="8"/>
-      <text x="40" y="132" font-family="sans-serif" font-size="12" fill="#64748B">General</text>
-      <text x="40" y="162" font-family="sans-serif" font-size="12" fill="#64748B">Collaborators</text>
-      <rect x="32" y="178" width="164" height="32" rx="6" fill="#ECFDF5" stroke="#0D9373" stroke-width="2"/>
-      <text x="44" y="198" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9373">Pages</text>
-      <circle cx="196" cy="178" r="11" fill="#0D9373"/><text x="196" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
-      <rect x="224" y="102" width="472" height="206" fill="#FFFFFF" stroke="#E2E8F0" rx="8"/>
-      <text x="246" y="132" font-family="sans-serif" font-size="16" font-weight="600" fill="#0F172A">GitHub Pages</text>
-      <text x="246" y="160" font-family="sans-serif" font-size="12" fill="#64748B">Build and deployment → Source</text>
-      <rect x="246" y="170" width="210" height="30" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
-      <text x="258" y="190" font-family="sans-serif" font-size="12" fill="#0F172A">Deploy from a branch ▾</text>
-      <text x="246" y="224" font-family="sans-serif" font-size="12" fill="#64748B">Branch</text>
-      <rect x="246" y="234" width="96" height="32" rx="6" fill="#F8FAFC" stroke="#0D9373" stroke-width="1.5"/>
-      <text x="260" y="254" font-family="sans-serif" font-size="12" font-weight="600" fill="#0F172A">main ▾</text>
-      <rect x="352" y="234" width="106" height="32" rx="6" fill="#F8FAFC" stroke="#0D9373" stroke-width="1.5"/>
-      <text x="366" y="254" font-family="sans-serif" font-size="12" font-weight="600" fill="#0F172A">/ (root) ▾</text>
-      <rect x="470" y="234" width="76" height="32" rx="6" fill="#0D9373"/>
-      <text x="508" y="254" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">Save</text>
-      <circle cx="546" cy="234" r="11" fill="#0F172A"/><text x="546" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+    ghLive: `<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="190" fill="#f6f8fa"/>
+      <rect x="24" y="24" width="672" height="142" rx="8" fill="#ffffff" stroke="#1F3FB0" stroke-width="2"/>
+      <rect x="44" y="44" width="632" height="46" rx="6" fill="#eef6ee" stroke="#1a7f37"/>
+      <text x="60" y="72" font-family="sans-serif" font-size="14" font-weight="600" fill="#1a7f37">✓ Your site is live at https://你的用户名.github.io/仓库名/</text>
+      <rect x="44" y="106" width="128" height="36" rx="6" fill="#1F3FB0"/>
+      <text x="108" y="129" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fff">Visit site ↗</text>
+      <text x="190" y="129" font-family="sans-serif" font-size="13" fill="#656d76">等待 1~2 分钟后刷新页面，点击此按钮即可访问！</text>
     </svg>`,
-    ghLive: `<svg viewBox="0 0 720 175" xmlns="http://www.w3.org/2000/svg">
-      <rect width="720" height="175" fill="#F8FAFC"/>
-      <rect x="24" y="20" width="672" height="135" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <rect x="44" y="38" width="632" height="44" rx="6" fill="#ECFDF5" stroke="#0D9373"/>
-      <text x="60" y="65" font-family="sans-serif" font-size="14" font-weight="600" fill="#0D9373">✓ Your site is live at https://你的用户名.github.io/仓库名/</text>
-      <rect x="44" y="98" width="128" height="36" rx="6" fill="#0D9373"/>
-      <text x="108" y="121" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#fff">Visit site ↗</text>
-      <text x="190" y="121" font-family="sans-serif" font-size="13" fill="#64748B">等待 1~2 分钟后刷新页面，点击此按钮即可访问</text>
+    ghActions: `<svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="220" fill="#f6f8fa"/>
+      <rect x="24" y="20" width="672" height="180" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+      <text x="44" y="52" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">仓库顶部 → Actions（查看每次上线是否成功）</text>
+      <rect x="44" y="70" width="632" height="44" rx="6" fill="#f6f8fa" stroke="#1a7f37"/>
+      <circle cx="68" cy="92" r="10" fill="#1a7f37"/><text x="68" y="96" text-anchor="middle" font-size="12" fill="#fff">✓</text>
+      <text x="90" y="97" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2328">pages build and deployment · 绿色对勾 = 已成功上线</text>
+      <rect x="44" y="126" width="632" height="44" rx="6" fill="#fff5f5" stroke="#C8432B"/>
+      <circle cx="68" cy="148" r="10" fill="#C8432B"/><text x="68" y="152" text-anchor="middle" font-size="12" fill="#fff">✕</text>
+      <text x="90" y="153" font-family="sans-serif" font-size="13" font-weight="600" fill="#C8432B">构建失败 = 点进去把红色报错复制给 AI 修复</text>
     </svg>`,
-    ghActions: `<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
-      <rect width="720" height="210" fill="#F8FAFC"/>
-      <rect x="24" y="18" width="672" height="174" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="44" y="48" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F172A">仓库顶部 → Actions（查看每次上线是否成功）</text>
-      <rect x="44" y="66" width="632" height="44" rx="6" fill="#ECFDF5" stroke="#0D9373"/>
-      <circle cx="68" cy="88" r="10" fill="#0D9373"/><text x="68" y="92" text-anchor="middle" font-size="12" fill="#fff">✓</text>
-      <text x="90" y="93" font-family="sans-serif" font-size="13" font-weight="600" fill="#0F172A">pages build and deployment · 绿色对勾 = 已成功上线</text>
-      <rect x="44" y="122" width="632" height="44" rx="6" fill="#FEF2F2" stroke="#EF4444"/>
-      <circle cx="68" cy="144" r="10" fill="#EF4444"/><text x="68" y="148" text-anchor="middle" font-size="12" fill="#fff">✕</text>
-      <text x="90" y="149" font-family="sans-serif" font-size="13" font-weight="600" fill="#B91C1C">构建失败 = 点进去把红色报错复制给 AI 修复</text>
+    feishuUI: `<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="240" fill="#f5f6f7"/>
+      <rect x="20" y="18" width="680" height="48" rx="8" fill="#ffffff" stroke="#dee0e3"/>
+      <text x="40" y="47" font-family="sans-serif" font-size="15" font-weight="700" fill="#1f2329">飞书工作台 → 飞书妙搭</text>
+      <rect x="520" y="27" width="76" height="30" rx="6" fill="#f0f4ff" stroke="#1F3FB0"/>
+      <text x="558" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#1F3FB0">预览</text>
+      <rect x="606" y="27" width="78" height="30" rx="6" fill="#1F3FB0"/>
+      <text x="645" y="46" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">发布 ↗</text>
+      <rect x="20" y="80" width="210" height="140" rx="8" fill="#ffffff" stroke="#dee0e3"/>
+      <text x="38" y="110" font-family="sans-serif" font-size="13" font-weight="600" fill="#1f2329">① 新建页面 / AI 生成</text>
+      <text x="38" y="136" font-family="sans-serif" font-size="12" fill="#646a73">输入你想展示的内容</text>
+      <text x="38" y="158" font-family="sans-serif" font-size="12" fill="#646a73">或拖拽组件拼装</text>
+      <rect x="246" y="80" width="454" height="140" rx="8" fill="#ffffff" stroke="#1F3FB0" stroke-width="2"/>
+      <text x="270" y="114" font-family="sans-serif" font-size="14" font-weight="600" fill="#1F3FB0">② 预览电脑与手机效果 → ③ 点击右上角「发布」</text>
+      <text x="270" y="144" font-family="sans-serif" font-size="13" fill="#1f2329">选择「公开访问」或「组织内可见」</text>
+      <text x="270" y="170" font-family="sans-serif" font-size="13" fill="#1a7f37">✓ 国内网络 100% 免翻墙秒开，复制链接即可分享</text>
+    </svg>`,
+    pathCheck: `<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="720" height="200" fill="#f4f2ed"/>
+      <rect x="24" y="20" width="320" height="160" rx="8" fill="#fff5f5" stroke="#C8432B" stroke-width="2"/>
+      <text x="44" y="52" font-family="sans-serif" font-size="14" font-weight="700" fill="#C8432B">✕ 错误写法（上线后会裂图/没样式）</text>
+      <text x="44" y="88" font-family="monospace" font-size="13" fill="#141414">&lt;img src="/assets/logo.png"&gt;</text>
+      <text x="44" y="118" font-family="sans-serif" font-size="12.5" fill="#6D6A63">开头带斜杠 / 会找不到仓库子目录里的图片</text>
+      <rect x="376" y="20" width="320" height="160" rx="8" fill="#eef6ee" stroke="#1a7f37" stroke-width="2"/>
+      <text x="396" y="52" font-family="sans-serif" font-size="14" font-weight="700" fill="#1a7f37">✓ 正确写法（相对路径，直接可用）</text>
+      <text x="396" y="88" font-family="monospace" font-size="13" fill="#141414">&lt;img src="assets/logo.png"&gt;</text>
+      <text x="396" y="118" font-family="sans-serif" font-size="12.5" fill="#6D6A63">同时确认仓库根目录有小写的 index.html</text>
     </svg>`
   };
 
-  function renderSteps(steps, prefix) {
-    return `<div class="steps-list">${steps.map((st, i) => {
-      const id = `${prefix}-${i}`;
-      const media = st.img
-        ? `<div class="shot-box" data-cap="${st.caption || st.title}"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}（点击放大）</div></div>`
-        : (st.svg ? `<div class="shot-box" data-cap="${st.caption || st.title}">${st.svg}<div class="shot-cap">${st.caption || st.title}（点击放大）</div></div>` : "");
-      const link = st.linkUrl ? `<a class="step-url" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>` : "";
-      return `<div class="step-item" data-step-id="${id}">
-        <div class="step-head">
-          <button class="step-check" type="button" data-check="${id}" aria-label="标记完成">${i + 1}</button>
-          <div class="step-title">${st.title}</div>
-        </div>
-        <div class="step-desc">${st.desc}</div>
-        ${link}
-        ${media}
-      </div>`;
-    }).join("")}</div>`;
-  }
-
-  function renderPrompt(text) {
-    return `<div class="prompt-card"><div class="prompt-head"><span>不会操作？复制这段话发给 AI 帮你做</span><button class="copy-btn" type="button">复制提示词</button></div><div class="prompt-body">${text}</div></div>`;
-  }
-
-  // Render Prep Section
-  document.getElementById("prep").innerHTML = `
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">02 · Before You Start</div>
-        <h2 class="sec-title">网络环境说明与上线前 30 秒体检</h2>
-      </div>
-      <div class="links-row">
-        <a class="btn-outline" href="https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" target="_blank" rel="noopener noreferrer">生成 GitHub 推送 Token ↗</a>
-      </div>
-    </div>
-    <p class="sec-lead">先分清什么时候需要代理，并检查 <code>index.html</code> 和图片路径，能避开 90% 的白屏与裂图问题。</p>
-    ${renderSteps([
-      { title: "分清网络：操作 GitHub / CF 建议开代理，飞书妙搭无需代理", desc: "登录 GitHub、Cloudflare 后台或 <code>git push</code> 超时时请开代理；使用<strong>飞书妙搭</strong>全程国内直连免翻墙。" },
-      { title: "确认仓库根目录有小写的 index.html，且仓库为 Public", desc: "浏览器默认只认全小写的 <code>index.html</code>；免费版 GitHub Pages 要求仓库设为公开（<code>Public</code>）。" },
-      { title: "图片和样式必须用「相对路径」（不要带开头的斜杠 /）", desc: "写成 <code>assets/logo.png</code>，不要写成 <code>/assets/logo.png</code>，否则在子路径下会裂图。", svg: UI_MOCK.pathCheck, caption: "图解：相对路径 vs 绝对路径对比" }
-    ], "prep")}
-    ${renderPrompt("请帮我检查当前项目：\n1. 根目录有没有小写的 index.html？\n2. HTML/CSS 里的图片路径有没有多写开头的斜杠 / ？如果有请直接帮我改成相对路径。")}
-  `;
-
-  const FEISHU_SHOTS = {
-    create: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/5fbc848a4b584f4baf240bb334c9bbc6~tplv-jbbdkfciu3-image:0:0.image",
-    preview: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/7749222e5b254ab7a77a1047703938fc~tplv-jbbdkfciu3-image:0:0.image",
-    publish: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/e130d563348042aebba8209de9e4203f~tplv-jbbdkfciu3-image:0:0.image"
-  };
-
-  // Method Panels Data
-  const METHODS = {
-    github: {
-      title: "用 GitHub Pages 发布已有网页",
-      lead: "准备一个 GitHub 账号，把带有 index.html 的网页文件上传到你的仓库，然后按下方步骤打开 Pages。",
+  const MODULES = [
+    {
+      id: "overview", cat: "prep", num: "01",
+      title: "新手先看：3 种免费上线方式怎么选？",
+      sub: "OVERVIEW / 01 · 新手选型",
+      meta: "第 1 课 · 完全零基础 · 30 秒看懂选哪一种",
+      accent: "#1F3FB0",
+      syn: "把做好的网页发到网上，根本不用花钱买服务器！目前最实用、完全免费的上线方式有 3 种，按“谁来看”和“有没有代理”挑一种就行：",
+      links: [
+        { label: "去 GitHub 登录", url: "https://github.com/login", primary: true },
+        { label: "去飞书官网", url: "https://www.feishu.cn/" },
+        { label: "去 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+      ],
+      steps: [
+        { title: "方式一：GitHub Pages（最推荐，纯静态网页首选）", desc: "如果网页是 AI 写的 HTML 页面（无复杂数据库），代码放在 GitHub 上打开开关即可免费生成 <code>https://用户名.github.io/仓库名/</code>。", linkText: "直达：GitHub 新建仓库 →", linkUrl: "https://github.com/new" },
+        { title: "方式二：飞书妙搭（国内免翻墙秒开首选）", desc: "如果网页主要给国内同事、客户或学员看，或者觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。", linkText: "直达：飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "方式三：Cloudflare Pages（带数据库/海外访问首选）", desc: "免费且不限流量，还支持 D1 数据库。部分国内网络下后台或网页受限时，直接改用方式一或方式二即可。", linkText: "直达：Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
+      ],
+      prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？",
+      credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
+    },
+    {
+      id: "network", cat: "prep", num: "02",
+      title: "网络环境说明：什么时候要开代理？",
+      sub: "NETWORK / 02 · 国内访问与代理",
+      meta: "第 2 课 · 避开“打不开”的坑",
+      accent: "#C8432B",
+      syn: "很多新手明明每一步都点对了，最后却打不开页面，90% 是因为没分清哪些网站需要开代理（翻墙软件）、哪些不用。",
+      links: [
+        { label: "打开 GitHub 测试连通", url: "https://github.com/", primary: true },
+        { label: "生成 GitHub 推送密钥", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
+      ],
+      steps: [
+        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台或用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理就会通畅。", linkText: "直达：生成 GitHub 推送 Token →", linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" },
+        { title: "使用「飞书妙搭」时：完全不用开代理", desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。", linkText: "直达：飞书官网 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "别人访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。" }
+      ],
+      prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。",
+      credit: "第 2 课 · 先分清网络，少走一半弯路"
+    },
+    {
+      id: "prep", cat: "prep", num: "03",
+      title: "上线前 30 秒体检：别让首页变 404 或裂图",
+      sub: "CHECKLIST / 03 · 上线前准备",
+      meta: "第 3 课 · 检查 index.html 与图片路径",
+      accent: "#1F3FB0",
+      syn: "在把网站发到 GitHub 之前，只要检查 2 个地方：根目录有没有小写的 index.html，以及图片路径有没有多写开头的斜杠。",
+      links: [
+        { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
+        { label: "查看本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
+      ],
+      steps: [
+        { title: "检查 1：必须有一个叫 index.html 的首页文件", desc: "浏览器打开网址时默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code>，上线后会显示 404 找不到页面。" },
+        { title: "检查 2：图片和样式要用「相对路径」", desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠写成 <code>assets/xxx.png</code>。", svg: UI_MOCK.pathCheck, caption: "图解：去掉路径最前面的斜杠 / ，保证 GitHub Pages 不裂图" }
+      ],
+      prompt: "请帮我检查当前项目：1. 根目录有没有小写的 index.html？2. HTML/CSS 里的图片和资源路径有没有带开头的斜杠 / ？如果有请直接帮我改成相对路径。",
+      credit: "第 3 课 · 体检做完，上线一次性成功"
+    },
+    {
+      id: "ghpages", cat: "github", num: "04",
+      title: "方式一：GitHub Pages 手把手上线（附标注图）",
+      sub: "METHOD 01 / 04 · GITHUB PAGES",
+      meta: "第 4 课 · 最推荐 · 免费 · 按图点击 4 步上线",
+      accent: "#1F3FB0",
+      syn: "最简单、零第三方账号的上线方法。代码推到 GitHub 仓库后，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
       links: [
         { label: "直达 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
-        { label: "查看 Actions 进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
-        { label: "查看上线效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
+        { label: "查看发布进度 (Actions)", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
+        { label: "看已上线的效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
       steps: [
-        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入你的 GitHub 仓库后，按图中的 ① <code>Settings</code> → ② 左侧 <code>Pages</code> → ③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点击 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：GitHub Pages 开启位置 ①②③", linkText: "直达 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
-        { title: "第 4 步：等待 1–2 分钟刷新，点击 Visit site 访问", desc: "刷新页面后顶部会出现绿色提示框 <code>Your site is live at ...</code>，点击 <code>Visit site</code> 即可打开你的正式网站！", svg: UI_MOCK.ghLive, caption: "标注图：获取正式网址并访问", linkText: "查看本教程已上线网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" },
-        { title: "进阶（含 package.json 的 Vite / React / Vue 项目）", desc: "框架项目需要让 AI 生成 <code>.github/workflows/deploy.yml</code>，并在 Pages 页面把 Source 选为 <code>GitHub Actions</code>。", svg: UI_MOCK.ghActions, caption: "标注图：Actions 绿色对勾表示构建上线成功", linkText: "查看 Actions 构建状态 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
+        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入仓库后按示意图红蓝圆圈顺序操作：① 点顶部 <code>Settings</code>；② 左侧菜单点 <code>Pages</code>；③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "直达 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
+        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后等 1~2 分钟<strong>刷新当前网页</strong>，页面顶部会出现绿色提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可访问（点击可放大）", linkText: "查看本教程已上线网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
-      prompt: "我已经把代码推到了 GitHub 仓库【填地址】，请帮我确认：\n1. 根目录是否有 index.html，资源是否为相对路径\n2. 如果是 Vite/React/Vue 项目，请帮我配好 .github/workflows/deploy.yml 并推送"
+      prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
+      credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
     },
-    feishu: {
-      title: "用飞书妙搭生成并发布网页",
-      lead: "准备一个飞书账号和一段网页需求。以下截图来自飞书官方教程，实际按钮位置可能随版本调整。",
+    {
+      id: "actions", cat: "github", num: "05",
+      title: "进阶：如果是 React / Vue / Vite 项目怎么办？",
+      sub: "GITHUB ACTIONS / 05 · 框架自动构建",
+      meta: "第 5 课 · 方式一进阶 · 交给 AI 配工作流",
+      accent: "#141414",
+      syn: "如果文件夹里有 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目让 AI 配好 GitHub Actions 自动打包即可。",
       links: [
-        { label: "打开飞书妙搭", url: "https://miaoda.feishu.cn/", primary: true },
-        { label: "官方截图来源", url: "https://www.feishu.cn/content/article/7592171136612306139" }
+        { label: "打开 Actions 查看进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
+        { label: "GitHub Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        { title: "描述你想做的网页", desc: "打开妙搭，在输入框写清网页给谁看、要展示什么。按当前界面选择适合普通展示网页的模式，再提交需求。", img: FEISHU_SHOTS.create, caption: "飞书官方截图 · 创建应用" },
-        { title: "预览网页并检查内容", desc: "等待页面生成，检查标题、图片和链接，发现问题就继续在对话里说明要改哪里。用手机尺寸再看一遍。", img: FEISHU_SHOTS.preview, caption: "飞书官方示例 · 团建活动网页" },
-        { title: "发布并复制访问网址", desc: "确认页面后点击「发布」。根据页面提供的选项设置可访问的人，复制链接，再用无痕窗口或请同事测试。", img: FEISHU_SHOTS.publish, caption: "飞书官方截图 · 发布应用" }
+        { title: "第 1 步：把下面提示词发给 AI，让它自动配好工作流", desc: "把仓库地址发给 AI，让它生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub，再把 Pages 的 Source 改为 <code>GitHub Actions</code>。" },
+        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部 <code>Actions</code>，绿色对勾（✓）代表上线成功；红色叉号（✕）点进去把报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表成功，红色叉号复制日志给 AI（点击可放大）", linkText: "直达 Actions 状态页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
       ],
-      prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我整理成清晰的页面模块文案与按钮链接清单。"
+      prompt: "我的项目里有 package.json（是 Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。",
+      credit: "第 5 课 · 框架项目全自动打包发布"
     },
-    cloudflare: {
-      title: "把代码仓库部署到 Cloudflare Pages",
-      lead: "准备 Cloudflare 账号和一个存放网站代码的 GitHub 仓库。控制台里会用到 Workers 和 Pages 入口。",
+    {
+      id: "feishu", cat: "feishu", num: "06",
+      title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
+      sub: "METHOD 02 / 06 · 飞书妙搭",
+      meta: "第 6 课 · 国内秒开 · 不用装 Git · 4 步发布",
+      accent: "#1F3FB0",
+      syn: "不想折腾 GitHub 账号和代理，或者网站主要给国内团队和客户看，用「飞书妙搭」最省心，国内任何网络打开都是秒开。",
+      links: [
+        { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
+        { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
+      ],
+      steps: [
+        { title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布", desc: "登录飞书进入工作台「飞书妙搭」。新建页面后可用文字描述让 AI 生成，或按模块填入文案和链接；预览电脑端与手机端没问题后点击右上角「发布」。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程（点击可放大）", linkText: "直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "第 4 步：设置公开访问权限并复制链接", desc: "发布时选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接即可发给所有人访问，无需翻墙。" }
+      ],
+      prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
+      credit: "第 6 课 · 方式二：国内直连最稳定的方案"
+    },
+    {
+      id: "cfpages", cat: "cf", num: "07",
+      title: "方式三：Cloudflare Pages 图文上线（真实截图）",
+      sub: "METHOD 03 / 07 · CLOUDFLARE PAGES",
+      meta: "第 7 课 · 免费不限流 · 附真实中文后台截图",
+      accent: "#C8432B",
+      syn: "Cloudflare Pages 免费不限流量，下面每一步都附带真实后台截图，跟着红框点就行（部分网络下登录后台建议开代理）。",
       links: [
         { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
-        { label: "Pages 官方文档", url: "https://developers.cloudflare.com/pages/" }
+        { label: "Cloudflare Pages 文档", url: "https://developers.cloudflare.com/pages/" }
       ],
       steps: [
-        { title: "第 1 步：点击右上角头像图标", desc: "登录 Cloudflare 后点击右上角头像，找到 <code>Language</code>。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：右上角头像菜单" },
-        { title: "第 2 步：选择「简体中文」切换语言", desc: "在语言子菜单中点击「简体中文」，界面立刻变为中文。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：切换为简体中文" },
-        { title: "第 3 步：左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单 Workers 和 Pages 入口" },
-        { title: "第 4 步：点击右上角「创建应用程序」", desc: "点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：创建应用程序按钮" },
-        { title: "第 5 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择 Continue with GitHub" },
-        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权并选中你的 GitHub 仓库，构建配置不会填就问 AI，点「保存并部署」生成 <code>xxx.pages.dev</code>。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库" }
+        { title: "第 1 步：点击右上角头像图标", desc: "登录 Cloudflare 后点击右上角头像，找到 <code>Language</code>。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单（点击可放大）" },
+        { title: "第 2 步：选择「简体中文」切换语言", desc: "在语言子菜单中点击「简体中文」，界面立刻变为中文。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：选择「简体中文」（点击可放大）" },
+        { title: "第 3 步：左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口（点击可放大）" },
+        { title: "第 4 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：右上角「创建应用程序」按钮位置（点击可放大）" },
+        { title: "第 5 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」（点击可放大）" },
+        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权并选中你的 GitHub 仓库，构建配置不会填就问 AI，点「保存并部署」生成 <code>xxx.pages.dev</code>。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库（点击可放大）" }
       ],
-      prompt: "我要把 GitHub 仓库【填地址】部署到 Cloudflare Pages，请告诉我构建命令和输出目录分别填什么？"
+      prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
+      credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
+    },
+    {
+      id: "cfd1", cat: "cf", num: "08",
+      title: "Cloudflare D1 数据库与 API 令牌（真实截图）",
+      sub: "BACKEND & TOKEN / 08 · 数据库与密钥",
+      meta: "第 8 课 · 方式三进阶 · 仅需要后端时看",
+      accent: "#C8432B",
+      syn: "纯展示网站可跳过本课！只有网站需要保存数据（搜索/登录/留言），或想把密钥给 AI 自动部署 Cloudflare 时才需要看。",
+      links: [
+        { label: "直达 Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
+        { label: "直达 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+      ],
+      steps: [
+        { title: "第 1 步：创建 D1 数据库", desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，创建数据库并输入名称（如 <code>zhixin-logs</code>）。", img: "assets/new-cf-d1-create-form-detail.png", caption: "真实截图 1：输入数据库名称并创建 D1 数据库（点击可放大）" },
+        { title: "第 2 步：回到 Pages 项目绑定数据库", desc: "进入 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码约定名（如 <code>DB</code>），保存后重新部署。", img: "assets/new-cf-pages-bindings.png", caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库（点击可放大）" },
+        { title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）", desc: "左侧「管理帐户 → 帐户 API 令牌」→ 创建令牌，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。", img: "assets/new-cf-create-token-full.png", caption: "真实截图 3：创建 API 令牌页面与权限配置（点击可放大）", linkText: "直达：Cloudflare API 令牌管理页 →", linkUrl: "https://dash.cloudflare.com/profile/api-tokens" }
+      ],
+      prompt: "这是我的后端项目仓库【填地址】，请帮我确认 Cloudflare Pages 绑定 D1 数据库时，变量名应该填什么？",
+      credit: "第 8 课 · 纯静态展示网站可跳过本课"
+    },
+    {
+      id: "verify", cat: "ops", num: "09",
+      title: "上线后 1 分钟验收：电脑能看 ≠ 手机能看",
+      sub: "QA CHECKLIST / 09 · 上线后验收",
+      meta: "第 9 课 · 必做检查 · 避免发给别人打不开",
+      accent: "#1F3FB0",
+      syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，花 1 分钟按下面 3 步验收一遍。",
+      links: [
+        { label: "打开本 SOP 正式网址验收", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
+        { label: "GitHub 服务状态监控", url: "https://www.githubstatus.com/" }
+      ],
+      steps: [
+        { title: "1. 用浏览器的「无痕/隐私窗口」打开网址", desc: "用无痕窗口打开也能正常显示，才说明未登录的访客都能看到。" },
+        { title: "2. 一定要用微信或手机浏览器打开看看", desc: "很多网页电脑上正常，手机上文字会挤在一起或出现左右晃动；有问题直接手机截图发给 AI 修改。" },
+        { title: "3. 点一遍页面里的按钮、图片和链接", desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址无报错。" }
+      ],
+      prompt: "我的网站已经上线在【填网址】，但在手机浏览器打开时排版有点乱/有横向滚动条，请帮我修改移动端响应式样式并推送更新。",
+      credit: "第 9 课 · 手机验证通过再发出去"
+    },
+    {
+      id: "trouble", cat: "ops", num: "10",
+      title: "遇到 404 或报错怎么办？（4 种常见情况）",
+      sub: "TROUBLESHOOT / 10 · 新手排错",
+      meta: "第 10 课 · 不要慌 · 不要反复点部署",
+      accent: "#C8432B",
+      syn: "遇到报错不要慌，也不要反复点重新部署。99% 的问题都在下面这 4 种情况里，对号入座或复制报错发给 AI。",
+      links: [
+        { label: "查看 Actions 报错日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
+        { label: "检查 Pages 分支设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+      ],
+      steps: [
+        { title: "情况 1：打开显示 404（找不到网页）", desc: "刚点 Save 先等 1–2 分钟刷新；若还不行，检查仓库是否设为 <code>Public</code>、根目录是否有 <code>index.html</code>。" },
+        { title: "情况 2：网页能打开，但排版全乱、图片全裂了", desc: "代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并推送即可。" },
+        { title: "情况 3：改了代码推送后，网页还是老样子", desc: "浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Win 按 <code>Ctrl + Shift + R</code> 强制刷新即可。" },
+        { title: "情况 4：Actions 或 Cloudflare 出现红色报错", desc: "点开红色报错记录，把红色文字复制发给 AI，AI 会帮你改好。", svg: UI_MOCK.ghActions, caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI（点击可放大）" }
+      ],
+      prompt: "我的网站上线遇到问题（404 / 裂图 / 红色报错），仓库是【填地址】，网址是【填网址】，报错内容如下：\n【粘贴报错或描述现象】\n请直接帮我修好并推送。",
+      credit: "第 10 课 · 报错截图发 AI，30 秒定位原因"
+    },
+    {
+      id: "prompts", cat: "ops", num: "11",
+      title: "直接复制给 AI 用的万能提问模板",
+      sub: "AI PROMPTS / 11 · 复制即用",
+      meta: "第 11 课 · 不会写代码也能轻松维护",
+      accent: "#1F3FB0",
+      syn: "不用记专业术语。以后新上线网站、改文字图片或排查故障，直接复制下面模板发给 AI 最省事。",
+      links: [
+        { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories", primary: true },
+        { label: "生成新的推送 Token", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo" }
+      ],
+      steps: [
+        { title: "技巧 1：一次给齐 3 样东西", desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 能一次性搞定。" },
+        { title: "技巧 2：明确让 AI 帮你推送到 GitHub", desc: "在最后加上“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。" }
+      ],
+      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。",
+      credit: "第 11 课 · 模板在手，改版不求人"
+    },
+    {
+      id: "maintain", cat: "ops", num: "12",
+      title: "以后怎么改网站内容？如何退回旧版？",
+      sub: "MAINTENANCE / 12 · 更新与回退",
+      meta: "第 12 课 · 推送即更新 · 改坏可随时撤回",
+      accent: "#141414",
+      syn: "无论是 GitHub Pages 还是 Cloudflare Pages，以后改完代码推送到 GitHub 的 main 分支，1~2 分钟后网站就会自动变成新版！",
+      links: [
+        { label: "查看仓库历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
+        { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+      ],
+      steps: [
+        { title: "日常更新：只需要推送到 main 分支", desc: "不用再进 Settings 重新配置。让 AI 推送新代码到 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。" },
+        { title: "飞书妙搭更新：画布修改后点「发布」", desc: "在飞书妙搭编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。" },
+        { title: "万一改坏了怎么办？随时回退", desc: "GitHub 会记住每一次修改。改坏时直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。" }
+      ],
+      prompt: "刚才更新上去的新版本有问题，请帮我用 git 回退到上一个正常的版本，并推送到 GitHub 让网站恢复。",
+      credit: "第 12 课 · 恭喜你已经掌握全部上线流程"
     }
-  };
+  ];
 
-  function renderMethod(key) {
-    const m = METHODS[key];
-    document.getElementById("methodBody").innerHTML = `
-      <div class="sec-head" style="margin-bottom:16px;">
-        <div>
-          <h2 class="sec-title">${m.title}</h2>
+  const CAT_TARGET = { all: 0, prep: 0, github: 3, feishu: 5, cf: 6, ops: 8 };
+  const stage = document.getElementById("stage");
+  const shelf = document.getElementById("shelf");
+  const tapes = [];
+  const N = MODULES.length;
+  const TOTAL = N * 2;
+
+  for (let copy = 0; copy < 2; copy++) {
+    for (let i = 0; i < N; i++) {
+      const m = MODULES[i];
+      const v = copy * N + i;
+      const el = document.createElement("div");
+      el.className = "tape";
+      el.dataset.v = v;
+      el.style.setProperty("--accent", m.accent);
+      el.innerHTML = `
+        <div class="face sp">
+          <div class="sp-bar"></div>
+          <div class="sp-num">${m.num}</div>
+          <div class="sp-title">${m.title}</div>
+          <div class="sp-tag">SOP</div>
         </div>
-        <div class="links-row">
-          ${m.links.map(l => `<a class="${l.primary ? "btn-primary" : "btn-outline"}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("")}
-        </div>
-      </div>
-      <p class="sec-lead" style="margin-bottom:18px;">${m.lead}</p>
-      ${renderSteps(m.steps, `m-${key}`)}
-      <div style="margin-top:16px;">${renderPrompt(m.prompt)}</div>
-    `;
-    syncDoneUI();
-  }
-
-  // Render D1 & Token
-  document.getElementById("d1-token").innerHTML = `
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">03 · Cloudflare Backend (Optional)</div>
-        <h2 class="sec-title">Cloudflare D1 数据库与 API 令牌（纯静态可跳过）</h2>
-      </div>
-      <div class="links-row">
-        <a class="btn-outline" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener noreferrer">Cloudflare API 令牌页 ↗</a>
-      </div>
-    </div>
-    <p class="sec-lead">只有网站需要保存搜索/登录数据，或想让 AI 自动部署 Cloudflare 时才需要看本节。</p>
-    ${renderSteps([
-      { title: "第 1 步：创建 D1 数据库", desc: "左侧「存储和数据库 → D1 SQLite 数据库」→ 创建数据库并输入名称（如 <code>zhixin-logs</code>）。", img: "assets/new-cf-d1-create-form-detail.png", caption: "真实截图：创建 D1 数据库表单" },
-      { title: "第 2 步：回到 Pages 项目绑定数据库", desc: "进入 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名与代码一致（如 <code>DB</code>），保存后重新部署。", img: "assets/new-cf-pages-bindings.png", caption: "真实截图：Pages 绑定 D1 数据库" },
-      { title: "第 3 步：申请 API Token（给 AI 自动部署用）", desc: "左侧「管理帐户 → 帐户 API 令牌」→ 创建令牌，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（仅显示一次）。", img: "assets/new-cf-create-token-full.png", caption: "真实截图：创建 API 令牌权限配置", linkText: "直达 Cloudflare API 令牌页 →", linkUrl: "https://dash.cloudflare.com/profile/api-tokens" }
-    ], "d1")}
-  `;
-
-  // Render Troubleshooting
-  document.getElementById("trouble").innerHTML = `
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">04 · QA & Troubleshooting</div>
-        <h2 class="sec-title">上线后 1 分钟验收与常见报错排错</h2>
-      </div>
-      <div class="links-row">
-        <a class="btn-outline" href="https://github.com/heweimian-sys/website-deploy-sop/actions" target="_blank" rel="noopener noreferrer">查看 Actions 日志 ↗</a>
-        <a class="btn-outline" href="https://www.githubstatus.com/" target="_blank" rel="noopener noreferrer">GitHub 状态监控 ↗</a>
-      </div>
-    </div>
-    ${renderSteps([
-      { title: "上线后先用无痕窗口 + 手机浏览器实测一遍", desc: "确认未登录也能打开、图片/按钮正常、手机端没有左右晃动或排版错位。" },
-      { title: "遇到 404：等 1–2 分钟刷新 + 检查 Public 与 index.html", desc: "刚点 Save 需要约 1 分钟构建；同时确认仓库为公开且根目录有小写的 <code>index.html</code>。" },
-      { title: "改了代码还是旧页面：强制刷新清缓存", desc: "Mac 按 <code>Cmd + Shift + R</code>，Windows 按 <code>Ctrl + Shift + R</code> 强制刷新即可看到最新版。" }
-    ], "qa")}
-  `;
-
-  // Render Maintain & AI Prompts
-  document.getElementById("maintain").innerHTML = `
-    <div class="sec-head">
-      <div>
-        <div class="sec-eyebrow">05 · Maintenance & Prompts</div>
-        <h2 class="sec-title">后续改版更新与版本回退</h2>
-      </div>
-      <div class="links-row">
-        <a class="btn-outline" href="https://github.com/heweimian-sys/website-deploy-sop/commits/main" target="_blank" rel="noopener noreferrer">查看提交历史 ↗</a>
-      </div>
-    </div>
-    <div class="maintenance-grid">
-      <div><h3>更新 GitHub Pages</h3><p>将修改提交到 <code>main</code> 分支，等部署完成后打开网站检查。</p></div>
-      <div><h3>更新飞书妙搭</h3><p>在画布里修改内容，然后再次点击「发布」。</p></div>
-      <div><h3>回退已发布版本</h3><p>在提交历史中找到引起问题的提交，撤销它并重新部署。</p></div>
-    </div>
-    ${renderPrompt("我想更新已上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n修改要求：【比如：把首页标题改成……】\n请直接改好代码、提交并推送到 main 分支。")}
-  `;
-
-  const previews = {
-    github: [["打开 Pages 设置", UI_MOCK.ghSettings], ["找到上线网址", UI_MOCK.ghLive]],
-    feishu: METHODS.feishu.steps.map(step => [step.title, step.img]),
-    cloudflare: [["找到 Pages 入口", "assets/new-cf-workers-pages.png"], ["导入代码仓库", "assets/new-cf-pages-create.png"], ["查看部署结果", "assets/step-deploy-success.jpg"]]
-  };
-  const methodTabs = [...document.querySelectorAll(".method-tab")];
-  const previewPanel = document.getElementById("showcase");
-  let currentMethod = "feishu";
-  let previewIndex = 0;
-
-  function showPreview() {
-    const slides = previews[currentMethod];
-    const [title, art] = slides[previewIndex];
-    const media = art.startsWith("<svg") ? art : `<img src="${art}" alt="">`;
-    previewPanel.querySelector(".preview-count").textContent = `${previewIndex + 1} / ${slides.length}`;
-    previewPanel.querySelector(".preview-title").textContent = title;
-    const shot = previewPanel.querySelector(".preview-shot");
-    shot.dataset.cap = title;
-    shot.innerHTML = media;
-    shot.getAnimations().forEach(animation => animation.cancel());
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      shot.animate([{ opacity: .5, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 240, easing: "ease-out" });
+        <div class="face cv">
+          <div class="cv-top">
+            <div class="cv-mod">MODULE ${m.num}</div>
+            <div class="cv-title">${m.title}</div>
+            <div class="cv-meta">${m.meta}</div>
+          </div>
+          <div class="cv-art"><div class="cv-badge">${m.num}</div></div>
+          <div class="cv-foot">
+            <span>点击打开图文教程 →</span>
+            <span class="cv-pill">FREE</span>
+          </div>
+        </div>`;
+      stage.appendChild(el);
+      tapes.push({ v, i, el });
     }
   }
 
-  function switchMethod(key) {
-    currentMethod = key;
-    previewIndex = 0;
-    methodTabs.forEach(tab => {
-      const selected = tab.dataset.method === key;
-      tab.classList.toggle("is-active", selected);
-      tab.setAttribute("aria-pressed", selected);
-    });
-    previewPanel.innerHTML = `
-      <div class="preview-header">
-        <div><h2>部署步骤预览</h2><p aria-live="polite"><span class="preview-count"></span> · <span class="preview-title"></span></p></div>
-        <div class="preview-controls">
-          <button type="button" data-preview="-1" aria-label="上一步">←</button>
-          <button type="button" data-preview="1" aria-label="下一步">→</button>
-        </div>
-      </div>
-      <button class="shot-box preview-shot" type="button" aria-label="放大当前截图"></button>
-      <a class="preview-jump" href="#methodBody">从第一步开始操作 ↓</a>`;
-    showPreview();
-    renderMethod(key);
-    searchInput.value = "";
-    searchInput.dispatchEvent(new Event("input"));
+  let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth;
+  function measure() {
+    W = window.innerWidth;
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;left:-9999px;height:var(--H);visibility:hidden;";
+    document.body.appendChild(probe);
+    H = probe.getBoundingClientRect().height || 320;
+    probe.remove();
+    ws = H * 142 / 840;
+    d = H * 474 / 900;
+    gap = H * 0.035;
+    stage.style.setProperty("--ws", ws + "px");
+    stage.style.setProperty("--d", d + "px");
+    updateTabs();
+    renderShelf();
   }
 
-  previewPanel.addEventListener("click", event => {
-    const button = event.target.closest("[data-preview]");
-    if (!button) return;
-    const count = previews[currentMethod].length;
-    previewIndex = (previewIndex + Number(button.dataset.preview) + count) % count;
-    showPreview();
+  let s = 3, T = 3, active = -1;
+  let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0, wheelTimer = null;
+  let rafId = null, lastTime = 0;
+
+  const capTitle = document.getElementById("capTitle");
+  const capSub = document.getElementById("capSub");
+  const capYear = document.getElementById("capYear");
+  const capLinks = document.getElementById("capLinks");
+  const tabInd = document.getElementById("tabInd");
+  const tabBtns = [...document.querySelectorAll(".tab")];
+  const detail = document.getElementById("detail");
+  const posterNav = document.getElementById("posterNav");
+  const lightbox = document.getElementById("lightbox");
+
+  function updateTabs(idx = active) {
+    if (idx < 0) return;
+    const cat = MODULES[idx].cat;
+    const activeBtn = tabBtns.find(b => b.dataset.cat === cat) || tabBtns[0];
+    tabBtns.forEach(b => b.classList.toggle("is-active", b === activeBtn));
+    tabInd.style.width = activeBtn.offsetWidth + "px";
+    tabInd.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  }
+
+  function setActive(idx) {
+    if (idx === active) return;
+    active = idx;
+    const m = MODULES[idx];
+    capTitle.textContent = m.title;
+    capSub.textContent = m.sub;
+    capYear.textContent = m.meta;
+    capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开本课图文教程 + 截图</button>` +
+      m.links.map(l => `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("");
+    document.getElementById("openCapBtn").addEventListener("click", () => openDetail(active));
+    updateTabs(idx);
+  }
+
+  function smoothstep(x) { return x * x * (3 - 2 * x); }
+  function B(r) { return Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) * 0.5 : (r > 0 ? 0.5 : -0.5); }
+
+  function renderShelf() {
+    const curIdx = ((Math.round(s) % N) + N) % N;
+    setActive(curIdx);
+    const maxVis = W / 2 + 1.5 * d;
+
+    for (const t of tapes) {
+      let r = ((t.v - s) % TOTAL + TOTAL) % TOTAL;
+      if (r > TOTAL / 2) r -= TOTAL;
+      const x = r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
+      if (Math.abs(x) > maxVis) { t.el.style.visibility = "hidden"; continue; }
+      t.el.style.visibility = "visible";
+      const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
+      const ry = -90 * o;
+      const rz = -4.2 * o;
+      const z = o * 0.18 * H;
+      const y = -o * 0.02 * H;
+      t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
+    }
+  }
+
+  function startLoop() {
+    if (rafId) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    const k = dragging ? 22 : 9;
+    const diff = T - s;
+    if (Math.abs(diff) < 0.001 && !dragging) {
+      s = T;
+      renderShelf();
+      rafId = null;
+      return;
+    }
+    s += diff * (1 - Math.exp(-k * dt));
+    if (s > N * 3 || s < -N * 3) {
+      const shift = Math.round(s / N) * N;
+      s -= shift; T -= shift;
+    }
+    renderShelf();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function moveTo(newT) { T = newT; startLoop(); }
+
+  shelf.addEventListener("pointerdown", e => {
+    if (detail.classList.contains("is-open")) return;
+    dragging = true; dragMoved = false; dragStartX = e.clientX; dragT0 = T;
+    shelf.classList.add("is-dragging");
+    shelf.setPointerCapture(e.pointerId);
+    startLoop();
+  });
+  shelf.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) dragMoved = true;
+    if (dragMoved) moveTo(dragT0 - dx / (ws + gap));
+  });
+  shelf.addEventListener("pointerup", e => {
+    if (!dragging) return;
+    dragging = false;
+    shelf.classList.remove("is-dragging");
+    if (dragMoved) moveTo(Math.round(T));
+    else {
+      const tapeEl = e.target.closest(".tape");
+      if (tapeEl) {
+        const v = Number(tapeEl.dataset.v);
+        let r = ((v - s) % TOTAL + TOTAL) % TOTAL;
+        if (r > TOTAL / 2) r -= TOTAL;
+        if (Math.abs(r) < 0.5) openDetail(active);
+        else moveTo(Math.round(T + r));
+      }
+    }
   });
 
-  methodTabs.forEach(tab => tab.addEventListener("click", () => switchMethod(tab.dataset.method)));
-  document.querySelectorAll("[data-switch]").forEach(link => {
-    link.addEventListener("click", () => switchMethod(link.dataset.switch));
+  shelf.addEventListener("wheel", e => {
+    if (detail.classList.contains("is-open")) return;
+    e.preventDefault();
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    moveTo(T + (delta / (ws + gap)) * 0.45);
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => moveTo(Math.round(T)), 140);
+  }, { passive: false });
+
+  document.getElementById("prevBtn").addEventListener("click", () => moveTo(Math.round(T) - 1));
+  document.getElementById("nextBtn").addEventListener("click", () => moveTo(Math.round(T) + 1));
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetIdx = CAT_TARGET[btn.dataset.cat] ?? 0;
+      const curMod = ((Math.round(T) % N) + N) % N;
+      let diff = targetIdx - curMod;
+      if (diff > N / 2) diff -= N;
+      if (diff < -N / 2) diff += N;
+      moveTo(Math.round(T) + diff);
+    });
   });
 
-  // Step checklist persistence
-  const STORAGE_KEY = "deploy_sop_v11_done";
-  let doneMap = {};
-  try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+  window.addEventListener("keydown", e => {
+    const lbOpen = lightbox.classList.contains("is-open");
+    const isOpen = detail.classList.contains("is-open");
+    if (e.key === "Escape" && lbOpen) lightbox.classList.remove("is-open");
+    else if (e.key === "Escape" && isOpen) closeDetail();
+    else if (e.key === "ArrowLeft" && !isOpen) moveTo(Math.round(T) - 1);
+    else if (e.key === "ArrowRight" && !isOpen) moveTo(Math.round(T) + 1);
+    else if (e.key === "Enter" && !isOpen && document.activeElement === document.body) openDetail(active);
+  });
 
-  function syncDoneUI() {
-    const items = [...document.querySelectorAll(".step-item[data-step-id]")];
-    let doneCount = 0;
-    items.forEach(item => {
-      const id = item.dataset.stepId;
-      const isDone = !!doneMap[id];
-      item.classList.toggle("is-done", isDone);
-      const btn = item.querySelector(".step-check");
-      if (btn) btn.textContent = isDone ? "✓" : btn.dataset.orig || btn.textContent;
-      if (isDone) doneCount++;
+  function renderDetailContent(idx) {
+    const m = MODULES[idx];
+    document.getElementById("dSub").textContent = m.sub;
+    document.getElementById("dTitle").textContent = m.title;
+    document.getElementById("dMeta").textContent = m.meta;
+    document.getElementById("dSyn").textContent = m.syn;
+    document.getElementById("dLinks").innerHTML = m.links.map(l =>
+      `<a class="d-btn lbl ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+    ).join("");
+    document.getElementById("dSteps").innerHTML = m.steps.map((st, i) => {
+      const media = st.img
+        ? `<div class="step-shot" data-cap="${st.caption || st.title}"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></div>`
+        : (st.svg ? `<div class="step-shot" data-cap="${st.caption || st.title}">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></div>` : "");
+      const stepUrl = st.linkUrl ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>` : "";
+      return `<div class="step-card">
+        <div class="step-head"><div class="step-num">${i + 1}</div><div class="step-title">${st.title}</div></div>
+        <div class="step-desc">${st.desc}</div>
+        ${stepUrl}
+        ${media}
+      </div>`;
+    }).join("");
+    document.getElementById("dPromptText").textContent = m.prompt;
+    document.getElementById("dCredit").textContent = m.credit;
+
+    posterNav.innerHTML = MODULES.map((item, i) =>
+      `<li><button class="poster-nav-btn ${i === idx ? "is-cur" : ""}" data-idx="${i}">${item.num} · ${item.title}</button></li>`
+    ).join("");
+    posterNav.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => {
+        const nextIdx = Number(b.dataset.idx);
+        moveTo(nextIdx);
+        renderDetailContent(nextIdx);
+        detail.scrollTop = 0;
+      });
     });
-    document.getElementById("progressText").textContent = `${doneCount} / ${items.length}`;
-    document.getElementById("progressFill").style.width = items.length ? `${Math.round((doneCount / items.length) * 100)}%` : "0%";
   }
+
+  function openDetail(idx = active) {
+    renderDetailContent(idx);
+    detail.scrollTop = 0;
+    detail.classList.add("is-open");
+  }
+  function closeDetail() { detail.classList.remove("is-open"); }
+
+  document.getElementById("closeBtn").addEventListener("click", closeDetail);
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(document.getElementById("dPromptText").textContent || "");
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "已复制";
+    setTimeout(() => { btn.textContent = "复制提示词"; }, 1200);
+  });
 
   document.addEventListener("click", e => {
-    const checkBtn = e.target.closest(".step-check");
-    if (checkBtn) {
-      if (!checkBtn.dataset.orig) checkBtn.dataset.orig = checkBtn.textContent;
-      const id = checkBtn.dataset.check;
-      doneMap[id] = !doneMap[id];
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch {}
-      syncDoneUI();
-    }
-
-    const copyBtn = e.target.closest(".copy-btn");
-    if (copyBtn) {
-      const body = copyBtn.closest(".prompt-card")?.querySelector(".prompt-body");
-      if (body) navigator.clipboard?.writeText(body.textContent || "");
-      copyBtn.textContent = "已复制 ✓";
-      setTimeout(() => { copyBtn.textContent = "复制提示词"; }, 1200);
-    }
-
-    const shot = e.target.closest(".shot-box");
+    const shot = e.target.closest(".step-shot");
     if (shot) {
       const media = shot.querySelector("img, svg");
       if (media) {
         document.getElementById("lightboxCap").textContent = shot.dataset.cap || "图片预览";
         document.getElementById("lightboxMedia").innerHTML = media.outerHTML;
-        document.getElementById("lightbox").classList.add("is-open");
+        lightbox.classList.add("is-open");
       }
     }
   });
-
-  // Lightbox close
-  const lightbox = document.getElementById("lightbox");
   document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("is-open"));
   lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.classList.remove("is-open"); });
 
-  // Search filter + Cmd/Ctrl+K
-  const searchInput = document.getElementById("searchInput");
-  searchInput.addEventListener("input", () => {
-    const q = searchInput.value.trim().toLowerCase();
-    document.querySelectorAll("[data-searchable]").forEach(sec => {
-      sec.classList.toggle("is-hidden", q && !sec.textContent.toLowerCase().includes(q));
-    });
-  });
-  window.addEventListener("keydown", e => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      searchInput.focus();
-    } else if (e.key === "Escape") {
-      lightbox.classList.remove("is-open");
-    }
-  });
-
-  // Init
-  switchMethod("feishu");
-  if (location.hash === "#maintain") {
-    requestAnimationFrame(() => document.getElementById("maintain").scrollIntoView({ behavior: "instant" }));
-  }
+  window.addEventListener("resize", measure);
+  measure();
 })();

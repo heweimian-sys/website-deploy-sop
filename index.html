@@ -3,172 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站上线指南 · 三大免费部署 SOP</title>
-<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，附真实后台截图、30 秒选型与直达网址。">
-<link rel="stylesheet" href="styles.css?v=14.1">
+<title>网站部署上线 SOP · 3D 书架图文手册（V13.0）</title>
+<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，3D 书架交互视觉，每课附真实截图与直达网址。">
+<link rel="stylesheet" href="styles.css?v=13.0">
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#top">
-      <span class="brand-icon">D</span>
-      <span class="brand-name">网站上线指南</span>
-    </a>
-
-    <div class="search-wrap">
-      <input class="search-input" id="searchInput" type="search" placeholder="搜索教程，例如 404、飞书" aria-label="搜索教程">
-      <span class="search-kbd">⌘K</span>
-    </div>
-
-    <div class="top-actions">
-      <a class="top-link" href="#trouble">遇到问题</a>
-      <a class="top-cta" href="#choose">选择上线方式 ↓</a>
-    </div>
+  <div class="topbar-left">
+    <a class="box lbl" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GITHUB 仓库 ↗</a>
   </div>
+  <a class="logo" href="#top" onclick="return false;">
+    <span class="logo-cn">网站部署上线 SOP</span>
+    <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
+  </a>
+  <div class="topbar-right lbl">V13.0 · 暖白纸张书架版</div>
 </header>
 
-<div class="docs-layout" id="top">
-  <aside class="sidebar">
-    <div class="progress-box">
-      <div class="progress-top">
-        <span>上线打卡进度</span>
-        <span id="progressText">0 / 16</span>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-
-    <nav aria-label="教程目录">
-      <ul class="side-nav">
-        <li><a class="side-link" href="#choose">选择上线方式</a></li>
-        <li><a class="side-link" href="#methods">跟着步骤操作</a></li>
-        <li><a class="side-link" href="#trouble">上线检查与排错</a></li>
-        <li><a class="side-link" href="#maintain">以后怎么更新</a></li>
-      </ul>
-      <details class="side-extra">
-        <summary>准备与进阶</summary>
-        <ul class="side-nav">
-          <li><a class="side-link" href="#overview">比较三种方式</a></li>
-          <li><a class="side-link" href="#prep">上线前检查</a></li>
-          <li><a class="side-link" href="#d1-token">D1 数据库与令牌</a></li>
-        </ul>
-      </details>
-    </nav>
-  </aside>
-
-  <main class="main-col">
-    <section class="hero-card">
-      <div class="hero-orbit" aria-hidden="true"></div>
-      <h1 class="hero-title">把你的网页<br>发到网上<span>。</span></h1>
-      <p class="hero-desc">先按手上的材料选一种方式，再跟着截图操作。完成后，你会拿到一个可以分享的网址。</p>
-      <a class="btn-primary hero-action" href="#choose">选一种上线方式 ↓</a>
-    </section>
-
-    <section class="choose-section" id="choose" aria-labelledby="chooseTitle">
-      <h2 id="chooseTitle">你现在手上有什么？</h2>
-      <div class="route-grid">
-        <a href="#methods" class="route-card" data-switch="feishu">
-          <span>只有一个想法</span><strong>飞书妙搭</strong>
-          <p>用文字描述想要的网页，让妙搭生成并发布。</p><b>开始跟做 ↘</b>
-        </a>
-        <a href="#methods" class="route-card" data-switch="github">
-          <span>已有网页文件</span><strong>GitHub Pages</strong>
-          <p>适合已有 HTML 文件、只需要展示内容的网站。</p><b>开始跟做 ↘</b>
-        </a>
-        <a href="#methods" class="route-card" data-switch="cloudflare">
-          <span>已有代码仓库</span><strong>Cloudflare Pages</strong>
-          <p>适合需要自动构建，或后续要接 D1 数据库的网站。</p><b>开始跟做 ↘</b>
-        </a>
-      </div>
-    </section>
-
-    <!-- 3-Way Tabbed Walkthrough -->
-    <section class="methods-shell" id="methods" data-searchable>
-      <div class="method-tabs" role="group" aria-label="选择上线方式">
-        <button class="method-tab is-active" type="button" aria-pressed="true" data-method="feishu">飞书妙搭</button>
-        <button class="method-tab" type="button" aria-pressed="false" data-method="github">GitHub Pages</button>
-        <button class="method-tab" type="button" aria-pressed="false" data-method="cloudflare">Cloudflare Pages</button>
-      </div>
-      <section class="preview-panel" id="showcase" aria-label="部署步骤预览"></section>
-      <div class="method-body" id="methodBody"></div>
-    </section>
-
-    <!-- 04 Troubleshooting -->
-    <section class="doc-section" id="trouble" data-searchable></section>
-
-    <!-- 05 Maintain & AI Prompts -->
-    <section class="doc-section" id="maintain" data-searchable></section>
-    <!-- 01 Overview Table -->
-    <section class="doc-section" id="overview" data-searchable>
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">01 · Overview</div>
-          <h2 class="sec-title">三大免费上线方式对比</h2>
-        </div>
-        <div class="links-row">
-          <a class="btn-outline" href="https://github.com/new" target="_blank" rel="noopener noreferrer">新建 GitHub 仓库 ↗</a>
-          <a class="btn-outline" href="https://miaoda.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书妙搭 ↗</a>
-          <a class="btn-outline" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 控制台 ↗</a>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>上线方式</th><th>费用</th><th>国内打开速度</th><th>适合场景</th><th>直达入口</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>方式一：GitHub Pages</strong></td>
-              <td><span class="badge badge-green">完全免费</span></td>
-              <td><span class="badge badge-blue">多数地区直连</span></td>
-              <td>纯静态 HTML 或 Vite/React/Vue 网站</td>
-              <td><a class="step-url" href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">Pages 设置页 ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>方式二：飞书妙搭</strong></td>
-              <td><span class="badge badge-green">基础免费</span></td>
-              <td><span class="badge badge-green">国内秒开</span></td>
-              <td>国内团队/客户展示、不想装 Git</td>
-              <td><a class="step-url" href="https://miaoda.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书妙搭 ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>方式三：Cloudflare Pages</strong></td>
-              <td><span class="badge badge-green">免费不限流</span></td>
-              <td><span class="badge badge-amber">部分网络需代理</span></td>
-              <td>需要 D1 数据库或海外访问</td>
-              <td><a class="step-url" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">CF 控制台 ↗</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="doc-section" id="prep" data-searchable></section>
-
-    <!-- 03 D1 & API Token -->
-    <section class="doc-section" id="d1-token" data-searchable></section>
-
-  </main>
+<div class="tabs-wrap">
+  <nav class="tabs" aria-label="教程分类">
+    <div class="tab-ind" id="tabInd"></div>
+    <button class="tab lbl" data-cat="all">全部教程</button>
+    <button class="tab lbl" data-cat="prep">新手准备</button>
+    <button class="tab lbl" data-cat="github">GitHub Pages</button>
+    <button class="tab lbl" data-cat="feishu">飞书妙搭</button>
+    <button class="tab lbl" data-cat="cf">Cloudflare</button>
+    <button class="tab lbl" data-cat="ops">验收与排错</button>
+  </nav>
 </div>
 
+<section class="shelf" id="shelf" aria-label="SOP 教程书架">
+  <div class="stage" id="stage"></div>
+</section>
 
+<div class="caption" aria-live="polite">
+  <div class="cap-title" id="capTitle"></div>
+  <div class="cap-sub lbl" id="capSub"></div>
+  <div class="cap-year lbl" id="capYear"></div>
+  <div class="cap-link-bar" id="capLinks"></div>
+</div>
 
-<footer class="footer">
-  <span>网站上线指南 V14.1 · 支持截图点击放大与步骤打卡</span>
-  <span>示例仓库：<a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600;">heweimian-sys/website-deploy-sop ↗</a></span>
+<button class="arrow-btn arrow-prev" id="prevBtn" aria-label="上一篇教程">
+  <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
+</button>
+<button class="arrow-btn arrow-next" id="nextBtn" aria-label="下一篇教程">
+  <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
+</button>
+
+<footer class="foot lbl">
+  <span>点击中央封面或「打开本课图文教程」查看每一步截图与直达地址</span>
+  <div class="foot-links">
+    <a href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">PAGES 设置 ↗</a>
+    <span>/</span>
+    <a href="https://github.com/heweimian-sys/website-deploy-sop/actions" target="_blank" rel="noopener noreferrer">ACTIONS ↗</a>
+  </div>
 </footer>
+
+<!-- Book / Detail Sheet -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="detail-top">
+    <button class="box lbl detail-close" id="closeBtn">← 返回书架</button>
+    <div class="logo">
+      <span class="logo-cn">网站部署上线 SOP</span>
+      <span class="logo-en">STEP-BY-STEP GUIDE</span>
+    </div>
+    <div></div>
+  </div>
+  <div class="detail-grid">
+    <div class="detail-left">
+      <div class="d-sub lbl" id="dSub"></div>
+      <h1 class="d-title" id="dTitle"></h1>
+      <div class="d-meta lbl" id="dMeta"></div>
+      <p class="d-syn" id="dSyn"></p>
+      <div class="d-links" id="dLinks"></div>
+      <div class="d-step-list" id="dSteps"></div>
+      <div class="d-prompt">
+        <div class="d-prompt-head lbl">
+          <span>不会操作？复制下面这段话发给 AI 帮你做</span>
+          <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
+        </div>
+        <div id="dPromptText"></div>
+      </div>
+      <div class="d-credit" id="dCredit"></div>
+    </div>
+    <aside class="detail-right">
+      <div class="poster-card">
+        <div class="poster-card-top">
+          <div class="lbl" style="color:var(--cobalt);margin-bottom:4px;">全部 12 课快速切换</div>
+          <div style="font-size:12px;color:var(--muted);">点击下方任意章节可直接翻页</div>
+        </div>
+        <ul class="poster-nav-list" id="posterNav"></ul>
+      </div>
+    </aside>
+  </div>
+</div>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <div class="lightbox-inner">
     <div class="lightbox-bar">
       <span id="lightboxCap"></span>
-      <button class="btn-outline" type="button" id="lightboxClose">关闭 ✕</button>
+      <button class="box lbl" type="button" id="lightboxClose">关闭 ✕</button>
     </div>
     <div class="lightbox-media" id="lightboxMedia"></div>
   </div>
 </div>
 
-<script src="app.js?v=14.1"></script>
+<script src="app.js?v=13.0"></script>
 </body>
 </html>
