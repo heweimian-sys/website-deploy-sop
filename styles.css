@@ -654,3 +654,140 @@ tr:last-child td { border-bottom: none; }
   .hero-card, .doc-section, .method-body { padding: 18px; }
   .search-wrap { max-width: 100%; }
 }
+
+/* Unseen-inspired White Fine Sand + 3D Cylinder Carousel Bottom Showcase */
+.showcase-band {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  margin-top: 24px;
+  background: radial-gradient(circle at 50% 30%, #1E293B 0%, #0F172A 65%, #090D16 100%);
+  color: #F8FAFC;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 64px;
+}
+#sandCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.showcase-header {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+.showcase-eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #A7F3D0;
+  margin-bottom: 10px;
+}
+.showcase-title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+.showcase-sub {
+  font-size: 14px;
+  color: #94A3B8;
+}
+
+/* 3D Cylinder Carousel */
+.cylinder-viewport {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 320px;
+  perspective: 2500px;
+  perspective-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.cylinder-viewport.is-dragging { cursor: grabbing; }
+.cylinder-stage {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.cyl-card {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  left: -110px;
+  top: -110px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #0F172A;
+  backface-visibility: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.cyl-card:hover {
+  border-color: #34D399;
+}
+.cyl-card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cyl-card-shade {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: var(--depth-fade, 0);
+  pointer-events: none;
+}
+.cyl-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(9, 13, 22, 0.92) 0%, rgba(9, 13, 22, 0.55) 65%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cyl-card-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6EE7B7;
+}
+.cyl-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.cyl-hint {
+  position: relative;
+  z-index: 3;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #64748B;
+}
