@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网站上线指南 · 三大免费部署 SOP</title>
 <meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，附真实后台截图、30 秒选型与直达网址。">
-<link rel="stylesheet" href="styles.css?v=13.0">
+<link rel="stylesheet" href="styles.css?v=14.0">
 </head>
 <body>
 
@@ -14,19 +14,16 @@
     <a class="brand" href="#top">
       <span class="brand-icon">D</span>
       <span class="brand-name">网站上线指南</span>
-      <span class="brand-ver">V13.0</span>
     </a>
 
     <div class="search-wrap">
-      <input class="search-input" id="searchInput" type="search" placeholder="搜索步骤或关键词（如：404、飞书、Pages）..." aria-label="搜索教程">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜索教程，例如 404、飞书" aria-label="搜索教程">
       <span class="search-kbd">⌘K</span>
     </div>
 
     <div class="top-actions">
-      <a class="top-link" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-      <a class="top-link" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书工作台 ↗</a>
-      <a class="top-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare ↗</a>
-      <a class="top-cta" href="#methods">开始上线 →</a>
+      <a class="top-link" href="#trouble">遇到问题</a>
+      <a class="top-cta" href="#choose">选择上线方式 ↓</a>
     </div>
   </div>
 </header>
@@ -41,59 +38,66 @@
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
 
-    <div>
-      <div class="nav-section-title">快速开始</div>
+    <nav aria-label="教程目录">
       <ul class="side-nav">
-        <li><a class="side-link is-active" href="#overview">01 三大免费方案对比</a></li>
-        <li><a class="side-link" href="#showcase">浏览操作截图</a></li>
-        <li><a class="side-link" href="#prep">02 网络环境与上线前体检</a></li>
+        <li><a class="side-link" href="#choose">选择上线方式</a></li>
+        <li><a class="side-link" href="#methods">跟着步骤操作</a></li>
+        <li><a class="side-link" href="#trouble">上线检查与排错</a></li>
+        <li><a class="side-link" href="#maintain">以后怎么更新</a></li>
       </ul>
-    </div>
-
-    <div>
-      <div class="nav-section-title">三大免费上线方式</div>
-      <ul class="side-nav">
-        <li><a class="side-link" href="#methods" data-switch="github">方式一 · GitHub Pages</a></li>
-        <li><a class="side-link" href="#methods" data-switch="feishu">方式二 · 飞书妙搭</a></li>
-        <li><a class="side-link" href="#methods" data-switch="cloudflare">方式三 · Cloudflare Pages</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <div class="nav-section-title">进阶与排错</div>
-      <ul class="side-nav">
-        <li><a class="side-link" href="#d1-token">03 D1 数据库与 API 令牌</a></li>
-        <li><a class="side-link" href="#trouble">04 验收与常见报错排错</a></li>
-        <li><a class="side-link" href="#maintain">05 后续更新与 AI 模板</a></li>
-      </ul>
-    </div>
+      <details class="side-extra">
+        <summary>准备与进阶</summary>
+        <ul class="side-nav">
+          <li><a class="side-link" href="#overview">比较三种方式</a></li>
+          <li><a class="side-link" href="#prep">上线前检查</a></li>
+          <li><a class="side-link" href="#d1-token">D1 数据库与令牌</a></li>
+        </ul>
+      </details>
+    </nav>
   </aside>
 
   <main class="main-col">
-    <!-- Hero + 30s Picker -->
     <section class="hero-card">
-      <span class="hero-pill">零代码新手友好 · 3 种免费上线方式</span>
-      <h1 class="hero-title">不用买服务器，3 分钟把网站发到网上</h1>
-      <p class="hero-desc">汇总目前最实用的 <strong>3 种免费上线方式</strong>（GitHub Pages、飞书妙搭、Cloudflare Pages）。每一步都有大白话说明、真实后台截图与直达操作网址。</p>
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <h1 class="hero-title">把你的网页<br>发到网上<span>。</span></h1>
+      <p class="hero-desc">先按手上的材料选一种方式，再跟着截图操作。完成后，你会拿到一个可以分享的网址。</p>
+      <a class="btn-primary hero-action" href="#choose">选一种上线方式 ↓</a>
+    </section>
 
-      <div class="picker-card">
-        <div class="picker-row">
-          <span class="picker-label">① 给谁看？</span>
-          <button class="picker-opt is-picked" type="button" data-group="aud" data-val="global">全球 / GitHub 访客</button>
-          <button class="picker-opt" type="button" data-group="aud" data-val="cn">纯国内同事 / 客户（要求免翻墙秒开）</button>
-        </div>
-        <div class="picker-row">
-          <span class="picker-label">② 有数据库吗？</span>
-          <button class="picker-opt is-picked" type="button" data-group="data" data-val="static">纯展示网页（没有数据库）</button>
-          <button class="picker-opt" type="button" data-group="data" data-val="db">需要搜索 / 登录 / D1 数据库</button>
-        </div>
-        <div class="picker-foot">
-          <span id="pickerResult">推荐方案：<strong>方式一 · GitHub Pages</strong>（免费、零第三方账号，2 分钟上线）</span>
-          <a class="btn-primary" id="pickerGoBtn" href="#methods" data-switch="github">查看图文步骤 →</a>
-        </div>
+    <section class="choose-section" id="choose" aria-labelledby="chooseTitle">
+      <h2 id="chooseTitle">你现在手上有什么？</h2>
+      <div class="route-grid">
+        <a href="#methods" class="route-card" data-switch="feishu">
+          <span>只有一个想法</span><strong>飞书妙搭</strong>
+          <p>用文字描述想要的网页，让妙搭生成并发布。</p><b>开始跟做 ↘</b>
+        </a>
+        <a href="#methods" class="route-card" data-switch="github">
+          <span>已有网页文件</span><strong>GitHub Pages</strong>
+          <p>适合已有 HTML 文件、只需要展示内容的网站。</p><b>开始跟做 ↘</b>
+        </a>
+        <a href="#methods" class="route-card" data-switch="cloudflare">
+          <span>已有代码仓库</span><strong>Cloudflare Pages</strong>
+          <p>适合需要自动构建，或后续要接 D1 数据库的网站。</p><b>开始跟做 ↘</b>
+        </a>
       </div>
     </section>
 
+    <!-- 3-Way Tabbed Walkthrough -->
+    <section class="methods-shell" id="methods" data-searchable>
+      <div class="method-tabs" role="group" aria-label="选择上线方式">
+        <button class="method-tab is-active" type="button" aria-pressed="true" data-method="feishu">飞书妙搭</button>
+        <button class="method-tab" type="button" aria-pressed="false" data-method="github">GitHub Pages</button>
+        <button class="method-tab" type="button" aria-pressed="false" data-method="cloudflare">Cloudflare Pages</button>
+      </div>
+      <section class="preview-panel" id="showcase" aria-label="部署步骤预览"></section>
+      <div class="method-body" id="methodBody"></div>
+    </section>
+
+    <!-- 04 Troubleshooting -->
+    <section class="doc-section" id="trouble" data-searchable></section>
+
+    <!-- 05 Maintain & AI Prompts -->
+    <section class="doc-section" id="maintain" data-searchable></section>
     <!-- 01 Overview Table -->
     <section class="doc-section" id="overview" data-searchable>
       <div class="sec-head">
@@ -103,7 +107,7 @@
         </div>
         <div class="links-row">
           <a class="btn-outline" href="https://github.com/new" target="_blank" rel="noopener noreferrer">新建 GitHub 仓库 ↗</a>
-          <a class="btn-outline" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书工作台 ↗</a>
+          <a class="btn-outline" href="https://miaoda.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书妙搭 ↗</a>
           <a class="btn-outline" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 控制台 ↗</a>
         </div>
       </div>
@@ -125,7 +129,7 @@
               <td><span class="badge badge-green">基础免费</span></td>
               <td><span class="badge badge-green">国内秒开</span></td>
               <td>国内团队/客户展示、不想装 Git</td>
-              <td><a class="step-url" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书工作台 ↗</a></td>
+              <td><a class="step-url" href="https://miaoda.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书妙搭 ↗</a></td>
             </tr>
             <tr>
               <td><strong>方式三：Cloudflare Pages</strong></td>
@@ -139,52 +143,18 @@
       </div>
     </section>
 
-    <section class="showcase-band" id="showcase" aria-labelledby="showcaseTitle">
-      <header class="showcase-header">
-        <div>
-          <h2 id="showcaseTitle">部署步骤预览</h2>
-          <p>拖动浏览截图，选择卡片查看对应教程。</p>
-        </div>
-        <div class="gallery-controls" aria-label="轮播控制">
-          <button type="button" id="galleryPrev" aria-label="上一张">←</button>
-          <button type="button" id="galleryMotion">暂停</button>
-          <button type="button" id="galleryNext" aria-label="下一张">→</button>
-        </div>
-      </header>
-      <div class="cylinder-viewport" id="cylViewport">
-        <div class="cylinder-stage" id="cylStage"></div>
-      </div>
-      <div class="gallery-caption" id="galleryCaption"></div>
-    </section>
-
-    <!-- 02 Prep -->
     <section class="doc-section" id="prep" data-searchable></section>
-
-    <!-- 3-Way Tabbed Walkthrough -->
-    <section class="methods-shell" id="methods" data-searchable>
-      <div class="method-tabs" role="tablist" aria-label="选择上线方式">
-        <button class="method-tab is-active" type="button" role="tab" data-method="github">方式一 · GitHub Pages（推荐）</button>
-        <button class="method-tab" type="button" role="tab" data-method="feishu">方式二 · 飞书妙搭（国内秒开）</button>
-        <button class="method-tab" type="button" role="tab" data-method="cloudflare">方式三 · Cloudflare Pages（真实截图）</button>
-      </div>
-      <div class="method-body" id="methodBody"></div>
-    </section>
 
     <!-- 03 D1 & API Token -->
     <section class="doc-section" id="d1-token" data-searchable></section>
 
-    <!-- 04 Troubleshooting -->
-    <section class="doc-section" id="trouble" data-searchable></section>
-
-    <!-- 05 Maintain & AI Prompts -->
-    <section class="doc-section" id="maintain" data-searchable></section>
   </main>
 </div>
 
 
 
 <footer class="footer">
-  <span>网站上线指南 V13.0 · 支持截图点击放大与步骤打卡</span>
+  <span>网站上线指南 V14.0 · 支持截图点击放大与步骤打卡</span>
   <span>示例仓库：<a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600;">heweimian-sys/website-deploy-sop ↗</a></span>
 </footer>
 
@@ -199,6 +169,6 @@
   </div>
 </div>
 
-<script src="app.js?v=13.0"></script>
+<script src="app.js?v=14.0"></script>
 </body>
 </html>

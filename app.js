@@ -64,23 +64,6 @@
       <rect x="44" y="122" width="632" height="44" rx="6" fill="#FEF2F2" stroke="#EF4444"/>
       <circle cx="68" cy="144" r="10" fill="#EF4444"/><text x="68" y="148" text-anchor="middle" font-size="12" fill="#fff">✕</text>
       <text x="90" y="149" font-family="sans-serif" font-size="13" font-weight="600" fill="#B91C1C">构建失败 = 点进去把红色报错复制给 AI 修复</text>
-    </svg>`,
-    feishuUI: `<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
-      <rect width="720" height="230" fill="#F8FAFC"/>
-      <rect x="20" y="16" width="680" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="40" y="44" font-family="sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">飞书工作台 → 飞书妙搭</text>
-      <rect x="520" y="24" width="76" height="30" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
-      <text x="558" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#334155">预览</text>
-      <rect x="606" y="24" width="78" height="30" rx="6" fill="#0D9373"/>
-      <text x="645" y="43" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#fff">发布 ↗</text>
-      <rect x="20" y="76" width="210" height="136" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="38" y="106" font-family="sans-serif" font-size="13" font-weight="600" fill="#0F172A">① 新建页面 / AI 生成</text>
-      <text x="38" y="132" font-family="sans-serif" font-size="12" fill="#64748B">输入你想展示的内容</text>
-      <text x="38" y="154" font-family="sans-serif" font-size="12" fill="#64748B">或拖拽组件拼装</text>
-      <rect x="246" y="76" width="454" height="136" rx="8" fill="#ECFDF5" stroke="#0D9373" stroke-width="1.5"/>
-      <text x="270" y="110" font-family="sans-serif" font-size="14" font-weight="600" fill="#0D9373">② 预览电脑与手机效果 → ③ 点击右上角「发布」</text>
-      <text x="270" y="140" font-family="sans-serif" font-size="13" fill="#0F172A">选择「公开访问」或「组织内可见」</text>
-      <text x="270" y="166" font-family="sans-serif" font-size="13" fill="#334155">✓ 国内网络 100% 免翻墙秒开，复制链接即可分享</text>
     </svg>`
   };
 
@@ -127,12 +110,17 @@
     ${renderPrompt("请帮我检查当前项目：\n1. 根目录有没有小写的 index.html？\n2. HTML/CSS 里的图片路径有没有多写开头的斜杠 / ？如果有请直接帮我改成相对路径。")}
   `;
 
+  const FEISHU_SHOTS = {
+    create: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/5fbc848a4b584f4baf240bb334c9bbc6~tplv-jbbdkfciu3-image:0:0.image",
+    preview: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/7749222e5b254ab7a77a1047703938fc~tplv-jbbdkfciu3-image:0:0.image",
+    publish: "https://p1-hera.feishucdn.com/tos-cn-i-jbbdkfciu3/e130d563348042aebba8209de9e4203f~tplv-jbbdkfciu3-image:0:0.image"
+  };
+
   // Method Panels Data
   const METHODS = {
     github: {
-      eyebrow: "Method 01 · Recommended",
-      title: "方式一：GitHub Pages 手把手上线（附标注图）",
-      lead: "最推荐的纯静态方案，零第三方账号。代码推到 GitHub 仓库后，按下面 ① ② ③ 点击 1 分钟即可上线。",
+      title: "用 GitHub Pages 发布已有网页",
+      lead: "准备一个 GitHub 账号，把带有 index.html 的网页文件上传到你的仓库，然后按下方步骤打开 Pages。",
       links: [
         { label: "直达 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
         { label: "查看 Actions 进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
@@ -146,23 +134,22 @@
       prompt: "我已经把代码推到了 GitHub 仓库【填地址】，请帮我确认：\n1. 根目录是否有 index.html，资源是否为相对路径\n2. 如果是 Vite/React/Vue 项目，请帮我配好 .github/workflows/deploy.yml 并推送"
     },
     feishu: {
-      eyebrow: "Method 02 · Fastest in China",
-      title: "方式二：飞书妙搭手把手上线（国内免翻墙秒开）",
-      lead: "不想折腾 GitHub 账号与代理，或主要面向国内同事、客户展示时，飞书妙搭是最稳妥的选择。",
+      title: "用飞书妙搭生成并发布网页",
+      lead: "准备一个飞书账号和一段网页需求。以下截图来自飞书官方教程，实际按钮位置可能随版本调整。",
       links: [
-        { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
-        { label: "飞书妙搭介绍", url: "https://www.feishu.cn/product/base" }
+        { label: "打开飞书妙搭", url: "https://miaoda.feishu.cn/", primary: true },
+        { label: "官方截图来源", url: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       steps: [
-        { title: "第 1–3 步：打开飞书妙搭 → 生成或搭建页面 → 预览 → 点击发布", desc: "登录飞书桌面端或网页版进入工作台「飞书妙搭」，新建页面后用对话生成或拖拽组件，双端预览无误后点击右上角「发布」。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、预览与一键发布", linkText: "直达飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "第 4 步：设置访问权限并复制链接分享", desc: "按需选择「互联网公开访问」或「仅组织内可见」，复制在线链接即可发给所有人秒开，无需翻墙。" }
+        { title: "描述你想做的网页", desc: "打开妙搭，在输入框写清网页给谁看、要展示什么。按当前界面选择适合普通展示网页的模式，再提交需求。", img: FEISHU_SHOTS.create, caption: "飞书官方截图 · 创建应用" },
+        { title: "预览网页并检查内容", desc: "等待页面生成，检查标题、图片和链接，发现问题就继续在对话里说明要改哪里。用手机尺寸再看一遍。", img: FEISHU_SHOTS.preview, caption: "飞书官方示例 · 团建活动网页" },
+        { title: "发布并复制访问网址", desc: "确认页面后点击「发布」。根据页面提供的选项设置可访问的人，复制链接，再用无痕窗口或请同事测试。", img: FEISHU_SHOTS.publish, caption: "飞书官方截图 · 发布应用" }
       ],
       prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我整理成清晰的页面模块文案与按钮链接清单。"
     },
     cloudflare: {
-      eyebrow: "Method 03 · Free Unlimited Bandwidth",
-      title: "方式三：Cloudflare Pages 图文上线（真实截图）",
-      lead: "免费不限流量且支持 D1 数据库。下面每一步均附带真实中文后台截图（部分网络环境下建议开代理操作）。",
+      title: "把代码仓库部署到 Cloudflare Pages",
+      lead: "准备 Cloudflare 账号和一个存放网站代码的 GitHub 仓库。控制台里会用到 Workers 和 Pages 入口。",
       links: [
         { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
         { label: "Pages 官方文档", url: "https://developers.cloudflare.com/pages/" }
@@ -184,7 +171,6 @@
     document.getElementById("methodBody").innerHTML = `
       <div class="sec-head" style="margin-bottom:16px;">
         <div>
-          <div class="sec-eyebrow">${m.eyebrow}</div>
           <h2 class="sec-title">${m.title}</h2>
         </div>
         <div class="links-row">
@@ -255,40 +241,66 @@
     ${renderPrompt("我想更新已上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n修改要求：【比如：把首页标题改成……】\n请直接改好代码、提交并推送到 main 分支。")}
   `;
 
-  // Method tab switching
+  const previews = {
+    github: [["打开 Pages 设置", UI_MOCK.ghSettings], ["找到上线网址", UI_MOCK.ghLive]],
+    feishu: METHODS.feishu.steps.map(step => [step.title, step.img]),
+    cloudflare: [["找到 Pages 入口", "assets/new-cf-workers-pages.png"], ["导入代码仓库", "assets/new-cf-pages-create.png"], ["查看部署结果", "assets/step-deploy-success.jpg"]]
+  };
   const methodTabs = [...document.querySelectorAll(".method-tab")];
-  function switchMethod(key) {
-    methodTabs.forEach(t => t.classList.toggle("is-active", t.dataset.method === key));
-    renderMethod(key);
+  const previewPanel = document.getElementById("showcase");
+  let currentMethod = "feishu";
+  let previewIndex = 0;
+
+  function showPreview() {
+    const slides = previews[currentMethod];
+    const [title, art] = slides[previewIndex];
+    const media = art.startsWith("<svg") ? art : `<img src="${art}" alt="">`;
+    previewPanel.querySelector(".preview-count").textContent = `${previewIndex + 1} / ${slides.length}`;
+    previewPanel.querySelector(".preview-title").textContent = title;
+    const shot = previewPanel.querySelector(".preview-shot");
+    shot.dataset.cap = title;
+    shot.innerHTML = media;
+    shot.getAnimations().forEach(animation => animation.cancel());
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      shot.animate([{ opacity: .5, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 240, easing: "ease-out" });
+    }
   }
-  methodTabs.forEach(t => t.addEventListener("click", () => switchMethod(t.dataset.method)));
-  document.querySelectorAll("[data-switch]").forEach(el => {
-    el.addEventListener("click", () => switchMethod(el.dataset.switch));
+
+  function switchMethod(key) {
+    currentMethod = key;
+    previewIndex = 0;
+    methodTabs.forEach(tab => {
+      const selected = tab.dataset.method === key;
+      tab.classList.toggle("is-active", selected);
+      tab.setAttribute("aria-pressed", selected);
+    });
+    previewPanel.innerHTML = `
+      <div class="preview-header">
+        <div><h2>部署步骤预览</h2><p aria-live="polite"><span class="preview-count"></span> · <span class="preview-title"></span></p></div>
+        <div class="preview-controls">
+          <button type="button" data-preview="-1" aria-label="上一步">←</button>
+          <button type="button" data-preview="1" aria-label="下一步">→</button>
+        </div>
+      </div>
+      <button class="shot-box preview-shot" type="button" aria-label="放大当前截图"></button>
+      <a class="preview-jump" href="#methodBody">从第一步开始操作 ↓</a>`;
+    showPreview();
+    renderMethod(key);
+    searchInput.value = "";
+    searchInput.dispatchEvent(new Event("input"));
+  }
+
+  previewPanel.addEventListener("click", event => {
+    const button = event.target.closest("[data-preview]");
+    if (!button) return;
+    const count = previews[currentMethod].length;
+    previewIndex = (previewIndex + Number(button.dataset.preview) + count) % count;
+    showPreview();
   });
 
-  // 30s Recommender
-  let aud = "global", data = "static";
-  const pickerResult = document.getElementById("pickerResult");
-  const pickerGoBtn = document.getElementById("pickerGoBtn");
-  document.querySelectorAll(".picker-opt").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const g = btn.dataset.group;
-      document.querySelectorAll(`.picker-opt[data-group="${g}"]`).forEach(b => b.classList.remove("is-picked"));
-      btn.classList.add("is-picked");
-      if (g === "aud") aud = btn.dataset.val;
-      else data = btn.dataset.val;
-
-      let key = "github", text = "推荐方案：<strong>方式一 · GitHub Pages</strong>（免费、零第三方账号，2 分钟上线）";
-      if (data === "db") {
-        key = "cloudflare";
-        text = "推荐方案：<strong>方式三 · Cloudflare Pages</strong>（免费不限流 + D1 数据库支持）";
-      } else if (aud === "cn") {
-        key = "feishu";
-        text = "推荐方案：<strong>方式二 · 飞书妙搭</strong>（国内 100% 免翻墙秒开，零 Git 门槛）";
-      }
-      pickerResult.innerHTML = text;
-      pickerGoBtn.dataset.switch = key;
-    });
+  methodTabs.forEach(tab => tab.addEventListener("click", () => switchMethod(tab.dataset.method)));
+  document.querySelectorAll("[data-switch]").forEach(link => {
+    link.addEventListener("click", () => switchMethod(link.dataset.switch));
   });
 
   // Step checklist persistence
@@ -363,152 +375,7 @@
   });
 
   // Init
-  switchMethod("github");
-
-  const viewport = document.getElementById("cylViewport");
-  const stage = document.getElementById("cylStage");
-  const gallery = document.getElementById("showcase");
-  const motionButton = document.getElementById("galleryMotion");
-  const caption = document.getElementById("galleryCaption");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const items = [
-    ["选择发布分支", "GitHub Pages", "step-select-pages.jpg", "#methods", "github"],
-    ["选择部署仓库", "Cloudflare Pages", "step-select-repo.jpg", "#methods", "cloudflare"],
-    ["创建数据库", "Cloudflare D1", "new-cf-d1-create-form-detail.png", "#d1-token"],
-    ["部署成功", "Cloudflare Pages", "step-deploy-success.jpg", "#methods", "cloudflare"],
-    ["查看访问域名", "Cloudflare Pages", "step-find-domain.jpg", "#methods", "cloudflare"]
-  ];
-  const anglePerCard = 360 / items.length;
-  const cards = items.map(([title, platform, image, target, method]) => {
-    const link = document.createElement("a");
-    link.className = "cyl-card";
-    link.href = target;
-    link.innerHTML = `<img src="assets/${image}" alt="" loading="lazy" draggable="false">
-      <div class="cyl-card-info"><small>${platform}</small><strong>${title} ↗</strong></div>`;
-    link.addEventListener("click", event => {
-      if (dragged) {
-        event.preventDefault();
-        return;
-      }
-      searchInput.value = "";
-      searchInput.dispatchEvent(new Event("input"));
-      if (method) switchMethod(method);
-    });
-    stage.append(link);
-    return link;
-  });
-
-  let angle = 0;
-  let destination = null;
-  let activeIndex = -1;
-  let playing = !reducedMotion.matches;
-  let visible = false;
-  let frame = 0;
-  let lastTime = 0;
-  let gesture = null;
-  let dragged = false;
-
-  function drawGallery() {
-    const radius = Math.min(265, viewport.clientWidth * 0.36);
-    const nearest = Math.round(angle / anglePerCard);
-    const index = ((-nearest % cards.length) + cards.length) % cards.length;
-    cards.forEach((card, position) => {
-      const degrees = position * anglePerCard + angle;
-      const depth = (1 + Math.cos(degrees * Math.PI / 180)) / 2;
-      card.style.transform = `rotateY(${degrees}deg) translateZ(${radius}px)`;
-      card.style.opacity = 0.35 + depth * 0.65;
-      card.tabIndex = index === position ? 0 : -1;
-    });
-    if (index !== activeIndex) {
-      activeIndex = index;
-      caption.textContent = `${index + 1} / ${items.length} · ${items[index][1]} · ${items[index][0]}`;
-    }
-  }
-
-  function animateGallery(now) {
-    frame = 0;
-    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
-    lastTime = now;
-    if (destination !== null) {
-      const distance = destination - angle;
-      if (Math.abs(distance) < 0.2 || reducedMotion.matches) {
-        angle = destination;
-        destination = null;
-      } else {
-        angle += distance * (1 - Math.exp(-dt * 12));
-      }
-    } else if (playing && !gesture && !viewport.matches(":hover, :focus-within")) {
-      angle -= 14 * dt;
-    }
-    drawGallery();
-    if (visible && (playing || destination !== null)) requestGalleryFrame();
-  }
-
-  function requestGalleryFrame() {
-    if (!frame) frame = requestAnimationFrame(animateGallery);
-  }
-
-  function setPlaying(value) {
-    playing = value;
-    motionButton.textContent = playing ? "暂停" : "播放";
-    if (playing) requestGalleryFrame();
-  }
-
-  function selectCard(direction) {
-    setPlaying(false);
-    const current = destination ?? angle;
-    destination = (Math.round(current / anglePerCard) - direction) * anglePerCard;
-    requestGalleryFrame();
-  }
-
-  document.getElementById("galleryPrev").addEventListener("click", () => selectCard(-1));
-  document.getElementById("galleryNext").addEventListener("click", () => selectCard(1));
-  motionButton.addEventListener("click", () => setPlaying(!playing));
-  reducedMotion.addEventListener("change", event => setPlaying(!event.matches));
-  gallery.addEventListener("keydown", event => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    if (stage.contains(document.activeElement)) motionButton.focus();
-    selectCard(event.key === "ArrowRight" ? 1 : -1);
-  });
-
-  viewport.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    destination = null;
-    dragged = false;
-    gesture = { id: event.pointerId, x: event.clientX, angle };
-  });
-  window.addEventListener("pointermove", event => {
-    if (gesture?.id !== event.pointerId) return;
-    const distance = event.clientX - gesture.x;
-    if (!dragged && Math.abs(distance) < 8) return;
-    dragged = true;
-    viewport.classList.add("is-dragging");
-    angle = gesture.angle + distance * 0.35;
-    drawGallery();
-  });
-  function endDrag(event) {
-    if (gesture?.id !== event.pointerId) return;
-    gesture = null;
-    viewport.classList.remove("is-dragging");
-    if (dragged) {
-      selectCard(0);
-      setTimeout(() => { dragged = false; }, 0);
-    }
-  }
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
-
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    lastTime = 0;
-    if (visible) requestGalleryFrame();
-  }).observe(gallery);
-  new ResizeObserver(drawGallery).observe(viewport);
-  setPlaying(playing);
-  drawGallery();
-
-  // Dynamic sections can move after the browser's initial fragment scroll.
+  switchMethod("feishu");
   if (location.hash === "#maintain") {
     requestAnimationFrame(() => document.getElementById("maintain").scrollIntoView({ behavior: "instant" }));
   }
