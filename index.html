@@ -3,452 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站部署上线 SOP · 新手图文实战手册</title>
+<title>网站部署上线 SOP · 三大免费方案图文手册</title>
 <meta name="description" content="面向零基础新人的 AI 协同网站部署 SOP：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费上线方案，附真实操作截图、界面标注与直达网址。">
 <style>
   :root {
     --paper: #EDEBE6;
     --sheet: #F4F2ED;
+    --card: #FFFDF8;
     --ink: #141414;
     --muted: #6D6A63;
     --cobalt: #1F3FB0;
+    --cobalt-hover: #163191;
     --vermilion: #C8432B;
-    --rule: rgba(20, 20, 20, .88);
-    --ease: cubic-bezier(.2, .8, .2, 1);
-    --H: min(44vh, 30vw);
+    --border: rgba(20, 20, 20, .18);
+    --border-strong: rgba(20, 20, 20, .85);
     --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
     --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
   }
-  @media (max-width: 767px) {
-    :root { --H: min(56vw, 36svh); }
-  }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; height: 100%;
-    overflow: hidden;
+  html { scroll-behavior: smooth; }
+  body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  .lbl {
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 11px;
-    line-height: 1;
-    letter-spacing: .06em;
+  /* Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(237, 235, 230, .95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
   }
-  .box {
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--cobalt);
+  }
+  .brand-cn {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: .03em;
+  }
+  .brand-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 2px 7px;
+    border: 1px solid var(--cobalt);
+  }
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .top-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    height: 24px;
-    padding: 0 10px;
-    border: 1px solid var(--rule);
-    background: transparent;
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--border-strong);
     color: var(--ink);
+    background: var(--sheet);
     text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background .18s var(--ease), color .18s var(--ease);
-  }
-  .box:hover { background: var(--ink); color: #fff; }
-
-  /* Top bar */
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: 76px;
-    padding: 0 32px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    z-index: 20;
-  }
-  .topbar-left { justify-self: start; }
-  .topbar-right { justify-self: end; text-align: right; color: var(--muted); }
-  .logo {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    color: var(--cobalt);
-    text-decoration: none;
-  }
-  .logo-cn {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 22px;
-    line-height: 1;
-    letter-spacing: .04em;
-  }
-  .logo-en {
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1;
-    letter-spacing: .3em;
-    padding-left: .3em;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
-
-  /* Category tabs */
-  .tabs-wrap {
-    position: fixed;
-    left: 50%;
-    top: calc(50% - var(--H) / 2 - 80px);
-    transform: translateX(-50%);
-    z-index: 20;
-    max-width: 94vw;
-    overflow-x: auto;
-  }
-  .tabs {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  .tab-ind {
-    position: absolute;
-    top: 0; left: 0;
-    height: 26px;
+  .top-link:hover {
     background: var(--cobalt);
-    z-index: 0;
-    transition: width .35s var(--ease), transform .35s var(--ease);
-    pointer-events: none;
+    color: #fff;
+    border-color: var(--cobalt);
   }
-  .tab {
-    position: relative;
-    z-index: 1;
-    height: 26px;
-    padding: 0 12px;
-    margin-left: -1px;
-    border: 1px solid var(--rule);
-    background: transparent;
-    color: var(--ink);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color .25s var(--ease);
-  }
-  .tab:first-of-type { margin-left: 0; }
-  .tab.is-active { color: #fff; }
 
-  /* 3D Shelf (GPU lightweight) */
-  .shelf {
-    position: fixed;
-    left: 0; right: 0;
-    top: calc(50% - var(--H) / 2 - 34px);
-    height: calc(var(--H) + 68px);
-    perspective: 1800px;
-    perspective-origin: 50% 50%;
-    touch-action: pan-y;
-    cursor: grab;
-    z-index: 10;
+  /* Main Container */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 72px;
   }
-  .shelf.is-dragging { cursor: grabbing; }
-  .stage {
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 0; height: 0;
-    transform-style: preserve-3d;
+
+  /* Hero */
+  .hero {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
   }
-  .tape {
-    position: absolute; left: 0; top: 0;
-    width: 0; height: 0;
-    transform-style: preserve-3d;
-    cursor: pointer;
-  }
-  .face {
-    position: absolute;
-    top: calc(var(--H) / -2);
-    height: var(--H);
-    backface-visibility: hidden;
-    border-radius: 2px;
-    overflow: hidden;
-  }
-  /* Spine face (pure CSS, zero SVG overhead) */
-  .sp {
-    width: var(--ws);
-    left: calc(var(--ws) / -2);
-    transform: translateZ(calc(var(--d) / 2));
-    background: #E8E4DA;
-    border: 1px solid rgba(20, 20, 20, .82);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 4px;
-    transition: background .18s var(--ease);
-  }
-  .tape:hover .sp { background: #DED9CC; }
-  .sp-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 6px;
-    background: var(--accent, var(--cobalt));
-  }
-  .sp-num {
-    margin-top: 6px;
+  .hero-eyebrow {
+    display: inline-block;
     font-size: 11px;
     font-weight: 700;
-    color: var(--accent, var(--cobalt));
+    letter-spacing: .1em;
+    color: var(--cobalt);
+    margin-bottom: 10px;
   }
-  .sp-title {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
+  .hero h1 {
     font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.18;
     font-weight: 700;
-    font-size: clamp(11px, 1.3vh, 14px);
-    letter-spacing: .12em;
-    color: var(--ink);
-    max-height: 64%;
-    overflow: hidden;
-    text-align: center;
+    margin-bottom: 12px;
   }
-  .sp-tag {
-    font-size: 9px;
-    font-weight: 700;
-    padding: 2px 4px;
-    border: 1px solid var(--ink);
-    color: var(--accent, var(--cobalt));
+  .hero p {
+    max-width: 780px;
+    font-size: 15.5px;
+    color: #2c2c2c;
   }
 
-  /* Cover face (pure CSS, fast GPU composite) */
-  .cv {
-    width: var(--d);
-    left: calc(var(--d) / -2);
-    transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+  /* 3 Free Methods Strip */
+  .ways-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .way-card {
     background: var(--sheet);
-    border: 1.5px solid var(--ink);
-    padding: 14px;
+    border: 1.5px solid var(--border-strong);
+    border-top: 5px solid var(--cobalt);
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 10px;
   }
-  .cv-top {
-    border-top: 6px solid var(--accent, var(--cobalt));
-    padding-top: 8px;
-  }
-  .cv-mod {
-    font-size: 10px;
+  .way-card.is-cf { border-top-color: var(--vermilion); }
+  .way-badge {
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: .12em;
-    color: var(--accent, var(--cobalt));
-    margin-bottom: 6px;
+    letter-spacing: .08em;
+    color: var(--cobalt);
   }
-  .cv-title {
+  .way-card.is-cf .way-badge { color: var(--vermilion); }
+  .way-title {
     font-family: var(--serif);
+    font-size: 20px;
     font-weight: 700;
-    font-size: clamp(14px, 1.75vh, 19px);
-    line-height: 1.28;
-    color: var(--ink);
   }
-  .cv-meta {
-    margin-top: 6px;
-    font-size: 10.5px;
+  .way-desc {
+    font-size: 13.5px;
     color: var(--muted);
-    line-height: 1.4;
-  }
-  .cv-art {
     flex: 1;
-    display: grid;
-    place-items: center;
-    padding: 8px 0;
   }
-  .cv-badge {
-    width: 64px; height: 64px;
-    border-radius: 50%;
-    border: 2px solid var(--accent, var(--cobalt));
-    display: grid;
-    place-items: center;
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 22px;
-    color: var(--accent, var(--cobalt));
-    background: var(--paper);
-  }
-  .cv-foot {
-    border-top: 1px solid rgba(20, 20, 20, .25);
-    padding-top: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--accent, var(--cobalt));
-  }
-  .cv-pill {
-    padding: 2px 6px;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-  }
-
-  /* Caption & Direct Actions */
-  .caption {
-    position: fixed;
-    left: 50%;
-    top: calc(50% + var(--H) / 2 + 22px);
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    width: min(92vw, 780px);
-    text-align: center;
-    z-index: 20;
-  }
-  .cap-title {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 26px;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .cap-sub { color: var(--cobalt); }
-  .cap-year { font-size: 11.5px; color: var(--muted); }
-  .cap-link-bar {
-    margin-top: 4px;
+  .way-actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    justify-content: center;
+    margin-top: 4px;
   }
-  .cap-link {
+
+  /* Buttons */
+  .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
-    height: 30px;
-    padding: 0 13px;
+    height: 32px;
+    padding: 0 12px;
     border: 1px solid var(--cobalt);
+    background: transparent;
     color: var(--cobalt);
-    background: rgba(244, 242, 237, .95);
+    font-size: 12.5px;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: background .18s var(--ease), color .18s var(--ease);
+    transition: background .15s ease, color .15s ease;
   }
-  .cap-link.solid { background: var(--cobalt); color: #fff; font-weight: 600; }
-  .cap-link:hover { background: var(--cobalt); color: #fff; }
-  .cap-link.solid:hover { background: #163191; }
+  .btn:hover { background: var(--cobalt); color: #fff; }
+  .btn.primary { background: var(--cobalt); color: #fff; }
+  .btn.primary:hover { background: var(--cobalt-hover); }
 
-  /* Arrows */
-  .arrow-btn {
-    position: fixed;
-    top: calc(50% + var(--H) / 2 + 30px);
-    width: 44px; height: 44px;
-    background: rgba(244, 242, 237, .85);
-    border: 1px solid rgba(20, 20, 20, .2);
-    border-radius: 50%;
+  /* Filter Tabs */
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    background: var(--sheet);
     color: var(--ink);
-    display: grid;
-    place-items: center;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    z-index: 25;
-    transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .arrow-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
-  .arrow-prev { left: 24px; }
-  .arrow-next { right: 24px; }
-  .arrow-btn svg { width: 18px; height: 10px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+  .tab-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .tab-btn.is-active {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #fff;
+  }
 
-  /* Footer */
-  .foot {
-    position: fixed;
-    left: 32px; right: 32px; bottom: 18px;
+  /* 12-Lesson Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .lesson-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--cobalt);
+  }
+  .lesson-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--muted);
-    z-index: 20;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
   }
-  .foot-links { display: flex; gap: 10px; align-items: center; }
-  .foot a { color: var(--ink); text-decoration: none; cursor: pointer; }
-  .foot a:hover { color: var(--cobalt); }
-
-  /* Detail Sheet (fast GPU opacity + transform, zero stutter) */
-  .detail {
-    position: fixed; inset: 0;
-    z-index: 60;
+  .lesson-num {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--cobalt);
+  }
+  .lesson-num.is-cf { color: var(--vermilion); }
+  .lesson-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .lesson-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .lesson-syn {
+    font-size: 13.5px;
+    color: #3a3a3a;
+    flex: 1;
+  }
+  .lesson-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 6px;
+  }
+  .mini-link {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 9px;
+    border: 1px solid rgba(31, 63, 176, .4);
     background: var(--sheet);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(18px);
-    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
+    color: var(--cobalt);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mini-link:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .lesson-open {
+    width: 100%;
+    height: 36px;
+    margin-top: 4px;
+    border: 1px solid var(--cobalt);
+    background: var(--cobalt);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  .lesson-open:hover { background: var(--cobalt-hover); }
+
+  /* Footer */
+  .footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* Modal Reader (Instant, zero lag) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(20, 20, 20, .48);
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
     overflow-y: auto;
   }
-  .detail.is-open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear 0s;
-  }
-  .detail-top {
-    position: sticky; top: 0;
-    height: 72px;
-    padding: 0 32px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    background: rgba(244, 242, 237, .96);
-    border-bottom: 1px solid rgba(20, 20, 20, .12);
-    z-index: 5;
-  }
-  .detail-close { justify-self: start; }
-  .detail-grid {
-    max-width: 1240px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(240px, .55fr);
-    gap: 44px;
-    padding: 36px 40px 72px;
-    align-items: start;
-  }
-  .detail-left {
+  .modal-backdrop.is-open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 920px;
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    padding: 28px;
     display: flex;
     flex-direction: column;
     gap: 18px;
   }
-  .d-sub { color: var(--cobalt); }
-  .d-title {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 1.15;
-    color: var(--ink);
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
   }
-  .d-meta { color: var(--muted); }
-  .d-syn {
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--ink);
+  .modal-sub {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--cobalt);
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .modal-syn {
+    font-size: 15px;
     background: var(--paper);
-    padding: 14px 16px;
+    padding: 13px 16px;
     border-left: 3px solid var(--cobalt);
   }
-  .d-links {
+  .modal-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
-  .d-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 15px;
-    border: 1px solid var(--cobalt);
-    color: var(--cobalt);
-    background: transparent;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background .18s var(--ease), color .18s var(--ease);
-  }
-  .d-btn:hover, .d-btn.primary { background: var(--cobalt); color: #fff; }
-  .d-btn.primary:hover { background: #163191; }
-
-  .d-step-list {
+  .steps-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
   .step-card {
-    background: #fffdf8;
-    border: 1px solid rgba(20, 20, 20, .18);
-    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -465,11 +397,11 @@
     font-weight: 700;
     flex-shrink: 0;
   }
-  .step-title { font-size: 15.5px; font-weight: 600; color: var(--ink); }
-  .step-desc { font-size: 14px; line-height: 1.7; color: #2b2b2b; }
+  .step-title { font-size: 15px; font-weight: 700; }
+  .step-desc { font-size: 14px; color: #2b2b2b; }
   .step-desc code {
     background: var(--paper);
-    border: 1px solid rgba(20, 20, 20, .16);
+    border: 1px solid var(--border);
     padding: 1px 6px;
     font-size: 12.5px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -477,19 +409,14 @@
   }
   .step-link {
     align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
     font-size: 13px;
     font-weight: 600;
     color: var(--cobalt);
     text-decoration: none;
     border-bottom: 1px solid var(--cobalt);
-    padding-bottom: 1px;
-    cursor: pointer;
   }
   .step-shot {
-    border: 1px solid rgba(20, 20, 20, .2);
+    border: 1px solid var(--border);
     background: var(--paper);
     overflow: hidden;
   }
@@ -498,188 +425,142 @@
     padding: 6px 10px;
     font-size: 12px;
     color: var(--muted);
-    border-top: 1px solid rgba(20, 20, 20, .12);
+    border-top: 1px solid var(--border);
     background: var(--sheet);
   }
-
-  .d-prompt {
+  .prompt-box {
     background: var(--paper);
-    border: 1px solid rgba(20, 20, 20, .25);
-    padding: 12px 14px;
+    border: 1px solid var(--border-strong);
+    padding: 14px;
     font-size: 13px;
-    line-height: 1.6;
-    color: var(--ink);
     white-space: pre-wrap;
   }
-  .d-prompt-head {
+  .prompt-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
     color: var(--muted);
   }
-  .d-copy {
-    height: 24px;
-    padding: 0 10px;
-    border: 1px solid var(--rule);
-    background: #fffdf8;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .d-copy:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
-  .d-credit {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 14px;
-    color: var(--muted);
+  .modal-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
   }
 
-  .detail-right {
-    position: sticky;
-    top: 100px;
+  @media (max-width: 960px) {
+    .ways-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .poster-card {
-    background: var(--paper);
-    border: 1.5px solid var(--ink);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .poster-card-top {
-    border-top: 8px solid var(--cobalt);
-    padding-top: 12px;
-  }
-  .poster-nav-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 6px;
-  }
-  .poster-nav-btn {
-    width: 100%;
-    text-align: left;
-    padding: 7px 10px;
-    border: 1px solid rgba(20, 20, 20, .16);
-    background: var(--sheet);
-    color: var(--ink);
-    font-size: 12.5px;
-    cursor: pointer;
-    transition: background .15s var(--ease), color .15s var(--ease);
-  }
-  .poster-nav-btn:hover, .poster-nav-btn.is-cur {
-    background: var(--cobalt);
-    color: #fff;
-    border-color: var(--cobalt);
-  }
-
-  /* Mobile */
-  @media (max-width: 767px) {
-    .topbar { height: 60px; padding: 0 16px; }
-    .topbar-right { display: none; }
-    .logo-cn { font-size: 16px; }
-    .logo-en { font-size: 7.5px; }
-    .tabs-wrap { top: calc(50% - var(--H) / 2 - 64px); }
-    .tab { padding: 0 8px; font-size: 10px; }
-    .cap-title { font-size: 20px; }
-    .arrow-btn { width: 34px; height: 34px; }
-    .arrow-prev { left: 8px; }
-    .arrow-next { right: 8px; }
-    .foot { left: 16px; right: 16px; bottom: 12px; font-size: 9.5px; }
-    .detail-top { height: 60px; padding: 0 16px; }
-    .detail-grid { grid-template-columns: 1fr; padding: 20px 16px 40px; gap: 24px; }
-    .detail-right { position: static; }
+  @media (max-width: 640px) {
+    .ways-grid, .cards-grid { grid-template-columns: 1fr; }
+    .modal { padding: 18px; }
   }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-left">
-    <a class="box lbl" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GITHUB 仓库 ↗</a>
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-cn">网站部署上线 SOP</span>
+      <span class="brand-tag">V8.0 图文版</span>
+    </a>
+    <nav class="top-links" aria-label="常用后台直达">
+      <a class="top-link" href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+      <a class="top-link" href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">Pages 设置 ↗</a>
+      <a class="top-link" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">飞书妙搭 ↗</a>
+      <a class="top-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare ↗</a>
+    </nav>
   </div>
-  <a class="logo" href="#top" onclick="return false;">
-    <span class="logo-cn">网站部署上线 SOP</span>
-    <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
-  </a>
-  <div class="topbar-right lbl">新手图文指南 · V7.1</div>
 </header>
 
-<div class="tabs-wrap">
-  <nav class="tabs" aria-label="教程分类">
-    <div class="tab-ind" id="tabInd"></div>
-    <button class="tab lbl" data-cat="all">全部教程</button>
-    <button class="tab lbl" data-cat="prep">新手准备</button>
-    <button class="tab lbl" data-cat="github">GitHub Pages</button>
-    <button class="tab lbl" data-cat="feishu">飞书妙搭</button>
-    <button class="tab lbl" data-cat="cf">Cloudflare</button>
-    <button class="tab lbl" data-cat="ops">排错与维护</button>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="hero-eyebrow">三大免费上线方案 · 零基础 AI 协同指南</div>
+    <h1>不懂代码也能把网站发到网上</h1>
+    <p>不用花钱买服务器！这里整理了最实用的 <strong>3 种免费上线方式</strong>（GitHub Pages、飞书妙搭、Cloudflare Pages）。点击下方任意卡片即可查看<strong>大白话步骤、真实后台截图与直达网址</strong>。</p>
+  </section>
+
+  <!-- 3 Free Ways -->
+  <section class="ways-grid" aria-label="三种免费上线方式">
+    <div class="way-card">
+      <div class="way-badge">方式一 · 最推荐</div>
+      <div class="way-title">GitHub Pages 直接上线</div>
+      <div class="way-desc">代码在 GitHub 上就能直接发布，免费、零第三方平台，2 分钟生成正式网址。</div>
+      <div class="way-actions">
+        <button class="btn primary" type="button" data-open="3">看图文步骤</button>
+        <a class="btn" href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">直达 Pages 设置 ↗</a>
+      </div>
+    </div>
+    <div class="way-card">
+      <div class="way-badge">方式二 · 国内免翻墙</div>
+      <div class="way-title">飞书妙搭快速上线</div>
+      <div class="way-desc">国内网络 100% 秒开，不用装 Git 也不用开代理，适合给国内同事与客户展示。</div>
+      <div class="way-actions">
+        <button class="btn primary" type="button" data-open="5">看图文步骤</button>
+        <a class="btn" href="https://www.feishu.cn/" target="_blank" rel="noopener noreferrer">直达飞书工作台 ↗</a>
+      </div>
+    </div>
+    <div class="way-card is-cf">
+      <div class="way-badge">方式三 · 含免费后端</div>
+      <div class="way-title">Cloudflare Pages 上线</div>
+      <div class="way-desc">免费不限流量且支持 D1 数据库，附全套真实中文后台截图（部分网络需代理）。</div>
+      <div class="way-actions">
+        <button class="btn primary" type="button" data-open="6">看真实截图</button>
+        <a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">直达 CF 控制台 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filter Tabs -->
+  <nav class="tabs-bar" aria-label="按分类筛选教程">
+    <button class="tab-btn is-active" type="button" data-cat="all">全部 12 课</button>
+    <button class="tab-btn" type="button" data-cat="prep">新手准备 (01–03)</button>
+    <button class="tab-btn" type="button" data-cat="github">GitHub Pages (04–05)</button>
+    <button class="tab-btn" type="button" data-cat="feishu">飞书妙搭 (06)</button>
+    <button class="tab-btn" type="button" data-cat="cf">Cloudflare (07–08)</button>
+    <button class="tab-btn" type="button" data-cat="ops">验收与排错 (09–12)</button>
   </nav>
-</div>
 
-<section class="shelf" id="shelf" aria-label="SOP 教程书架">
-  <div class="stage" id="stage"></div>
-</section>
+  <!-- Lesson Cards Grid -->
+  <section class="cards-grid" id="cardsGrid" aria-label="全部教程列表"></section>
+</main>
 
-<div class="caption" aria-live="polite">
-  <div class="cap-title" id="capTitle"></div>
-  <div class="cap-sub lbl" id="capSub"></div>
-  <div class="cap-year lbl" id="capYear"></div>
-  <div class="cap-link-bar" id="capLinks"></div>
-</div>
-
-<button class="arrow-btn arrow-prev" id="prevBtn" aria-label="上一篇教程">
-  <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
-</button>
-<button class="arrow-btn arrow-next" id="nextBtn" aria-label="下一篇教程">
-  <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
-</button>
-
-<footer class="foot lbl">
-  <span>点击中央封面或「打开图文教程」查看每一步截图与直达地址</span>
-  <div class="foot-links">
-    <a href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">PAGES 设置 ↗</a>
-    <span>/</span>
-    <a href="https://github.com/heweimian-sys/website-deploy-sop/actions" target="_blank" rel="noopener noreferrer">ACTIONS ↗</a>
-  </div>
+<footer class="footer">
+  <span>新人 AI 工作 SOP V8.0 · 流畅直达版 · 点击任意卡片展开完整图文与截图</span>
+  <span>仓库：<a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer" style="color:var(--cobalt);font-weight:600;text-decoration:none;">heweimian-sys/website-deploy-sop ↗</a></span>
 </footer>
 
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-  <div class="detail-top">
-    <button class="box lbl detail-close" id="closeBtn">← 返回书架</button>
-    <div class="logo">
-      <span class="logo-cn">网站部署上线 SOP</span>
-      <span class="logo-en">STEP-BY-STEP GUIDE</span>
-    </div>
-    <div></div>
-  </div>
-  <div class="detail-grid">
-    <div class="detail-left">
-      <div class="d-sub lbl" id="dSub"></div>
-      <h1 class="d-title" id="dTitle"></h1>
-      <div class="d-meta lbl" id="dMeta"></div>
-      <p class="d-syn" id="dSyn"></p>
-      <div class="d-links" id="dLinks"></div>
-      <div class="d-step-list" id="dSteps"></div>
-      <div class="d-prompt">
-        <div class="d-prompt-head lbl">
-          <span>不会操作？复制下面这段话发给 AI 帮你做</span>
-          <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
-        </div>
-        <div id="dPromptText"></div>
+<!-- Instant Modal Reader -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-sub" id="mSub"></div>
+        <h2 class="modal-title" id="mTitle"></h2>
       </div>
-      <div class="d-credit" id="dCredit"></div>
+      <button class="btn" type="button" id="closeModalBtn">关闭 ✕</button>
     </div>
-    <aside class="detail-right">
-      <div class="poster-card">
-        <div class="poster-card-top">
-          <div class="lbl" style="color:var(--cobalt);margin-bottom:4px;">全部 12 课快速切换</div>
-          <div style="font-size:12px;color:var(--muted);">点击下方任意章节可直接跳转</div>
-        </div>
-        <ul class="poster-nav-list" id="posterNav"></ul>
+    <div class="modal-syn" id="mSyn"></div>
+    <div class="modal-links" id="mLinks"></div>
+    <div class="steps-list" id="mSteps"></div>
+    <div class="prompt-box">
+      <div class="prompt-head">
+        <span>不会操作？复制下面这段话发给 AI 帮你做</span>
+        <button class="btn" type="button" id="copyBtn" style="height:26px;font-size:11.5px;">复制提示词</button>
       </div>
-    </aside>
+      <div id="mPrompt"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" type="button" id="prevLessonBtn">← 上一课</button>
+      <span id="mMeta" style="font-size:12px;color:var(--muted);"></span>
+      <button class="btn primary" type="button" id="nextLessonBtn">下一课 →</button>
+    </div>
   </div>
 </div>
 
@@ -772,458 +653,238 @@
 
   const MODULES = [
     {
-      id: "overview", cat: "prep", num: "01",
-      title: "新手先看：3 种免费上线方式怎么选？",
-      sub: "OVERVIEW / 01 · 新手选型",
-      meta: "第 1 课 · 完全零基础 · 30 秒看懂选哪一种",
-      accent: "#1F3FB0",
-      syn: "把做好的网页发到网上，根本不用花钱买服务器！目前最实用、完全免费的上线方式有 3 种，你只需要根据“谁来看”和“有没有代理”挑一种就行：",
+      id: "overview", cat: "prep", num: "01", tag: "新手准备",
+      title: "3 种免费上线方式怎么选？",
+      meta: "第 1 课 · 30 秒选型指南",
+      syn: "把做好的网页发到网上不用花钱买服务器！根据“谁来看”和“有没有代理”从下面 3 种免费方式里挑一种就行：",
       links: [
-        { label: "去 GitHub 登录", url: "https://github.com/login", primary: true },
-        { label: "去飞书官网", url: "https://www.feishu.cn/" },
-        { label: "去 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+        { label: "GitHub 登录", url: "https://github.com/login", primary: true },
+        { label: "飞书官网", url: "https://www.feishu.cn/" },
+        { label: "Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
       steps: [
-        { title: "方式一：GitHub Pages（最推荐，纯静态网页首选）", desc: "如果你的网页是 AI 帮写的 HTML 页面（没有复杂的数据库），只要代码放在 GitHub 上，打开一个开关就能免费生成正式网址 <code>https://用户名.github.io/仓库名/</code>。", linkText: "点击直达：GitHub 新建仓库 →", linkUrl: "https://github.com/new" },
-        { title: "方式二：飞书妙搭（国内免翻墙秒开首选）", desc: "如果你的网页主要给国内同事、客户或学员看，或者你觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。", linkText: "点击直达：飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "方式三：Cloudflare Pages（带数据库/海外访问首选）", desc: "免费且不限流量，还支持免费的 D1 数据库。需要注意：部分国内网络环境下 Cloudflare 后台或网页可能受限，打不开时请直接改用方式一或方式二。", linkText: "点击直达：Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
+        { title: "方式一：GitHub Pages（纯静态网页最推荐）", desc: "如果网页是 AI 写的 HTML 页面（无复杂数据库），代码放在 GitHub 上打开开关即可免费生成 <code>https://用户名.github.io/仓库名/</code>。", linkText: "直达：GitHub 新建仓库 →", linkUrl: "https://github.com/new" },
+        { title: "方式二：飞书妙搭（国内免翻墙秒开首选）", desc: "如果网页主要给国内同事、客户看，或觉得 GitHub 太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。", linkText: "直达：飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "方式三：Cloudflare Pages（带数据库/海外访问）", desc: "免费不限流量且支持 D1 数据库。部分国内网络下访问受限时，直接改用方式一或方式二即可。", linkText: "直达：Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
       ],
-      prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？",
-      credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
+      prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？"
     },
     {
-      id: "network", cat: "prep", num: "02",
-      title: "网络环境说明：什么时候要开代理？",
-      sub: "NETWORK / 02 · 国内访问与代理",
+      id: "network", cat: "prep", num: "02", tag: "新手准备",
+      title: "网络环境：什么时候要开代理？",
       meta: "第 2 课 · 避开“打不开”的坑",
-      accent: "#C8432B",
-      syn: "很多新手明明每一步都点对了，最后却打不开页面，90% 是因为没分清哪些网站需要开代理（翻墙软件）、哪些不用。",
+      syn: "很多新手每一步都点对了却打不开页面，90% 是没分清哪些平台需要开代理（翻墙软件）、哪些不用。",
       links: [
-        { label: "打开 GitHub 测试连通", url: "https://github.com/", primary: true },
-        { label: "生成 GitHub 推送密钥", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
+        { label: "打开 GitHub", url: "https://github.com/", primary: true },
+        { label: "生成推送 Token", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
       ],
       steps: [
-        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台、或者用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理软件就会瞬间通畅。", linkText: "直达：生成 GitHub 推送 Token（已自动选好权限）→", linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" },
+        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台或用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理就会通畅。", linkText: "直达：生成 GitHub 推送 Token →", linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" },
         { title: "使用「飞书妙搭」时：完全不用开代理", desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。", linkText: "直达：飞书官网 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "别人访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。" }
+        { title: "别人访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）大部分地区可直连；飞书妙搭更是 100% 国内直连。" }
       ],
-      prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。",
-      credit: "第 2 课 · 先分清网络，少走一半弯路"
+      prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。"
     },
     {
-      id: "prep", cat: "prep", num: "03",
-      title: "上线前 30 秒体检：别让首页变 404 或裂图",
-      sub: "CHECKLIST / 03 · 上线前准备",
-      meta: "第 3 课 · 检查 index.html 与图片路径",
-      accent: "#1F3FB0",
-      syn: "在把网站发到 GitHub 之前，只要检查 2 个地方：根目录有没有 index.html，以及图片路径有没有多写开头的斜杠。",
+      id: "prep", cat: "prep", num: "03", tag: "新手准备",
+      title: "上线前体检：别让首页变 404 或裂图",
+      meta: "第 3 课 · 检查 index.html 与相对路径",
+      syn: "把网站发到 GitHub 之前，只需检查 2 个地方：根目录有没有小写的 index.html，以及图片路径有没有多写开头的斜杠。",
       links: [
         { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
-        { label: "查看本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
+        { label: "本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
       ],
       steps: [
-        { title: "检查 1：必须有一个叫 index.html 的首页文件", desc: "浏览器打开网址时，默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code> 或 <code>网页.html</code>，上线后就会显示 404 找不到页面。" },
-        { title: "检查 2：图片和样式要用「相对路径」", desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠，写成 <code>assets/xxx.png</code>。", svg: UI_MOCK.pathCheck, caption: "图解：去掉路径最前面的斜杠 / ，才能保证 GitHub Pages 不裂图" }
+        { title: "检查 1：必须有一个叫 index.html 的首页文件", desc: "浏览器打开网址时默认只认 <code>index.html</code>（全小写）。如果首页叫 <code>home.html</code>，上线后会显示 404 找不到页面。" },
+        { title: "检查 2：图片和样式要用「相对路径」", desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠写成 <code>assets/xxx.png</code>。", svg: UI_MOCK.pathCheck, caption: "图解：去掉路径最前面的斜杠 / ，保证 GitHub Pages 不裂图" }
       ],
-      prompt: "请帮我检查当前项目：1. 根目录有没有小写的 index.html？2. HTML/CSS 里的图片和资源路径有没有带开头的斜杠 / ？如果有请直接帮我改成相对路径。",
-      credit: "第 3 课 · 体检做完，上线一次性成功"
+      prompt: "请帮我检查当前项目：1. 根目录有没有小写的 index.html？2. HTML/CSS 里的图片和资源路径有没有带开头的斜杠 / ？如果有请直接帮我改成相对路径。"
     },
     {
-      id: "ghpages", cat: "github", num: "04",
-      title: "方式一：GitHub Pages 手把手上线（附标注图）",
-      sub: "METHOD 01 / 04 · GITHUB PAGES",
-      meta: "第 4 课 · 最推荐 · 免费 · 按图点击 4 步上线",
-      accent: "#1F3FB0",
-      syn: "这是最简单、零第三方账号的上线方法。你的代码已经在 GitHub 仓库里了，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
+      id: "ghpages", cat: "github", num: "04", tag: "方式一 · GitHub Pages",
+      title: "GitHub Pages 手把手上线（附标注图）",
+      meta: "第 4 课 · 最推荐 · 按图点击 4 步上线",
+      syn: "最简单、零第三方账号的上线方法。代码推到 GitHub 仓库后，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
       links: [
-        { label: "直达本仓库 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
-        { label: "查看发布进度 (Actions)", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
-        { label: "看已上线的效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
+        { label: "直达 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
+        { label: "查看发布进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
+        { label: "查看上线效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
       steps: [
-        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入你的 GitHub 仓库后，按下面示意图中的红蓝圆圈顺序操作：① 点击顶部的 <code>Settings</code>；② 在左侧菜单找到 <code>Pages</code>；③ 在 Branch 下拉框分别选 <code>main</code> 和 <code>/ (root)</code>，然后点击 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", linkText: "点击直接打开你的 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
-        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后 GitHub 会在后台打包。等大约 1~2 分钟后<strong>刷新当前网页</strong>，页面最上方就会出现绿色成功提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可打开网站", linkText: "点击查看本教程已上线的网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" }
+        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入仓库后按示意图红蓝圆圈顺序操作：① 点顶部 <code>Settings</code>；② 左侧菜单点 <code>Pages</code>；③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", linkText: "直达 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
+        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后等 1~2 分钟<strong>刷新当前网页</strong>，页面顶部会出现绿色提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可访问", linkText: "查看本教程已上线网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
-      prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
-      credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
+      prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？"
     },
     {
-      id: "actions", cat: "github", num: "05",
-      title: "进阶：如果是 React / Vue / Vite 项目怎么办？",
-      sub: "GITHUB ACTIONS / 05 · 框架自动构建",
-      meta: "第 5 课 · 方式一进阶 · 交给 AI 配工作流",
-      accent: "#141414",
-      syn: "如果 AI 帮你建的文件夹里有很多代码文件和 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目需要用 GitHub Actions 自动打包。",
+      id: "actions", cat: "github", num: "05", tag: "方式一进阶",
+      title: "React / Vue / Vite 框架自动构建上线",
+      meta: "第 5 课 · 交给 AI 配 GitHub Actions",
+      syn: "如果文件夹里有 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目让 AI 配好 GitHub Actions 自动打包即可。",
       links: [
-        { label: "打开 Actions 查看进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
-        { label: "GitHub Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "打开 Actions 进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
+        { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        { title: "第 1 步：直接把下面提示词发给 AI，让它自动配好", desc: "你不需要懂什么是打包构建，只要把仓库地址发给 AI，让它帮你生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub。" },
-        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部的 <code>Actions</code>，只要看到绿色对勾（✓）就代表上线成功；如果是红色叉号（✕），点进去把红色报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表上线成功，红色叉号代表构建出错", linkText: "点击直达 Actions 状态页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
+        { title: "第 1 步：把下面提示词发给 AI，让它自动配好工作流", desc: "把仓库地址发给 AI，让它生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub，再把 Pages 的 Source 改为 <code>GitHub Actions</code>。" },
+        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部 <code>Actions</code>，绿色对勾（✓）代表上线成功；红色叉号（✕）点进去把报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表成功，红色叉号复制日志给 AI", linkText: "直达 Actions 状态页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
       ],
-      prompt: "我的项目里有 package.json（是 Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。",
-      credit: "第 5 课 · 框架项目全自动打包发布"
+      prompt: "我的项目里有 package.json（Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。"
     },
     {
-      id: "feishu", cat: "feishu", num: "06",
-      title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
-      sub: "METHOD 02 / 06 · 飞书妙搭",
+      id: "feishu", cat: "feishu", num: "06", tag: "方式二 · 飞书妙搭",
+      title: "飞书妙搭手把手上线（国内免翻墙）",
       meta: "第 6 课 · 国内秒开 · 不用装 Git · 4 步发布",
-      accent: "#1F3FB0",
-      syn: "如果你不想折腾 GitHub 账号、也不想开代理，或者网站主要是给国内团队和客户看，用「飞书妙搭」是最省心的选择，国内任何网络打开都是秒开。",
+      syn: "不想折腾 GitHub 账号和代理，或者网站主要给国内团队和客户看，用「飞书妙搭」最省心，国内任何网络打开都是秒开。",
       links: [
         { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
-        { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
+        { label: "飞书妙搭介绍", url: "https://www.feishu.cn/product/base" }
       ],
       steps: [
-        { title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布", desc: "登录飞书桌面端或网页版，在工作台找到「飞书妙搭」入口。新建页面后，可以用文字描述需求让 AI 生成，也可以按模块填入文案和链接；预览电脑端与手机端没问题后，直接点击右上角蓝色「发布」按钮。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程", linkText: "点击直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "第 4 步：设置公开访问权限并复制链接", desc: "发布时根据需要选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接发给其他人就能直接打开，无需翻墙。" }
+        { title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布", desc: "登录飞书进入工作台「飞书妙搭」。新建页面后可用文字描述让 AI 生成，或按模块填入文案和链接；预览电脑端与手机端没问题后点击右上角「发布」。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程", linkText: "直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "第 4 步：设置公开访问权限并复制链接", desc: "发布时选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接即可发给所有人访问，无需翻墙。" }
       ],
-      prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
-      credit: "第 6 课 · 方式二：国内直连最稳定的方案"
+      prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。"
     },
     {
-      id: "cfpages", cat: "cf", num: "07",
-      title: "方式三：Cloudflare Pages 图文上线（真实截图）",
-      sub: "METHOD 03 / 07 · CLOUDFLARE PAGES",
+      id: "cfpages", cat: "cf", num: "07", tag: "方式三 · Cloudflare",
+      title: "Cloudflare Pages 图文上线（真实截图）",
       meta: "第 7 课 · 免费不限流 · 附真实后台截图",
-      accent: "#C8432B",
-      syn: "Cloudflare Pages 同样完全免费、不限流量，而且自带国内可用的访问节点和数据库支持。下面每一步都附带了真实后台截图，跟着红框点就行（注：部分网络下登录后台建议开代理）。",
+      syn: "Cloudflare Pages 免费不限流量，下面每一步都附带真实后台截图，跟着红框点就行（部分网络下登录后台建议开代理）。",
       links: [
-        { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
-        { label: "Cloudflare Pages 文档", url: "https://developers.cloudflare.com/pages/" }
+        { label: "Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
+        { label: "Pages 官方文档", url: "https://developers.cloudflare.com/pages/" }
       ],
       steps: [
-        { title: "第 1 步：先把界面改成简体中文（看着不头疼）", desc: "登录 Cloudflare 后，点击右上角头像图标 → 找到 <code>Language</code> → 选择 <code>简体中文</code>，界面会立刻变成中文。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单" },
-        { title: "第 2 步：点击「简体中文」完成切换", desc: "在语言子菜单里选中「简体中文」即可。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：选择「简体中文」" },
-        { title: "第 3 步：左侧找到「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口" },
+        { title: "第 1 步：点击右上角头像图标", desc: "登录 Cloudflare 后点击右上角头像，找到 <code>Language</code>。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单" },
+        { title: "第 2 步：选择「简体中文」切换语言", desc: "在语言子菜单中点击「简体中文」，界面立刻变为中文。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：选择「简体中文」" },
+        { title: "第 3 步：左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口" },
         { title: "第 4 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：右上角「创建应用程序」按钮位置" },
-        { title: "第 5 步：点击「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或者拉到页面最底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」或底部「开始使用」" },
-        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权连接你的 GitHub，选中目标仓库，不懂构建命令怎么填就问 AI，点「保存并部署」即可生成 <code>xxx.pages.dev</code> 网址。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库" }
+        { title: "第 5 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」或底部「开始使用」" },
+        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权并选中你的 GitHub 仓库，构建配置不会填就问 AI，点「保存并部署」生成 <code>xxx.pages.dev</code>。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库" }
       ],
-      prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
-      credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
+      prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？"
     },
     {
-      id: "cfd1", cat: "cf", num: "08",
+      id: "cfd1", cat: "cf", num: "08", tag: "方式三进阶",
       title: "Cloudflare D1 数据库与 API 令牌（真实截图）",
-      sub: "BACKEND & TOKEN / 08 · 数据库与密钥",
-      meta: "第 8 课 · 方式三进阶 · 仅需要后端时看",
-      accent: "#C8432B",
-      syn: "如果你的网站只是一个纯展示页面，可以跳过这一课！只有当你的网站需要保存数据（如搜索、登录、留言），或者你想把密钥交给 AI 让它自动部署 Cloudflare 时才需要看这里。",
+      meta: "第 8 课 · 仅需要后端或自动部署时看",
+      syn: "纯展示网站可跳过本课！只有网站需要保存数据（搜索/登录/留言），或想把密钥给 AI 自动部署 Cloudflare 时才需要看。",
       links: [
-        { label: "直达 Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
-        { label: "直达 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
+        { label: "Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
+        { label: "Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
       steps: [
-        { title: "第 1 步：创建 D1 数据库", desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，点击创建数据库并输入名称（如 <code>zhixin-logs</code>）。", img: "assets/new-cf-d1-create-form-detail.png", caption: "真实截图 1：输入数据库名称并创建 D1 数据库" },
-        { title: "第 2 步：回到 Pages 项目绑定数据库", desc: "进入你的 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码里约定的名字（通常是 <code>DB</code>），保存后重新部署。", img: "assets/new-cf-pages-bindings.png", caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库" },
-        { title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）", desc: "左侧菜单进入「管理帐户 → 帐户 API 令牌」，点击「创建令牌」，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。", img: "assets/new-cf-create-token-full.png", caption: "真实截图 3：创建 API 令牌页面与权限配置", linkText: "点击直达：Cloudflare API 令牌管理页 →", linkUrl: "https://dash.cloudflare.com/profile/api-tokens" }
+        { title: "第 1 步：创建 D1 数据库", desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，创建数据库并输入名称（如 <code>zhixin-logs</code>）。", img: "assets/new-cf-d1-create-form-detail.png", caption: "真实截图 1：输入数据库名称并创建 D1 数据库" },
+        { title: "第 2 步：回到 Pages 项目绑定数据库", desc: "进入 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码约定名（如 <code>DB</code>），保存后重新部署。", img: "assets/new-cf-pages-bindings.png", caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库" },
+        { title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）", desc: "左侧「管理帐户 → 帐户 API 令牌」→ 创建令牌，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。", img: "assets/new-cf-create-token-full.png", caption: "真实截图 3：创建 API 令牌页面与权限配置", linkText: "直达：Cloudflare API 令牌管理页 →", linkUrl: "https://dash.cloudflare.com/profile/api-tokens" }
       ],
-      prompt: "这是我的后端项目仓库【填地址】，请帮我确认 Cloudflare Pages 绑定 D1 数据库时，变量名应该填什么？",
-      credit: "第 8 课 · 纯静态展示网站可跳过本课"
+      prompt: "这是我的后端项目仓库【填地址】，请帮我确认 Cloudflare Pages 绑定 D1 数据库时，变量名应该填什么？"
     },
     {
-      id: "verify", cat: "ops", num: "09",
+      id: "verify", cat: "ops", num: "09", tag: "验收与排错",
       title: "上线后 1 分钟验收：电脑能看 ≠ 手机能看",
-      sub: "QA CHECKLIST / 09 · 上线后验收",
-      meta: "第 9 课 · 必做检查 · 避免发给别人打不开",
-      accent: "#1F3FB0",
-      syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，一定要自己花 1 分钟按下面 3 步验收一遍。",
+      meta: "第 9 课 · 必做检查清单",
+      syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，花 1 分钟按下面 3 步验收一遍。",
       links: [
-        { label: "打开本 SOP 正式网址验收", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
-        { label: "GitHub 服务状态监控", url: "https://www.githubstatus.com/" }
+        { label: "打开本 SOP 正式网址", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
+        { label: "GitHub 状态监控", url: "https://www.githubstatus.com/" }
       ],
       steps: [
-        { title: "1. 用浏览器的「无痕/隐私窗口」打开网址", desc: "因为你自己的浏览器登录了账号，别人不一定登了。用无痕窗口打开，能正常看到才说明所有人都能看。" },
-        { title: "2. 一定要用微信或手机浏览器打开看看", desc: "很多网页在电脑上很漂亮，到手机上字会挤在一起或出现左右晃动。如果手机上不好看，直接手机截图发给 AI 让它改。" },
-        { title: "3. 点一遍页面里的按钮和链接", desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址没有报错。" }
+        { title: "1. 用浏览器的「无痕/隐私窗口」打开网址", desc: "用无痕窗口打开也能正常显示，才说明未登录的访客都能看到。" },
+        { title: "2. 一定要用微信或手机浏览器打开看看", desc: "很多网页电脑上正常，手机上文字会挤在一起或出现左右晃动；有问题直接手机截图发给 AI 修改。" },
+        { title: "3. 点一遍页面里的按钮、图片和链接", desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址无报错。" }
       ],
-      prompt: "我的网站已经上线在【填网址】，但在手机浏览器打开时排版有点乱/有横向滚动条，请帮我修改移动端响应式样式并推送更新。",
-      credit: "第 9 课 · 手机验证通过再发出去"
+      prompt: "我的网站已经上线在【填网址】，但在手机浏览器打开时排版有点乱/有横向滚动条，请帮我修改移动端响应式样式并推送更新。"
     },
     {
-      id: "trouble", cat: "ops", num: "10",
+      id: "trouble", cat: "ops", num: "10", tag: "验收与排错",
       title: "遇到 404 或报错怎么办？（4 种常见情况）",
-      sub: "TROUBLESHOOT / 10 · 新手排错",
-      meta: "第 10 课 · 不要慌 · 不要反复点部署",
-      accent: "#C8432B",
-      syn: "遇到报错千万不要慌，也不要反复点击重新部署。99% 的新手问题都逃不出下面这 4 种，对号入座或直接截图发给 AI 就行。",
+      meta: "第 10 课 · 新手排错指南",
+      syn: "遇到报错不要慌，也不要反复点重新部署。99% 的问题都在下面这 4 种情况里，对号入座或复制报错发给 AI。",
       links: [
-        { label: "查看 Actions 报错日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
-        { label: "检查 Pages 分支设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "查看 Actions 日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
+        { label: "检查 Pages 设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        { title: "情况 1：打开显示 404（找不到网页）", desc: "刚点 Save 时 GitHub 还在发布，先等 1–2 分钟刷新；如果还不行，检查仓库是不是设为 <code>Public</code> 了、根目录有没有 <code>index.html</code>。" },
-        { title: "情况 2：网页能打开，但排版全乱、图片全裂了", desc: "这是因为代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并重新推送即可。" },
-        { title: "情况 3：改了代码推送后，网页还是老样子", desc: "这是浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Windows 按 <code>Ctrl + Shift + R</code> 强制刷新一下就能看到最新版。" },
-        { title: "情况 4：Actions 或 Cloudflare 出现红色报错", desc: "点开红色报错记录，把红色文字全选复制发给 AI，AI 会直接告诉你哪里错了并帮你改好。", svg: UI_MOCK.ghActions, caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI" }
+        { title: "情况 1：打开显示 404（找不到网页）", desc: "刚点 Save 先等 1–2 分钟刷新；若还不行，检查仓库是否设为 <code>Public</code>、根目录是否有 <code>index.html</code>。" },
+        { title: "情况 2：网页能打开，但排版全乱、图片全裂了", desc: "代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并推送即可。" },
+        { title: "情况 3：改了代码推送后，网页还是老样子", desc: "浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Win 按 <code>Ctrl + Shift + R</code> 强制刷新即可。" },
+        { title: "情况 4：Actions 或 Cloudflare 出现红色报错", desc: "点开红色报错记录，把红色文字复制发给 AI，AI 会帮你改好。", svg: UI_MOCK.ghActions, caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI" }
       ],
-      prompt: "我的网站上线遇到问题（404 / 裂图 / 红色报错），仓库是【填地址】，网址是【填网址】，报错内容如下：\n【粘贴报错或描述现象】\n请直接帮我修好并推送。",
-      credit: "第 10 课 · 报错截图发 AI，30 秒定位原因"
+      prompt: "我的网站上线遇到问题（404 / 裂图 / 红色报错），仓库是【填地址】，网址是【填网址】，报错内容如下：\n【粘贴报错或描述现象】\n请直接帮我修好并推送。"
     },
     {
-      id: "prompts", cat: "ops", num: "11",
+      id: "prompts", cat: "ops", num: "11", tag: "验收与排错",
       title: "直接复制给 AI 用的万能提问模板",
-      sub: "AI PROMPTS / 11 · 复制即用",
-      meta: "第 11 课 · 不会写代码也能轻松维护",
-      accent: "#1F3FB0",
-      syn: "你不需要记住任何专业术语。以后不管是要新上线一个网站、修改文字图片、还是排查错误，直接复制下面这段模板发给 AI 最省事。",
+      meta: "第 11 课 · 不会代码也能轻松改版",
+      syn: "不用记专业术语。以后新上线网站、改文字图片或排查故障，直接复制下面模板发给 AI 最省事。",
       links: [
         { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories", primary: true },
         { label: "生成新的推送 Token", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo" }
       ],
       steps: [
-        { title: "技巧 1：一次给齐 3 样东西", desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 就能一次性帮你搞定，不用来回问。" },
-        { title: "技巧 2：明确让 AI 帮你推送到 GitHub", desc: "在最后加上一句“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。" }
+        { title: "技巧 1：一次给齐 3 样东西", desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 能一次性搞定。" },
+        { title: "技巧 2：明确让 AI 帮你推送到 GitHub", desc: "在最后加上“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。" }
       ],
-      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。",
-      credit: "第 11 课 · 模板在手，改版不求人"
+      prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。"
     },
     {
-      id: "maintain", cat: "ops", num: "12",
+      id: "maintain", cat: "ops", num: "12", tag: "验收与排错",
       title: "以后怎么改网站内容？如何退回旧版？",
-      sub: "MAINTENANCE / 12 · 更新与回退",
       meta: "第 12 课 · 推送即更新 · 改坏可随时撤回",
-      accent: "#141414",
-      syn: "网站上线后不是一成不变的。无论是 GitHub Pages 还是 Cloudflare Pages，以后只要改完代码推送到 GitHub，1~2 分钟后网站就会自动变成新版！",
+      syn: "无论是 GitHub Pages 还是 Cloudflare Pages，以后改完代码推送到 GitHub 的 main 分支，1~2 分钟后网站就会自动变成新版！",
       links: [
-        { label: "查看仓库历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
+        { label: "查看历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
         { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        { title: "日常更新：只需要推送到 main 分支", desc: "你不需要再进 Settings 重新配置任何东西。让 AI 把新代码推送到 GitHub 的 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。" },
-        { title: "飞书妙搭更新：画布修改后点「发布」", desc: "如果你用的是飞书妙搭，直接在页面编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。" },
-        { title: "万一改坏了怎么办？随时回退", desc: "GitHub 会记住每一次修改。如果新版本不小心改坏了，直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。" }
+        { title: "日常更新：只需要推送到 main 分支", desc: "不用再进 Settings 重新配置。让 AI 推送新代码到 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。" },
+        { title: "飞书妙搭更新：画布修改后点「发布」", desc: "在飞书妙搭编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。" },
+        { title: "万一改坏了怎么办？随时回退", desc: "GitHub 会记住每一次修改。改坏时直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。" }
       ],
-      prompt: "刚才更新上去的新版本有问题，请帮我用 git 回退到上一个正常的版本，并推送到 GitHub 让网站恢复。",
-      credit: "第 12 课 · 恭喜你已经掌握全部上线流程"
+      prompt: "刚才更新上去的新版本有问题，请帮我用 git 回退到上一个正常的版本，并推送到 GitHub 让网站恢复。"
     }
   ];
 
-  const CAT_TARGET = { all: 0, prep: 0, github: 3, feishu: 5, cf: 6, ops: 8 };
-  const stage = document.getElementById("stage");
-  const shelf = document.getElementById("shelf");
-  const tapes = [];
-  const N = MODULES.length;
-  const TOTAL = N * 2; // 24 items = plenty for smooth wrapping with zero DOM bloat
+  const cardsGrid = document.getElementById("cardsGrid");
+  const tabBtns = [...document.querySelectorAll(".tab-btn")];
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  let currentCat = "all";
+  let currentIdx = 0;
 
-  for (let copy = 0; copy < 2; copy++) {
-    for (let i = 0; i < N; i++) {
-      const m = MODULES[i];
-      const v = copy * N + i;
-      const el = document.createElement("div");
-      el.className = "tape";
-      el.dataset.v = v;
-      el.style.setProperty("--accent", m.accent);
-      el.innerHTML = `
-        <div class="face sp">
-          <div class="sp-bar"></div>
-          <div class="sp-num">${m.num}</div>
-          <div class="sp-title">${m.title}</div>
-          <div class="sp-tag">SOP</div>
+  function renderCards(cat = "all") {
+    currentCat = cat;
+    const list = cat === "all" ? MODULES : MODULES.filter(m => m.cat === cat);
+    cardsGrid.innerHTML = list.map(m => {
+      const idx = MODULES.indexOf(m);
+      const isCf = m.cat === "cf";
+      return `<article class="lesson-card">
+        <div class="lesson-top">
+          <span class="lesson-num ${isCf ? "is-cf" : ""}">LESSON ${m.num}</span>
+          <span class="lesson-tag">${m.tag}</span>
         </div>
-        <div class="face cv">
-          <div class="cv-top">
-            <div class="cv-mod">MODULE ${m.num}</div>
-            <div class="cv-title">${m.title}</div>
-            <div class="cv-meta">${m.meta}</div>
-          </div>
-          <div class="cv-art"><div class="cv-badge">${m.num}</div></div>
-          <div class="cv-foot">
-            <span>点击打开图文教程 →</span>
-            <span class="cv-pill">FREE</span>
-          </div>
-        </div>`;
-      stage.appendChild(el);
-      tapes.push({ v, i, el });
-    }
+        <h3 class="lesson-title">${m.title}</h3>
+        <p class="lesson-syn">${m.syn}</p>
+        <div class="lesson-links">
+          ${m.links.map(l => `<a class="mini-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("")}
+        </div>
+        <button class="lesson-open" type="button" data-open="${idx}">打开图文教程 + 截图 →</button>
+      </article>`;
+    }).join("");
   }
 
-  let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth;
-  function measure() {
-    W = window.innerWidth;
-    const probe = document.createElement("div");
-    probe.style.cssText = "position:fixed;left:-9999px;height:var(--H);visibility:hidden;";
-    document.body.appendChild(probe);
-    H = probe.getBoundingClientRect().height || 320;
-    probe.remove();
-    ws = H * 142 / 840;
-    d = H * 474 / 900;
-    gap = H * 0.035;
-    stage.style.setProperty("--ws", ws + "px");
-    stage.style.setProperty("--d", d + "px");
-    updateTabs();
-    renderShelf();
-  }
-
-  // Start on Module 04 (index 3)
-  let s = 3, T = 3, active = -1;
-  let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0, wheelTimer = null;
-  let rafId = null, lastTime = 0;
-
-  const capTitle = document.getElementById("capTitle");
-  const capSub = document.getElementById("capSub");
-  const capYear = document.getElementById("capYear");
-  const capLinks = document.getElementById("capLinks");
-  const tabInd = document.getElementById("tabInd");
-  const tabBtns = [...document.querySelectorAll(".tab")];
-  const detail = document.getElementById("detail");
-  const posterNav = document.getElementById("posterNav");
-
-  function updateTabs(idx = active) {
-    if (idx < 0) return;
-    const cat = MODULES[idx].cat;
-    const activeBtn = tabBtns.find(b => b.dataset.cat === cat) || tabBtns[0];
-    tabBtns.forEach(b => b.classList.toggle("is-active", b === activeBtn));
-    tabInd.style.width = activeBtn.offsetWidth + "px";
-    tabInd.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-  }
-
-  function setActive(idx) {
-    if (idx === active) return;
-    active = idx;
+  function openModal(idx) {
+    currentIdx = idx;
     const m = MODULES[idx];
-    capTitle.textContent = m.title;
-    capSub.textContent = m.sub;
-    capYear.textContent = m.meta;
-    capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开图文教程 + 截图</button>` +
-      m.links.map(l => `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("");
-    document.getElementById("openCapBtn").addEventListener("click", () => openDetail(active));
-    updateTabs(idx);
-  }
-
-  function smoothstep(x) { return x * x * (3 - 2 * x); }
-  function B(r) { return Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) * 0.5 : (r > 0 ? 0.5 : -0.5); }
-
-  function renderShelf() {
-    const curIdx = ((Math.round(s) % N) + N) % N;
-    setActive(curIdx);
-    const maxVis = W / 2 + 1.5 * d;
-
-    for (const t of tapes) {
-      let r = ((t.v - s) % TOTAL + TOTAL) % TOTAL;
-      if (r > TOTAL / 2) r -= TOTAL;
-      const x = r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
-      if (Math.abs(x) > maxVis) {
-        t.el.style.visibility = "hidden";
-        continue;
-      }
-      t.el.style.visibility = "visible";
-      const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
-      const ry = -90 * o;
-      const rz = -3.5 * o;
-      const z = o * 0.18 * H;
-      const y = -o * 0.02 * H;
-      t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
-    }
-  }
-
-  function startLoop() {
-    if (rafId) return;
-    lastTime = performance.now();
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function tick(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-    const k = dragging ? 22 : 9;
-    const diff = T - s;
-    if (Math.abs(diff) < 0.001 && !dragging) {
-      s = T;
-      renderShelf();
-      rafId = null; // Stop rAF completely when settled -> 0% CPU!
-      return;
-    }
-    s += diff * (1 - Math.exp(-k * dt));
-    if (s > N * 3 || s < -N * 3) {
-      const shift = Math.round(s / N) * N;
-      s -= shift; T -= shift;
-    }
-    renderShelf();
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function moveTo(newT) {
-    T = newT;
-    startLoop();
-  }
-
-  shelf.addEventListener("pointerdown", e => {
-    if (detail.classList.contains("is-open")) return;
-    dragging = true; dragMoved = false; dragStartX = e.clientX; dragT0 = T;
-    shelf.classList.add("is-dragging");
-    shelf.setPointerCapture(e.pointerId);
-    startLoop();
-  });
-  shelf.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    const dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 5) dragMoved = true;
-    if (dragMoved) moveTo(dragT0 - dx / (ws + gap));
-  });
-  shelf.addEventListener("pointerup", e => {
-    if (!dragging) return;
-    dragging = false;
-    shelf.classList.remove("is-dragging");
-    if (dragMoved) {
-      moveTo(Math.round(T));
-    } else {
-      const tapeEl = e.target.closest(".tape");
-      if (tapeEl) {
-        const v = Number(tapeEl.dataset.v);
-        let r = ((v - s) % TOTAL + TOTAL) % TOTAL;
-        if (r > TOTAL / 2) r -= TOTAL;
-        if (Math.abs(r) < 0.5) openDetail(active);
-        else moveTo(Math.round(T + r));
-      }
-    }
-  });
-
-  shelf.addEventListener("wheel", e => {
-    if (detail.classList.contains("is-open")) return;
-    e.preventDefault();
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    moveTo(T + (delta / (ws + gap)) * 0.45);
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => moveTo(Math.round(T)), 140);
-  }, { passive: false });
-
-  document.getElementById("prevBtn").addEventListener("click", () => moveTo(Math.round(T) - 1));
-  document.getElementById("nextBtn").addEventListener("click", () => moveTo(Math.round(T) + 1));
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetIdx = CAT_TARGET[btn.dataset.cat] ?? 0;
-      const curMod = ((Math.round(T) % N) + N) % N;
-      let diff = targetIdx - curMod;
-      if (diff > N / 2) diff -= N;
-      if (diff < -N / 2) diff += N;
-      moveTo(Math.round(T) + diff);
-    });
-  });
-
-  window.addEventListener("keydown", e => {
-    const isOpen = detail.classList.contains("is-open");
-    if (e.key === "ArrowLeft" && !isOpen) moveTo(Math.round(T) - 1);
-    else if (e.key === "ArrowRight" && !isOpen) moveTo(Math.round(T) + 1);
-    else if (e.key === "Enter" && !isOpen && document.activeElement === document.body) openDetail(active);
-    else if (e.key === "Escape" && isOpen) closeDetail();
-  });
-
-  function renderDetailContent(idx) {
-    const m = MODULES[idx];
-    document.getElementById("dSub").textContent = m.sub;
-    document.getElementById("dTitle").textContent = m.title;
-    document.getElementById("dMeta").textContent = m.meta;
-    document.getElementById("dSyn").textContent = m.syn;
-    document.getElementById("dLinks").innerHTML = m.links.map(l =>
-      `<a class="d-btn lbl ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
+    document.getElementById("mSub").textContent = `${m.tag} · LESSON ${m.num}`;
+    document.getElementById("mTitle").textContent = m.title;
+    document.getElementById("mMeta").textContent = m.meta;
+    document.getElementById("mSyn").textContent = m.syn;
+    document.getElementById("mLinks").innerHTML = m.links.map(l =>
+      `<a class="btn ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
     ).join("");
-    document.getElementById("dSteps").innerHTML = m.steps.map((st, i) => {
+    document.getElementById("mSteps").innerHTML = m.steps.map((st, i) => {
       const media = st.img
         ? `<div class="step-shot"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></div>`
         : (st.svg ? `<div class="step-shot">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></div>` : "");
@@ -1235,42 +896,49 @@
         ${media}
       </div>`;
     }).join("");
-    document.getElementById("dPromptText").textContent = m.prompt;
-    document.getElementById("dCredit").textContent = m.credit;
+    document.getElementById("mPrompt").textContent = m.prompt;
+    modalBackdrop.classList.add("is-open");
+    modalBackdrop.scrollTop = 0;
+  }
 
-    posterNav.innerHTML = MODULES.map((item, i) =>
-      `<li><button class="poster-nav-btn ${i === idx ? "is-cur" : ""}" data-idx="${i}">${item.num} · ${item.title}</button></li>`
-    ).join("");
-    posterNav.querySelectorAll("button").forEach(b => {
-      b.addEventListener("click", () => {
-        const nextIdx = Number(b.dataset.idx);
-        moveTo(nextIdx);
-        renderDetailContent(nextIdx);
-        detail.scrollTop = 0;
-      });
+  function closeModal() {
+    modalBackdrop.classList.remove("is-open");
+  }
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      renderCards(btn.dataset.cat);
     });
-  }
-
-  function openDetail(idx = active) {
-    renderDetailContent(idx);
-    detail.scrollTop = 0;
-    detail.classList.add("is-open");
-  }
-
-  function closeDetail() {
-    detail.classList.remove("is-open");
-  }
-
-  document.getElementById("closeBtn").addEventListener("click", closeDetail);
-  document.getElementById("copyBtn").addEventListener("click", () => {
-    navigator.clipboard?.writeText(document.getElementById("dPromptText").textContent || "");
-    const btn = document.getElementById("copyBtn");
-    btn.textContent = "已复制";
-    setTimeout(() => { btn.textContent = "复制提示词"; }, 1200);
   });
 
-  window.addEventListener("resize", measure);
-  measure();
+  document.addEventListener("click", e => {
+    const openBtn = e.target.closest("[data-open]");
+    if (openBtn) openModal(Number(openBtn.dataset.open));
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", e => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.getElementById("prevLessonBtn").addEventListener("click", () => {
+    openModal((currentIdx - 1 + MODULES.length) % MODULES.length);
+  });
+  document.getElementById("nextLessonBtn").addEventListener("click", () => {
+    openModal((currentIdx + 1) % MODULES.length);
+  });
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(document.getElementById("mPrompt").textContent || "");
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "已复制 ✓";
+    setTimeout(() => { btn.textContent = "复制提示词"; }, 1200);
+  });
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) closeModal();
+  });
+
+  renderCards("all");
 })();
 </script>
 </body>
