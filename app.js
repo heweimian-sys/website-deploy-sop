@@ -1,4 +1,13 @@
 (() => {
+  const CAT_NAMES = {
+    all: "全部教程",
+    prep: "新手准备",
+    github: "GitHub Pages",
+    feishu: "飞书妙搭",
+    cf: "Cloudflare Pages",
+    ops: "验收与维护"
+  };
+
   const UI_MOCK = {
     ghSettings: `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
       <rect width="720" height="340" fill="#f6f8fa"/>
@@ -69,15 +78,15 @@
 
   const MODULES = [
     {
-      id: "overview", cat: "prep", catName: "新手准备", num: "01",
+      id: "overview", cat: "prep", num: "01",
       shortTitle: "选型指南",
-      coverDesc: "3 种免费方式怎么选",
+      coverDesc: "按手头材料选对免费路线",
       title: "3 种免费上线方式怎么选",
       outcome: "按手头材料选对路线，不走弯路",
       accent: "#1F3FB0",
       syn: "准备你手头的材料（想法、HTML 文件或代码仓库）。完成后，你会确定自己该走哪一条免费路线。",
-      primaryCta: null,
-      docLink: null,
+      sourceLabel: "GitHub Pages / 飞书妙搭 / Cloudflare 官方文档",
+      sourceUrl: "https://pages.github.com/",
       steps: [
         { title: "我有想法（还没有代码）→ 选飞书妙搭", desc: "直接输入需求让妙搭生成页面并发布，不用写代码也不用装 Git。", done: "决定用飞书妙搭，进入第 06 课开始搭建。", jumpId: "feishu", jumpLabel: "进入飞书妙搭教程 →" },
         { title: "已有 HTML（纯静态网页文件）→ 选 GitHub Pages", desc: "把 <code>index.html</code> 和图片资源传到公开仓库，打开 Pages 开关即可拿到公开网址。", done: "决定用 GitHub Pages，进入第 04 课开始上传。", jumpId: "ghpages", jumpLabel: "进入 GitHub Pages 教程 →" },
@@ -86,7 +95,7 @@
       prompt: "我手头现在有【一个想法 / HTML 网页文件 / React 代码仓库】，访客主要是【国内同事 / 公开用户】，请帮我推荐最省事的上线方案。"
     },
     {
-      id: "network", cat: "prep", catName: "新手准备", num: "02",
+      id: "network", cat: "prep", num: "02",
       shortTitle: "网络代理",
       coverDesc: "分清何时需要代理",
       title: "网络环境与访问排查",
@@ -95,9 +104,11 @@
       syn: "无需额外账号准备。看完这课，你能分清“自己打不开后台”和“读者打不开网站”两种情况该怎么办。",
       primaryCta: { label: "打开飞书妙搭平台 ↗", url: "https://miaoda.feishu.cn/" },
       docLink: { label: "打开 GitHub 首页 ↗", url: "https://github.com/" },
+      sourceLabel: "GitHub 访问说明",
+      sourceUrl: "https://github.com/",
       steps: [
         { title: "情况 1：你自己打不开 GitHub 或 Cloudflare 后台", desc: "注册、登录后台或用 <code>git push</code> 上传代码时如果转圈或超时，开启本地代理工具后再试；若只用飞书妙搭，登录和搭建不需要代理。", done: "能顺利打开目标平台的控制台页面。" },
-        { title: "情况 2：读者打不开你发布后的网站", desc: "先用自己的手机和无痕窗口测试。若目标是国内读者且 GitHub Pages / Cloudflare 在对方网络下打不开，可改用飞书妙搭发布。", done: "确认至少有一位目标读者能在他的网络下正常打开网址。" }
+        { title: "情况 2：读者打不开你发布后的网站", desc: "先用自己的手机和无痕窗口测试。若目标是国内读者且 GitHub Pages / Cloudflare 在对方网络下打不开，可改用飞书妙搭发布。", done: "至少有一位目标读者在他的网络下成功打开页面。" }
       ],
       prompt: "我在推送代码到 GitHub 时提示连接超时，我的系统是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我排查网络或改用网页上传。"
     },
@@ -109,8 +120,9 @@
       outcome: "确认入口文件与资源路径，避免 404 和裂图",
       accent: "#1F3FB0",
       syn: "准备好你的本地网页文件夹。完成后，你的文件结构可以直接用于 GitHub Pages 或 Cloudflare Pages 上线。",
-      primaryCta: null,
       docLink: { label: "查看静态站点目录规范 ↗", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site" },
+      sourceLabel: "GitHub Pages 官方目录规范",
+      sourceUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/creating-a-github-pages-site",
       steps: [
         { title: "确认根目录有小写的 index.html", desc: "打开你的网页文件夹，检查首页文件名是不是全小写的 <code>index.html</code>（不要叫 <code>home.html</code> 或中文名），否则上线后会报 404。", done: "文件夹第一层能直接看到 index.html。" },
         { title: "检查图片和 CSS/JS 是否使用相对路径", desc: "代码里引用图片应写成 <code>assets/logo.png</code>，不要写成开头带斜杠的 <code>/assets/logo.png</code>，否则在子路径仓库下会裂图。", done: "HTML 和 CSS 中没有以 / 开头的本地资源路径。", svg: UI_MOCK.pathCheck, caption: "路径对比图：去掉开头的 / ，避免子路径下找不到图片" }
@@ -124,12 +136,15 @@
       title: "用 GitHub Pages 发布网页",
       outcome: "上传网页文件，拿到可分享的网址",
       accent: "#1F3FB0",
+      hasChecklist: true,
       syn: "准备一个 GitHub 账号，以及本地的 HTML、CSS、JS 和图片资源文件夹。完成后，你会拿到一个 <code>https://用户名.github.io/仓库名/</code> 正式网址。",
       primaryCta: { label: "新建 GitHub 仓库 ↗", url: "https://github.com/new" },
       docLink: { label: "查看 Pages 官方文档 ↗", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
+      sourceLabel: "GitHub Pages 发布设置文档",
+      sourceUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
       steps: [
-        { title: "新建公开仓库并上传 HTML、CSS、JS 和资源文件", desc: "打开上方「新建 GitHub 仓库」，填仓库名并选 <code>Public</code>（公开）。创建后点击页面上的 <code>uploading an existing file</code>，把 <code>index.html</code>、CSS/JS 和图片文件夹一起拖进去，点 <code>Commit changes</code>。", done: "在仓库文件列表里能看到 index.html 和你的资源文件夹。" },
-        { title: "进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 选 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", done: "Branch 显示 main 且页面提示已保存。", svg: UI_MOCK.ghSettings, caption: "GitHub 仓库设置页：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save" },
+        { title: "新建公开仓库并上传 HTML、CSS、JS 和资源文件", desc: "点上方「新建 GitHub 仓库」，填仓库名并选 <code>Public</code>（公开）。创建后点击页面上的 <code>uploading an existing file</code>，把 <code>index.html</code>、CSS/JS 和图片文件夹一起拖进去，点 <code>Commit changes</code>。", done: "在仓库文件列表里能看到 index.html 和你的资源文件夹。" },
+        { title: "进入你的仓库 Settings → Pages 选分支并保存", desc: "在你自己仓库顶部点 ① <code>Settings</code> → 左侧点 ② <code>Pages</code> → Source 选 <code>Deploy from a branch</code> → Branch 选 <code>main</code> 和 <code>/ (root)</code> → 点 ③ <code>Save</code>。", done: "Branch 显示 main 且页面提示已保存。", svg: UI_MOCK.ghSettings, caption: "GitHub 仓库设置页：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", troubleTitle: "没看到 Visit site？", troubleBody: "1. 刚点 Save 需要等 1~2 分钟，先刷新页面或去仓库顶栏 Actions 看是否出现绿色对勾；<br>2. 若一直没出现，检查仓库是否为 Public 以及根目录是否有小写的 index.html。" },
         { title: "等待 1~2 分钟刷新，复制正式网址", desc: "刷新当前 Pages 页面，顶部出现绿色提示条 <code>Your site is live at https://你的用户名.github.io/仓库名/</code> 后，点击 <code>Visit site</code> 复制网址。", done: "出现 Your site is live at... 绿色提示条，且 Visit site 能打开页面。", svg: UI_MOCK.ghLive, caption: "上线成功提示条：看到绿框后点 Visit site 打开网站" },
         { title: "用无痕窗口和手机打开验收", desc: "把正式网址贴到浏览器无痕窗口和手机浏览器里分别打开一次，确认图片完整、无需登录、手机不左右晃动。", done: "无痕窗口和手机都能正常访问你的网页。" }
       ],
@@ -143,8 +158,9 @@
       outcome: "用 GitHub Actions 打包需要构建的项目",
       accent: "#141414",
       syn: "如果你在仓库里看到 <code>package.json</code>，通常说明这是一个 Vite / React / Vue 项目（不是直接写好的纯 HTML）。需要先确认构建命令和产物目录，再用 Actions 自动上线。",
-      primaryCta: null,
       docLink: { label: "查看 Actions 官方文档 ↗", url: "https://docs.github.com/zh/actions" },
+      sourceLabel: "GitHub Actions 官方文档",
+      sourceUrl: "https://docs.github.com/zh/actions",
       steps: [
         { title: "确认项目的实际构建命令和产物目录", desc: "让 AI 读取你的 <code>package.json</code>，确认实际构建命令（如 <code>npm run build</code>）和产物目录（如 <code>dist</code> 或 <code>build</code>），并适配 <code>/仓库名/</code> 子路径。", done: "明确知道该项目的构建命令和输出目录名称。" },
         { title: "添加工作流并切换 Pages Source 为 GitHub Actions", desc: "让 AI 生成 <code>.github/workflows/deploy.yml</code> 推送到仓库，然后进入你仓库的 <code>Settings → Pages</code>，把 Source 改为 <code>GitHub Actions</code>。", done: "Pages 设置页的 Source 已切换为 GitHub Actions。" },
@@ -159,13 +175,16 @@
       title: "用飞书妙搭发布网页",
       outcome: "输入需求生成网页，拿到可分享链接",
       accent: "#1F3FB0",
+      hasChecklist: true,
       syn: "准备一个飞书账号和一段网页需求。完成后，你会拿到一个可分享的链接。",
       primaryCta: { label: "打开飞书妙搭平台 ↗", url: "https://miaoda.feishu.cn/" },
       docLink: { label: "查看飞书官方图文教程 ↗", url: "https://www.feishu.cn/content/article/7592171136612306139" },
+      sourceLabel: "飞书妙搭官方图文教程",
+      sourceUrl: "https://www.feishu.cn/content/article/7592171136612306139",
       steps: [
-        { title: "描述你要做的网页", desc: "打开上方的飞书妙搭并登录，在输入框写清楚网页给谁看、要展示什么，选择搭建模式后开始生成。", done: "妙搭生成了可以打开的网页预览。", img: "assets/feishu-step1-create.png", caption: "创建应用界面：在输入框填写网页需求并选择搭建模式" },
+        { title: "描述你要做的网页", desc: "在输入框写清楚网页给谁看、要展示什么，选择搭建模式后开始生成。", done: "妙搭生成了可以打开的网页预览。", img: "assets/feishu-step1-create.png", caption: "创建应用界面：在输入框填写需求并选择搭建模式" },
         { title: "预览桌面与手机效果", desc: "查看生成的网页成品效果（如图为团建活动网页示例），重点检查手机端文字排版和按钮跳转。", done: "电脑端和手机端页面都显示完整、无错位。", img: "assets/feishu-step2-preview.png", caption: "成品预览界面：检查排版、图片与按钮是否正常" },
-        { title: "发布并确认可见范围", desc: "点击右上角「发布」，在发布面板中先确认可见范围（公开访问或仅组织内可见），再复制链接，请一位目标读者打开确认权限符合预期。", done: "目标读者在对应网络下能正常打开页面。", img: "assets/feishu-step3-publish.png", caption: "发布面板：先核对右上角可见范围设置，再复制下方的访问链接" }
+        { title: "发布并确认可见范围", desc: "点击右上角「发布」，先在发布面板确认可见范围，再复制链接，请一位目标读者打开确认权限符合预期。", done: "一位目标读者已成功打开页面。", img: "assets/feishu-step3-publish.png", caption: "发布面板：先确认右上角可见范围，再复制下方的访问链接", troubleTitle: "别人打不开链接怎么办？", troubleBody: "1. 检查发布面板里的可见范围是否误选成「仅自己可见」或「仅组织内」；<br>2. 重新保存权限后，请目标读者刷新原链接重试。" }
       ],
       prompt: "我想用飞书妙搭做一个【填网页主题】页面，目标读者是【填人群】，请帮我写一段清晰的妙搭需求描述和页面模块清单。"
     },
@@ -176,9 +195,12 @@
       title: "用 Cloudflare Pages 部署网页",
       outcome: "连接 GitHub 仓库，拿到 pages.dev 网址",
       accent: "#C8432B",
+      hasChecklist: true,
       syn: "准备一个 Cloudflare 账号和已上传代码的 GitHub 仓库。完成后，你会拿到一个免费的 <code>https://xxx.pages.dev</code> 正式网址。",
       primaryCta: { label: "打开 Cloudflare 控制台 ↗", url: "https://dash.cloudflare.com/" },
       docLink: { label: "查看构建配置文档 ↗", url: "https://developers.cloudflare.com/pages/configuration/build-configuration/" },
+      sourceLabel: "Cloudflare Pages 构建配置文档",
+      sourceUrl: "https://developers.cloudflare.com/pages/configuration/build-configuration/",
       optionalHtml: `
         <details class="optional-box">
           <summary><span class="opt-badge">可选</span>切换简体中文界面（默认英文不影响操作，习惯中文可展开）</summary>
@@ -199,8 +221,8 @@
         { title: "进入左侧菜单「计算 → Workers 和 Pages」", desc: "在 Cloudflare 控制台左侧菜单展开「计算」，点击「Workers 和 Pages」。", done: "进入 Workers 和 Pages 管理列表页。", img: "assets/new-cf-workers-pages-full.png", caption: "左侧导航栏：展开「计算」并点击「Workers 和 Pages」" },
         { title: "点击右上角「创建应用程序」", desc: "在页面右上角找到并点击蓝色的「创建应用程序」按钮。", done: "跳转到创建应用程序选择页。", img: "assets/new-cf-workers-pages.png", caption: "页面右上角的蓝色「创建应用程序」按钮" },
         { title: "选择「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或滚动到底部点击「想要部署 Pages？开始使用」。", done: "进入导入 Git 存储库界面。", img: "assets/new-cf-create-page-full.png", caption: "点击「Continue with GitHub」或底部「开始使用」" },
-        { title: "导入仓库并对照填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite 前端项目</strong>：构建命令填 <code>npm run build</code>，输出目录填 <code>dist</code>", done: "构建命令和输出目录填写完毕，点击「保存并部署」。", img: "assets/new-cf-pages-create.png", caption: "导入 Git 存储库：选择对应仓库并配置构建参数" },
-        { title: "查看部署列表并验收 pages.dev 网址", desc: "等待构建完成，在「部署」列表确认状态为成功，复制生成的 <code>https://xxx.pages.dev</code> 网址并用无痕窗口和手机试开。", done: "部署列表显示成功，并出现可打开的 pages.dev 网址。", img: "assets/new-cf-pages-deployments-list.png", caption: "部署列表：状态为成功后点击右侧访问链接验收" }
+        { title: "导入仓库并填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite 前端项目</strong>：构建命令 <code>npm run build</code>，输出目录 <code>dist</code>", done: "构建命令和输出目录填写完毕，点击「保存并部署」。", img: "assets/new-cf-pages-create.png", caption: "导入 Git 存储库：选择对应仓库并配置构建参数", troubleTitle: "不知道输出目录怎么填？", troubleBody: "1. 根目录直接有 index.html 的纯静态网站：构建命令留空，输出目录填 /；<br>2. Vite 项目填 dist；Create React App 项目填 build；不清楚时直接把 package.json 发给 AI 确认。" },
+        { title: "查看部署列表并验收 pages.dev 网址", desc: "等待构建完成，在「部署」列表确认状态为成功，复制生成的 <code>https://xxx.pages.dev</code> 网址并用无痕窗口和手机试开。", done: "部署列表显示成功，并出现 pages.dev 网址。", img: "assets/new-cf-pages-deployments-list.png", caption: "部署列表：状态为成功后点击右侧访问链接验收" }
       ],
       prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请帮我查看项目结构，告诉我「构建命令」和「输出目录」分别填什么。"
     },
@@ -214,6 +236,8 @@
       syn: "纯展示网页可跳过本课！仅当网站需要保存搜索/登录数据，或你需要自动化部署脚本时再看本课。",
       primaryCta: { label: "打开 Cloudflare 控制台 ↗", url: "https://dash.cloudflare.com/" },
       docLink: { label: "查看 D1 官方文档 ↗", url: "https://developers.cloudflare.com/d1/" },
+      sourceLabel: "Cloudflare D1 官方文档",
+      sourceUrl: "https://developers.cloudflare.com/d1/",
       steps: [
         { title: "创建 D1 数据库", desc: "在控制台左侧进入「存储和数据库 → D1 SQLite 数据库」，创建数据库并输入名称（如 <code>my-app-db</code>）。", done: "在 D1 数据库列表中看到新建的数据库。", img: "assets/new-cf-d1-create-form-detail.png", caption: "创建 D1 表单：填写数据库名称后点击创建" },
         { title: "绑定数据库到 Pages 项目并重新部署", desc: "打开你的 Pages 项目 →「设置 → 函数 → 绑定」→ 添加 D1 数据库，变量名写代码约定名（如 <code>DB</code>），保存后必须重新部署一次。", done: "绑定列表显示变量名与数据库对应，且重新部署成功。", img: "assets/new-cf-pages-bindings.png", caption: "Pages 绑定设置：核对变量名与绑定的 D1 数据库" },
@@ -231,6 +255,8 @@
       syn: "拿到正式网址后不要直接群发。花 1 分钟按下面 3 步检查一遍，避免“自己能看、别人打不开”。",
       primaryCta: { label: "打开本手册线上地址示例 ↗", url: "https://heweimian-sys.github.io/website-deploy-sop/" },
       docLink: { label: "查看 GitHub 服务状态 ↗", url: "https://www.githubstatus.com/" },
+      sourceLabel: "GitHub 服务状态监控",
+      sourceUrl: "https://www.githubstatus.com/",
       steps: [
         { title: "用浏览器「无痕 / 隐私窗口」打开你的网址", desc: "退出个人账号态后测试，确保不需要登录也能正常看到全部页面内容。", done: "无痕窗口可完整加载首页，无 404 或权限拦截。" },
         { title: "用微信或手机浏览器实际打开一次", desc: "检查手机端文字是否挤压、是否有横向滚动条、按钮是否太小点不到。", done: "手机端竖屏排版自然、无横向溢出。" },
@@ -246,8 +272,9 @@
       outcome: "定位常见故障原因，一步修好重新发布",
       accent: "#C8432B",
       syn: "遇到报错不要慌，也不要连续反复点重新部署。对照下面 4 种高频情况排查，或把报错复制给 AI。",
-      primaryCta: null,
       docLink: { label: "查看 Actions 排错文档 ↗", url: "https://docs.github.com/zh/actions" },
+      sourceLabel: "GitHub Actions 排错文档",
+      sourceUrl: "https://docs.github.com/zh/actions",
       steps: [
         { title: "打开显示 404（找不到网页）", desc: "刚保存 Pages 设置请等 1~2 分钟再刷新；若仍 404，检查仓库是否为 <code>Public</code>、根目录是否有小写 <code>index.html</code>。", done: "仓库为 Public 且根目录存在 index.html。" },
         { title: "网页能打开，但样式全乱、图片裂了", desc: "检查 HTML/CSS 里是否写了以 <code>/</code> 开头的绝对路径（如 <code>/assets/a.png</code>），改成相对路径 <code>assets/a.png</code> 后重新上传。", done: "全部图片与样式在正式网址正常显示。" },
@@ -264,8 +291,8 @@
       outcome: "一次给齐上下文，让 AI 先预览再安全修改",
       accent: "#1F3FB0",
       syn: "不用背命令或术语。需要 AI 帮你改网页或修报错时，一次提供「仓库地址 + 线上网址 + 期望效果 + 报错日志」，并要求先预览再提交。",
-      primaryCta: null,
-      docLink: null,
+      sourceLabel: "本手册 AI 协作规范",
+      sourceUrl: "https://heweimian-sys.github.io/website-deploy-sop/",
       steps: [
         { title: "每次提问带上 4 个要素", desc: "把<strong>仓库地址、线上网址、你期望的效果、当前报错日志或截图</strong>一起发给 AI，避免来回追问。", done: "提问信息完整，AI 能一次给出准确方案。" },
         { title: "默认要求「先给预览并说明改动，确认后再提交」", desc: "避免 AI 直接把未验证的改动推到线上主分支。如需进阶使用自动化令牌，可参考第 08 课「需要自动化时」一节。", done: "确认本地预览无误后再推送到线上。" }
@@ -280,8 +307,9 @@
       outcome: "学会日常改版更新，改坏时安全撤回旧版",
       accent: "#141414",
       syn: "网站上线后需要改文字、换图片或撤回改坏的版本时，按下面流程操作即可。",
-      primaryCta: null,
       docLink: { label: "查看 GitHub 回退操作文档 ↗", url: "https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request" },
+      sourceLabel: "GitHub 提交回退文档",
+      sourceUrl: "https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request",
       steps: [
         { title: "日常更新网站内容", desc: "GitHub Pages / Cloudflare Pages 只需把新文件上传或推送到 <code>main</code> 分支，等 1~2 分钟自动更新；飞书妙搭直接在编辑器改完后重新点击「发布」。", done: "新版本部署成功且页面内容已更新。" },
         { title: "改坏了怎么回退到旧版本", desc: "按四步撤回：<strong>进入你的仓库顶栏 Code → 点击文件列表右上角时钟图标（Commits）找到出问题的提交 → 让 AI 撤销该次改动（<code>git revert</code>）并推送 → 等待部署完成后验收</strong>。", done: "线上网址恢复到改动前的正常版本。" }
@@ -299,12 +327,14 @@
     ops: () => MODULES.map((m, i) => m.cat === "ops" ? i : -1).filter(i => i >= 0),
   };
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const homeChrome = document.getElementById("homeChrome");
   const stage = document.getElementById("stage");
   const shelf = document.getElementById("shelf");
   const capTitle = document.getElementById("capTitle");
   const capOutcome = document.getElementById("capOutcome");
   const openCapBtn = document.getElementById("openCapBtn");
+  const mobileArrows = document.getElementById("mobileArrows");
   const shelfCounter = document.getElementById("shelfCounter");
   const tabInd = document.getElementById("tabInd");
   const tabBtns = [...document.querySelectorAll(".tab")];
@@ -315,18 +345,43 @@
   const mobileTocDrawer = document.getElementById("mobileTocDrawer");
   const lightbox = document.getElementById("lightbox");
   const copyFeedback = document.getElementById("copyFeedback");
+  const resumeBanner = document.getElementById("resumeBanner");
+  const resumeText = document.getElementById("resumeText");
+  const resumeGoBtn = document.getElementById("resumeGoBtn");
 
   let visibleIndices = CAT_FILTER.all();
   let currentCat = "all";
   let tapes = [];
-  let s = 3, T = 3; // position in visibleIndices
+  let s = 3, T = 3;
   let activeModuleIdx = 3;
   let openedModuleIdx = -1;
   let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0, wheelTimer = null;
   let rafId = null, lastTime = 0;
   let lastFocusBeforeDetail = null, lastFocusBeforeLightbox = null;
-
   let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth;
+
+  // Progress persistence (Remember last step)
+  const PROGRESS_KEY = "deploy_sop_last_step_v18";
+  function saveLastStep(modIdx, stepNum = 1) {
+    const m = MODULES[modIdx];
+    if (!m) return;
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({ id: m.id, shortTitle: m.shortTitle, stepNum }));
+      renderResumeBanner();
+    } catch {}
+  }
+  function renderResumeBanner() {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const idx = MODULES.findIndex(m => m.id === saved.id);
+      if (idx < 0) return;
+      resumeText.innerHTML = `上次停留在：<strong>${saved.shortTitle} · 第 ${saved.stepNum} 步</strong>`;
+      resumeGoBtn.onclick = () => openDetail(idx, resumeGoBtn, true, saved.stepNum);
+      resumeBanner.classList.add("is-show");
+    } catch {}
+  }
 
   function buildShelf(cat = "all", targetModuleIdx = null) {
     currentCat = cat;
@@ -360,10 +415,22 @@
               <div class="cv-title">${m.shortTitle}</div>
               <div class="cv-meta">${m.coverDesc}</div>
             </div>
-            <div class="cv-foot">点击打开本课 →</div>
+            <div class="cv-foot">${CAT_NAMES[m.cat]}</div>
           </div>`;
+        const cvEl = el.querySelector(".cv");
+        cvEl.addEventListener("click", e => {
+          if (dragMoved) return;
+          e.stopPropagation();
+          openDetail(modIdx, cvEl);
+        });
+        cvEl.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openDetail(modIdx, cvEl);
+          }
+        });
         stage.appendChild(el);
-        tapes.push({ v, pos, modIdx, el, total: TOTAL });
+        tapes.push({ v, pos, modIdx, el, sp: el.querySelector(".sp"), cv: cvEl, total: TOTAL });
       }
     }
 
@@ -372,9 +439,10 @@
       const found = visibleIndices.indexOf(targetModuleIdx);
       if (found >= 0) startPos = found;
     } else if (cat === "all") {
-      startPos = 3; // Default to GitHub Pages (Lesson 04) on initial load
+      startPos = 3;
     }
     s = startPos; T = startPos;
+    mobileArrows.classList.toggle("is-hidden", M <= 1);
     updateTabIndicator();
     renderShelf();
   }
@@ -389,7 +457,9 @@
     tabInd.style.width = activeBtn.offsetWidth + "px";
     tabInd.style.height = activeBtn.offsetHeight + "px";
     tabInd.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-    activeBtn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    if (!reducedMotion) {
+      activeBtn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
   }
 
   function measure() {
@@ -397,7 +467,7 @@
     const probe = document.createElement("div");
     probe.style.cssText = "position:fixed;left:-9999px;height:var(--H);visibility:hidden;";
     document.body.appendChild(probe);
-    H = probe.getBoundingClientRect().height || 300;
+    H = probe.getBoundingClientRect().height || 290;
     probe.remove();
     ws = H * 142 / 840;
     d = H * 474 / 900;
@@ -416,7 +486,8 @@
     const m = MODULES[modIdx];
     capTitle.textContent = m.title;
     capOutcome.textContent = m.outcome;
-    shelfCounter.textContent = `${modIdx + 1} / ${MODULES.length}`;
+    openCapBtn.textContent = `打开 ${m.shortTitle} 教程`;
+    shelfCounter.textContent = `${normPos + 1} / ${M}`;
   }
 
   function smoothstep(x) { return x * x * (3 - 2 * x); }
@@ -441,11 +512,15 @@
       const z = o * 0.18 * H;
       const y = -o * 0.02 * H;
       t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
+      const isCenter = Math.abs(r) < 0.5;
+      t.el.style.zIndex = isCenter ? 200 : Math.round(100 - Math.abs(r) * 4);
+      t.sp.style.pointerEvents = isCenter ? "none" : "auto";
+      t.cv.style.pointerEvents = isCenter ? "auto" : "none";
     }
   }
 
   function startLoop() {
+    if (reducedMotion) { s = T; renderShelf(); return; }
     if (rafId) return;
     lastTime = performance.now();
     rafId = requestAnimationFrame(tick);
@@ -470,7 +545,7 @@
     startLoop();
   }
 
-  // Shelf pointer & keyboard interactions
+  // Spine click & shelf drag
   shelf.addEventListener("pointerdown", e => {
     if (detail.classList.contains("is-open")) return;
     dragging = true; dragMoved = false; dragStartX = e.clientX; dragT0 = T;
@@ -488,25 +563,16 @@
     shelf.classList.remove("is-dragging");
     if (dragMoved) {
       moveTo(Math.round(T));
+      setTimeout(() => { dragMoved = false; }, 50);
     } else {
       const tapeEl = e.target.closest(".tape");
       if (tapeEl) {
         const v = Number(tapeEl.dataset.v);
-        const modIdx = Number(tapeEl.dataset.modIdx);
         const TOTAL = tapes[0]?.total || 1;
         let r = TOTAL === 1 ? 0 : (((v - s) % TOTAL + TOTAL) % TOTAL);
         if (TOTAL > 1 && r > TOTAL / 2) r -= TOTAL;
-        if (Math.abs(r) < 0.5) openDetail(modIdx, e.target.closest(".cv") || openCapBtn);
-        else moveTo(Math.round(T + r));
+        if (Math.abs(r) >= 0.5) moveTo(Math.round(T + r));
       }
-    }
-  });
-
-  shelf.addEventListener("keydown", e => {
-    const cv = e.target.closest(".cv");
-    if (cv && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      openDetail(Number(cv.closest(".tape").dataset.modIdx), cv);
     }
   });
 
@@ -526,7 +592,10 @@
   tabBtns.forEach(btn => {
     btn.addEventListener("click", () => buildShelf(btn.dataset.cat));
   });
-  document.getElementById("allTabJump").addEventListener("click", () => buildShelf("all", 0));
+  document.getElementById("allTabJump").addEventListener("click", () => {
+    buildShelf("all", 0);
+    openDetail(0, document.getElementById("allTabJump"));
+  });
   document.getElementById("logoHomeBtn").addEventListener("click", () => buildShelf("all", 3));
 
   document.querySelectorAll("[data-entry]").forEach(btn => {
@@ -539,7 +608,6 @@
     });
   });
 
-  // Detail sheet rendering
   function renderTocList(container, curIdx) {
     container.innerHTML = MODULES.map((item, i) => `
       <li>
@@ -559,10 +627,10 @@
     });
   }
 
-  function renderDetailContent(idx) {
+  function renderDetailContent(idx, targetStepNum = null) {
     const m = MODULES[idx];
     document.getElementById("detailTopTitle").textContent = window.innerWidth <= 767 ? `第 ${m.num} 课` : "网站部署上线 SOP";
-    document.getElementById("dSub").textContent = `第 ${m.num} 课 · ${m.catName}`;
+    document.getElementById("dSub").textContent = `第 ${m.num} 课 · ${CAT_NAMES[m.cat]}`;
     document.getElementById("dTitle").textContent = m.title;
     document.getElementById("dSyn").innerHTML = m.syn;
 
@@ -576,22 +644,52 @@
     document.getElementById("dLinks").innerHTML = linksHtml;
 
     const stepsHtml = (m.optionalHtml || "") + m.steps.map((st, i) => {
+      const stepNum = i + 1;
       const media = st.img
         ? `<button class="step-shot-btn" type="button" aria-label="放大：${st.caption || st.title}" data-cap="${st.caption || st.title}"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></button>`
         : (st.svg ? `<button class="step-shot-btn" type="button" aria-label="放大：${st.caption || st.title}" data-cap="${st.caption || st.title}">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></button>` : "");
       const doneHtml = st.done ? `<div class="step-done"><span class="done-tag">完成标志</span><span>${st.done}</span></div>` : "";
+      const troubleHtml = st.troubleTitle ? `<details class="inline-trouble"><summary>${st.troubleTitle}</summary><div class="inline-trouble-body">${st.troubleBody}</div></details>` : "";
       const extLink = st.linkUrl ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>` : "";
       const jumpBtn = st.jumpId ? `<button class="step-link" type="button" style="background:none;border:none;padding:0;" data-jump="${st.jumpId}">${st.jumpLabel}</button>` : "";
-      return `<div class="step-card">
-        <div class="step-head"><div class="step-num">${i + 1}</div><div class="step-title">${st.title}</div></div>
+      return `<div class="step-card" id="step-card-${stepNum}" data-step-num="${stepNum}">
+        <div class="step-head">
+          <div class="step-head-left">
+            <div class="step-num">${stepNum}</div>
+            <div class="step-title">${st.title}</div>
+          </div>
+          <button class="step-share-btn" type="button" data-share-step="${stepNum}" aria-label="复制第 ${stepNum} 步链接">分享这步</button>
+        </div>
         <div class="step-desc">${st.desc}</div>
         ${doneHtml}
+        ${troubleHtml}
         ${extLink}${jumpBtn}
         ${media}
       </div>`;
     }).join("");
     document.getElementById("dSteps").innerHTML = stepsHtml;
+
+    const checklistWrap = document.getElementById("routeChecklistWrap");
+    if (m.hasChecklist) {
+      checklistWrap.innerHTML = `<div class="route-checklist">
+        <div class="route-check-title">上线收尾验收清单（全部打勾即完成）</div>
+        <label class="route-check-item"><input type="checkbox"> 正式网址能在浏览器无痕窗口正常打开</label>
+        <label class="route-check-item"><input type="checkbox"> 目标读者确认有访问权限，能看到内容</label>
+        <label class="route-check-item"><input type="checkbox"> 手机浏览器竖屏显示正常，无横向溢出</label>
+        <div class="route-check-foot">
+          <span style="font-size:13px;color:var(--muted);">以后要改文字或图片？</span>
+          <button class="text-btn" type="button" data-jump="maintain" style="min-height:36px;">以后怎么更新内容 →</button>
+        </div>
+      </div>`;
+    } else {
+      checklistWrap.innerHTML = "";
+    }
+
     document.getElementById("dPromptText").textContent = m.prompt;
+    document.getElementById("dSourceMeta").innerHTML = `
+      <span>上次核对日期：2026-12-08</span>
+      <span>官方来源：<a href="${m.sourceUrl}" target="_blank" rel="noopener noreferrer">${m.sourceLabel} ↗</a></span>
+    `;
 
     const nextIdx = (idx + 1) % MODULES.length;
     const nextMod = MODULES[nextIdx];
@@ -600,19 +698,31 @@
 
     renderTocList(posterNav, idx);
     renderTocList(mobilePosterNav, idx);
+
+    if (targetStepNum) {
+      requestAnimationFrame(() => {
+        const card = document.getElementById(`step-card-${targetStepNum}`);
+        if (card) {
+          card.classList.add("is-highlighted");
+          card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
+    }
   }
 
-  function openDetail(idx, triggerEl = null, updateHash = true) {
+  function openDetail(idx, triggerEl = null, updateHash = true, targetStepNum = null) {
     if (!detail.classList.contains("is-open")) {
       lastFocusBeforeDetail = triggerEl || document.activeElement;
     }
     openedModuleIdx = idx;
-    renderDetailContent(idx);
-    detail.scrollTop = 0;
+    saveLastStep(idx, targetStepNum || 1);
+    renderDetailContent(idx, targetStepNum);
+    if (!targetStepNum) detail.scrollTop = 0;
     detail.classList.add("is-open");
     homeChrome.inert = true;
     if (updateHash && MODULES[idx]) {
-      history.replaceState(null, "", "#" + MODULES[idx].id);
+      const hash = targetStepNum ? `#${MODULES[idx].id}/step-${targetStepNum}` : `#${MODULES[idx].id}`;
+      history.replaceState(null, "", hash);
     }
     requestAnimationFrame(() => document.getElementById("closeBtn").focus());
   }
@@ -634,7 +744,6 @@
     mobileTocBtn.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  // Copy lesson link from openedModuleIdx (never stale!)
   let feedbackTimer = null;
   function showFeedback(msg) {
     copyFeedback.textContent = msg;
@@ -643,16 +752,20 @@
     feedbackTimer = setTimeout(() => copyFeedback.classList.remove("is-show"), 2000);
   }
 
-  document.getElementById("copyLessonLinkBtn").addEventListener("click", async () => {
-    const idx = openedModuleIdx >= 0 ? openedModuleIdx : activeModuleIdx;
-    const id = MODULES[idx]?.id || "";
-    const url = location.origin + location.pathname + (id ? "#" + id : "");
+  async function copyToClipboard(text, okMsg) {
     try {
-      await navigator.clipboard.writeText(url);
-      showFeedback("已复制本课链接");
+      await navigator.clipboard.writeText(text);
+      showFeedback(okMsg);
     } catch {
       showFeedback("复制失败，请从地址栏复制");
     }
+  }
+
+  document.getElementById("copyLessonLinkBtn").addEventListener("click", () => {
+    const idx = openedModuleIdx >= 0 ? openedModuleIdx : activeModuleIdx;
+    const id = MODULES[idx]?.id || "";
+    const url = location.origin + location.pathname + (id ? "#" + id : "");
+    copyToClipboard(url, "已复制本课链接");
   });
 
   document.getElementById("copyBtn").addEventListener("click", async () => {
@@ -668,14 +781,30 @@
     }
   });
 
-  // Delegated clicks inside detail (jump between lessons, open lightbox)
   detail.addEventListener("click", e => {
+    const shareBtn = e.target.closest("[data-share-step]");
+    if (shareBtn) {
+      const stepNum = Number(shareBtn.dataset.shareStep);
+      const idx = openedModuleIdx >= 0 ? openedModuleIdx : activeModuleIdx;
+      const id = MODULES[idx]?.id || "";
+      saveLastStep(idx, stepNum);
+      const url = location.origin + location.pathname + `#${id}/step-${stepNum}`;
+      copyToClipboard(url, `已复制第 ${stepNum} 步链接`);
+      return;
+    }
+
+    const card = e.target.closest(".step-card[data-step-num]");
+    if (card && openedModuleIdx >= 0) {
+      saveLastStep(openedModuleIdx, Number(card.dataset.stepNum));
+    }
+
     const jumpBtn = e.target.closest("[data-jump]");
     if (jumpBtn) {
       const idx = MODULES.findIndex(m => m.id === jumpBtn.dataset.jump);
       if (idx >= 0) openDetail(idx);
       return;
     }
+
     const shotBtn = e.target.closest(".step-shot-btn");
     if (shotBtn) {
       const media = shotBtn.querySelector("img, svg");
@@ -690,7 +819,6 @@
     }
   });
 
-  // Lightbox
   let lbZoomed = false;
   const zoomBtn = document.getElementById("zoomToggleBtn");
   const lbHint = document.getElementById("lightboxHint");
@@ -722,17 +850,21 @@
   });
 
   function openFromHash() {
-    const id = location.hash.replace(/^#/, "");
-    if (!id) return;
+    const raw = location.hash.replace(/^#/, "");
+    if (!raw) return;
+    const [id, stepPart] = raw.split("/");
     const idx = MODULES.findIndex(m => m.id === id);
     if (idx >= 0) {
+      const stepMatch = stepPart && stepPart.match(/^step-(\d+)$/);
+      const stepNum = stepMatch ? Number(stepMatch[1]) : null;
       buildShelf("all", idx);
-      openDetail(idx, null, false);
+      openDetail(idx, null, false, stepNum);
     }
   }
   window.addEventListener("hashchange", openFromHash);
   window.addEventListener("resize", measure);
 
+  renderResumeBanner();
   buildShelf("all", 3);
   measure();
   openFromHash();

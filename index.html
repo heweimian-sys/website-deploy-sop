@@ -4,24 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网站部署上线 SOP · 新手图文手册</title>
-<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：飞书妙搭、GitHub Pages、Cloudflare Pages 三大免费方案，一键直达教程、真实截图与每课可分享链接。">
-<link rel="stylesheet" href="styles.css?v=17.0">
+<meta name="description" content="把你的网页发布到网上：飞书妙搭、GitHub Pages、Cloudflare Pages 三大免费方案，步骤直达链接、真实截图与断点续读。">
+<link rel="stylesheet" href="styles.css?v=18.0">
 </head>
 <body>
 
-<div id="homeChrome">
+<div class="home-shell" id="homeChrome">
   <header class="topbar">
     <div class="topbar-left">
-      <button class="box lbl" id="allTabJump" type="button">全部教程</button>
+      <button class="text-btn" id="allTabJump" type="button">目录</button>
     </div>
     <button class="logo" id="logoHomeBtn" type="button">网站部署上线 SOP</button>
     <div class="topbar-right"></div>
   </header>
 
-  <div class="entry-bar" aria-label="按当前情况选择路线">
-    <button class="entry-pill" type="button" data-entry="feishu">我想用文字生成网页 → <strong>飞书妙搭</strong></button>
-    <button class="entry-pill" type="button" data-entry="ghpages">我已有 HTML 网页文件 → <strong>GitHub Pages</strong></button>
-    <button class="entry-pill" type="button" data-entry="cfpages">我想从仓库自动部署 → <strong>Cloudflare Pages</strong></button>
+  <section class="home-hero">
+    <h1 class="home-title">把你的网页发布到网上</h1>
+    <p class="home-sub">按你手头的材料选一条免费路线，跟着截图做完，拿到可分享给别人的正式网址。</p>
+    <div class="resume-banner" id="resumeBanner">
+      <span class="resume-text" id="resumeText"></span>
+      <button class="resume-go" id="resumeGoBtn" type="button">继续上次进度 →</button>
+    </div>
+  </section>
+
+  <div class="entry-bar" aria-label="按手头材料选择路线">
+    <button class="entry-pill" type="button" data-entry="feishu"><span>我想用文字生成网页</span><strong>飞书妙搭 →</strong></button>
+    <button class="entry-pill" type="button" data-entry="ghpages"><span>我已有 HTML 网页文件</span><strong>GitHub Pages →</strong></button>
+    <button class="entry-pill" type="button" data-entry="cfpages"><span>我想从仓库自动部署</span><strong>Cloudflare Pages →</strong></button>
   </div>
 
   <div class="tabs-wrap">
@@ -41,12 +50,12 @@
   </section>
 
   <div class="caption" aria-live="polite">
-    <div class="cap-title" id="capTitle"></div>
-    <div class="cap-outcome" id="capOutcome"></div>
-    <button class="cap-cta" type="button" id="openCapBtn">打开本课</button>
+    <h2 class="cap-title" id="capTitle"></h2>
+    <p class="cap-outcome" id="capOutcome"></p>
+    <button class="cap-cta" type="button" id="openCapBtn">打开 GitHub 上线 教程</button>
   </div>
 
-  <div class="mobile-arrows">
+  <div class="mobile-arrows" id="mobileArrows">
     <button class="arrow-btn arrow-prev" id="prevBtn" type="button" aria-label="上一课">
       <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
     </button>
@@ -58,16 +67,16 @@
 
   <footer class="foot">
     <span>左右切换章节，点「打开本课」查看步骤</span>
-    <span>V17.0 · <a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span>
+    <span>V18.0 · <a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span>
   </footer>
 </div>
 
 <!-- Book / Detail Sheet -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="detail-top">
-    <button class="box lbl detail-close" id="closeBtn" type="button">← 返回书架</button>
+    <button class="text-btn detail-close" id="closeBtn" type="button">← 返回书架</button>
     <div class="detail-top-center" id="detailTopTitle">网站部署上线 SOP</div>
-    <button class="box lbl detail-copy-link" id="copyLessonLinkBtn" type="button">复制链接</button>
+    <button class="text-btn detail-copy-link" id="copyLessonLinkBtn" type="button">复制链接</button>
   </div>
   <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
 
@@ -88,6 +97,7 @@
       <p class="d-syn" id="dSyn"></p>
       <div class="d-links" id="dLinks"></div>
       <div class="d-step-list" id="dSteps"></div>
+      <div id="routeChecklistWrap"></div>
       <div class="d-prompt">
         <div class="d-prompt-head">
           <span>向 AI 求助</span>
@@ -95,6 +105,7 @@
         </div>
         <div id="dPromptText"></div>
       </div>
+      <div class="d-source-meta" id="dSourceMeta"></div>
       <div class="d-next-bar" id="dNextBar"></div>
     </div>
     <aside class="detail-right" aria-label="全部 12 课目录">
@@ -112,8 +123,8 @@
     <div class="lightbox-bar">
       <span id="lightboxCap"></span>
       <div class="lightbox-actions">
-        <button class="box lbl" type="button" id="zoomToggleBtn">放大 2×</button>
-        <button class="box lbl" type="button" id="lightboxClose">关闭</button>
+        <button class="lb-btn" type="button" id="zoomToggleBtn">放大 2×</button>
+        <button class="lb-btn" type="button" id="lightboxClose">关闭</button>
       </div>
     </div>
     <div class="lightbox-hint" id="lightboxHint">拖动查看细节</div>
@@ -121,6 +132,6 @@
   </div>
 </div>
 
-<script src="app.js?v=17.0"></script>
+<script src="app.js?v=18.0"></script>
 </body>
 </html>
