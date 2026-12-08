@@ -213,13 +213,13 @@
         { label: "查看构建配置文档", url: "https://developers.cloudflare.com/pages/configuration/build-configuration/" }
       ],
       steps: [
-        { title: "第 1 步：点击右上角头像图标", desc: "登录 Cloudflare 后点击右上角头像，找到 <code>Language</code>。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单（点击可放大）" },
-        { title: "第 2 步：选择「简体中文」切换语言", desc: "在语言子菜单中点击「简体中文」，界面立刻变为中文。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：选择「简体中文」（点击可放大）" },
-        { title: "第 3 步：左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口（点击可放大）" },
-        { title: "第 4 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：右上角「创建应用程序」按钮位置（点击可放大）" },
-        { title: "第 5 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」（点击可放大）" },
-        { title: "第 6 步：导入 Git 仓库并填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型对照填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite / React / Vue 项目</strong>：构建命令填 <code>npm run build</code>，输出目录填 <code>dist</code>", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库（点击可放大）", linkText: "查看 Cloudflare 构建配置文档 →", linkUrl: "https://developers.cloudflare.com/pages/configuration/build-configuration/" },
-        { title: "第 7 步：查看部署列表与正式网址并验收", desc: "点击「保存并部署」后，在「部署」列表看到绿色成功状态即可复制 <code>https://xxx.pages.dev</code> 正式地址，用无痕窗口和手机试开验收。", img: "assets/new-cf-pages-deployments-list.png", caption: "真实截图 7：Pages 部署记录与状态列表（点击可放大）" }
+        { title: "可选（第 0 步）：如习惯中文界面，可先切换为简体中文", desc: "默认英文界面不影响后续操作；如果你想看中文菜单，登录 Cloudflare 后点击右上角头像图标 → 找到 <code>Language</code> → 选择 <code>简体中文</code>（以下截图均基于中文界面）。", img: "assets/new-cf-user-menu.png", caption: "可选截图 A：点击右上角头像图标打开用户菜单（点击可放大）" },
+        { title: "可选：在语言子菜单中点击「简体中文」", desc: "选中「简体中文」后，界面菜单会立刻切换为中文。", img: "assets/new-cf-language-settings.png", caption: "可选截图 B：选择「简体中文」（点击可放大）" },
+        { title: "第 1 步：正式开始——左侧进入「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」（Workers & Pages），点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 1：左侧菜单「计算 → Workers 和 Pages」入口（点击可放大）" },
+        { title: "第 2 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 2：右上角「创建应用程序」按钮位置（点击可放大）" },
+        { title: "第 3 步：点「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或拉到底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 3：选择「Continue with GitHub」（点击可放大）" },
+        { title: "第 4 步：导入 Git 仓库并填写构建命令与输出目录", desc: "授权并选中你的 GitHub 仓库后，按项目类型对照填写：<br>• <strong>纯 HTML 网站</strong>：构建命令留空，输出目录填 <code>/</code>（或留空）<br>• <strong>Vite / React / Vue 项目</strong>：构建命令填 <code>npm run build</code>，输出目录填 <code>dist</code>", img: "assets/new-cf-pages-create.png", caption: "真实截图 4：导入现有 Git 存储库（点击可放大）", linkText: "查看 Cloudflare 构建配置文档 →", linkUrl: "https://developers.cloudflare.com/pages/configuration/build-configuration/" },
+        { title: "第 5 步：查看部署列表与正式网址并验收", desc: "点击「保存并部署」后，在「部署」列表看到绿色成功状态即可复制 <code>https://xxx.pages.dev</code> 正式地址，用无痕窗口和手机试开验收。", img: "assets/new-cf-pages-deployments-list.png", caption: "真实截图 5：Pages 部署记录与状态列表（点击可放大）" }
       ],
       prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
       credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
@@ -618,13 +618,24 @@
     setTimeout(() => { btn.textContent = "复制提示词"; }, 1200);
   });
 
+  let lbZoomed = false;
+  const zoomBtn = document.getElementById("zoomToggleBtn");
+  function setLbZoom(zoomed) {
+    lbZoomed = zoomed;
+    const el = document.querySelector("#lightboxMedia img, #lightboxMedia svg");
+    if (el) el.style.width = zoomed ? "200%" : "100%";
+    zoomBtn.textContent = zoomed ? "还原 1×" : "放大 2×";
+  }
+  zoomBtn.addEventListener("click", () => setLbZoom(!lbZoomed));
+
   document.addEventListener("click", e => {
     const shot = e.target.closest(".step-shot");
     if (shot) {
       const media = shot.querySelector("img, svg");
       if (media) {
-        document.getElementById("lightboxCap").textContent = shot.dataset.cap || "图片预览";
+        document.getElementById("lightboxCap").textContent = shot.dataset.cap || "图片预览（支持双指缩放/拖动）";
         document.getElementById("lightboxMedia").innerHTML = media.outerHTML;
+        setLbZoom(false);
         lightbox.classList.add("is-open");
       }
     }

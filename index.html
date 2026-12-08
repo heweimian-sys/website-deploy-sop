@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站部署上线 SOP · 3D 书架图文手册（V14.0）</title>
+<title>网站部署上线 SOP · 3D 书架图文手册（V15.0）</title>
 <meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，一键直达教程、真实截图与每课可分享链接。">
-<link rel="stylesheet" href="styles.css?v=14.0">
+<link rel="stylesheet" href="styles.css?v=15.0">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
     <span class="logo-cn">网站部署上线 SOP</span>
     <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
   </a>
-  <div class="topbar-right lbl">V14.0 · 暖白纸张书架版</div>
+  <div class="topbar-right lbl">V15.0 · 暖白纸张书架版</div>
 </header>
 
 <div class="entry-bar" aria-label="新手按现状一键直达">
@@ -49,12 +49,14 @@
   <div class="cap-link-bar" id="capLinks"></div>
 </div>
 
-<button class="arrow-btn arrow-prev" id="prevBtn" aria-label="上一篇教程">
-  <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
-</button>
-<button class="arrow-btn arrow-next" id="nextBtn" aria-label="下一篇教程">
-  <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
-</button>
+<div class="mobile-arrows">
+  <button class="arrow-btn arrow-prev" id="prevBtn" aria-label="上一篇教程">
+    <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
+  </button>
+  <button class="arrow-btn arrow-next" id="nextBtn" aria-label="下一篇教程">
+    <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
+  </button>
+</div>
 
 <footer class="foot lbl">
   <span>点击中央封面或「打开本课图文教程」查看每一步截图与直达地址</span>
@@ -109,12 +111,15 @@
   <div class="lightbox-inner">
     <div class="lightbox-bar">
       <span id="lightboxCap"></span>
-      <button class="box lbl" type="button" id="lightboxClose">关闭 ✕</button>
+      <div class="lightbox-actions">
+        <button class="box lbl" type="button" id="zoomToggleBtn">放大 2×</button>
+        <button class="box lbl" type="button" id="lightboxClose">关闭 ✕</button>
+      </div>
     </div>
     <div class="lightbox-media" id="lightboxMedia"></div>
   </div>
 </div>
 
-<script src="app.js?v=14.0"></script>
+<script src="app.js?v=15.0"></script>
 </body>
 </html>
