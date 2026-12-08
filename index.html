@@ -3,103 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网站部署上线 SOP · 3D 书架图文手册（V16.0）</title>
-<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费方案，一键直达教程、真实截图与每课可分享链接。">
-<link rel="stylesheet" href="styles.css?v=16.0">
+<title>网站部署上线 SOP · 新手图文手册</title>
+<meta name="description" content="面向零基础新人的 AI 协同网站上线指南：飞书妙搭、GitHub Pages、Cloudflare Pages 三大免费方案，一键直达教程、真实截图与每课可分享链接。">
+<link rel="stylesheet" href="styles.css?v=17.0">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-left">
-    <a class="box lbl" href="https://github.com/new" target="_blank" rel="noopener noreferrer">新建 GITHUB 仓库 ↗</a>
+<div id="homeChrome">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="box lbl" id="allTabJump" type="button">全部教程</button>
+    </div>
+    <button class="logo" id="logoHomeBtn" type="button">网站部署上线 SOP</button>
+    <div class="topbar-right"></div>
+  </header>
+
+  <div class="entry-bar" aria-label="按当前情况选择路线">
+    <button class="entry-pill" type="button" data-entry="feishu">我想用文字生成网页 → <strong>飞书妙搭</strong></button>
+    <button class="entry-pill" type="button" data-entry="ghpages">我已有 HTML 网页文件 → <strong>GitHub Pages</strong></button>
+    <button class="entry-pill" type="button" data-entry="cfpages">我想从仓库自动部署 → <strong>Cloudflare Pages</strong></button>
   </div>
-  <a class="logo" href="#top" onclick="return false;">
-    <span class="logo-cn">网站部署上线 SOP</span>
-    <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
-  </a>
-  <div class="topbar-right lbl">V16.0 · 暖白纸张书架版</div>
-</header>
 
-<div class="entry-bar" aria-label="新手按现状一键直达">
-  <button class="entry-pill" type="button" data-entry="feishu">我只有一个想法 → <strong>飞书妙搭</strong></button>
-  <button class="entry-pill" type="button" data-entry="ghpages">我已经有网页文件 → <strong>GitHub Pages</strong></button>
-  <button class="entry-pill" type="button" data-entry="cfpages">我已有代码仓库 → <strong>Cloudflare Pages</strong></button>
-</div>
-
-<div class="tabs-wrap">
-  <nav class="tabs" aria-label="教程分类">
-    <div class="tab-ind" id="tabInd"></div>
-    <button class="tab lbl" data-cat="all">全部教程</button>
-    <button class="tab lbl" data-cat="prep">新手准备</button>
-    <button class="tab lbl" data-cat="github">GitHub Pages</button>
-    <button class="tab lbl" data-cat="feishu">飞书妙搭</button>
-    <button class="tab lbl" data-cat="cf">Cloudflare</button>
-    <button class="tab lbl" data-cat="ops">验收与排错</button>
-  </nav>
-</div>
-
-<section class="shelf" id="shelf" aria-label="SOP 教程书架">
-  <div class="stage" id="stage"></div>
-</section>
-
-<div class="caption" aria-live="polite">
-  <div class="cap-title" id="capTitle"></div>
-  <div class="cap-sub lbl" id="capSub"></div>
-  <div class="cap-year lbl" id="capYear"></div>
-  <div class="cap-link-bar" id="capLinks"></div>
-</div>
-
-<div class="mobile-arrows">
-  <button class="arrow-btn arrow-prev" id="prevBtn" aria-label="上一篇教程">
-    <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
-  </button>
-  <button class="arrow-btn arrow-next" id="nextBtn" aria-label="下一篇教程">
-    <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
-  </button>
-</div>
-
-<footer class="foot lbl">
-  <span>点击中央封面或「打开本课图文教程」查看每一步截图与直达地址</span>
-  <div class="foot-links">
-    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB 首页 ↗</a>
-    <span>/</span>
-    <a href="https://docs.github.com/zh/pages" target="_blank" rel="noopener noreferrer">PAGES 文档 ↗</a>
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="教程分类">
+      <div class="tab-ind" id="tabInd"></div>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-cat="all">全部教程</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="prep">新手准备</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="github">GitHub Pages</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="feishu">飞书妙搭</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="cf">Cloudflare Pages</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-cat="ops">验收与维护</button>
+    </nav>
   </div>
-</footer>
+
+  <section class="shelf" id="shelf" aria-label="SOP 教程书架">
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <div class="caption" aria-live="polite">
+    <div class="cap-title" id="capTitle"></div>
+    <div class="cap-outcome" id="capOutcome"></div>
+    <button class="cap-cta" type="button" id="openCapBtn">打开本课</button>
+  </div>
+
+  <div class="mobile-arrows">
+    <button class="arrow-btn arrow-prev" id="prevBtn" type="button" aria-label="上一课">
+      <svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17"/></svg>
+    </button>
+    <span class="shelf-counter" id="shelfCounter">4 / 12</span>
+    <button class="arrow-btn arrow-next" id="nextBtn" type="button" aria-label="下一课">
+      <svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1"/></svg>
+    </button>
+  </div>
+
+  <footer class="foot">
+    <span>左右切换章节，点「打开本课」查看步骤</span>
+    <span>V17.0 · <a href="https://github.com/heweimian-sys/website-deploy-sop" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></span>
+  </footer>
+</div>
 
 <!-- Book / Detail Sheet -->
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="detail-top">
-    <button class="box lbl detail-close" id="closeBtn">← 返回书架</button>
-    <div class="logo">
-      <span class="logo-cn">网站部署上线 SOP</span>
-      <span class="logo-en">STEP-BY-STEP GUIDE</span>
-    </div>
-    <button class="box lbl" id="copyLessonLinkBtn" type="button" style="justify-self:end;">复制本课链接</button>
+    <button class="box lbl detail-close" id="closeBtn" type="button">← 返回书架</button>
+    <div class="detail-top-center" id="detailTopTitle">网站部署上线 SOP</div>
+    <button class="box lbl detail-copy-link" id="copyLessonLinkBtn" type="button">复制链接</button>
   </div>
+  <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+
+  <div class="mobile-toc-bar">
+    <button class="mobile-toc-toggle" id="mobileTocBtn" type="button" aria-expanded="false">
+      <span>课程目录（全部 12 课）</span>
+      <span>▾</span>
+    </button>
+    <div class="mobile-toc-drawer" id="mobileTocDrawer">
+      <ul class="poster-nav-list" id="mobilePosterNav"></ul>
+    </div>
+  </div>
+
   <div class="detail-grid">
     <div class="detail-left">
-      <div class="d-sub lbl" id="dSub"></div>
+      <div class="d-sub" id="dSub"></div>
       <h1 class="d-title" id="dTitle"></h1>
-      <div class="d-meta lbl" id="dMeta"></div>
       <p class="d-syn" id="dSyn"></p>
       <div class="d-links" id="dLinks"></div>
       <div class="d-step-list" id="dSteps"></div>
       <div class="d-prompt">
-        <div class="d-prompt-head lbl">
-          <span>不会操作？复制下面这段话发给 AI 帮你做</span>
-          <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
+        <div class="d-prompt-head">
+          <span>向 AI 求助</span>
+          <button class="d-copy" id="copyBtn" type="button">复制提示词</button>
         </div>
         <div id="dPromptText"></div>
       </div>
-      <div class="d-credit" id="dCredit"></div>
+      <div class="d-next-bar" id="dNextBar"></div>
     </div>
-    <aside class="detail-right">
+    <aside class="detail-right" aria-label="全部 12 课目录">
       <div class="poster-card">
-        <div class="poster-card-top">
-          <div class="lbl" style="color:var(--cobalt);margin-bottom:4px;">全部 12 课快速切换</div>
-          <div style="font-size:12px;color:var(--muted);">点击下方任意章节可直接翻页</div>
-        </div>
+        <div class="poster-card-title">全部 12 课</div>
         <ul class="poster-nav-list" id="posterNav"></ul>
       </div>
     </aside>
@@ -107,19 +107,20 @@
 </div>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
   <div class="lightbox-inner">
     <div class="lightbox-bar">
       <span id="lightboxCap"></span>
       <div class="lightbox-actions">
         <button class="box lbl" type="button" id="zoomToggleBtn">放大 2×</button>
-        <button class="box lbl" type="button" id="lightboxClose">关闭 ✕</button>
+        <button class="box lbl" type="button" id="lightboxClose">关闭</button>
       </div>
     </div>
+    <div class="lightbox-hint" id="lightboxHint">拖动查看细节</div>
     <div class="lightbox-media" id="lightboxMedia"></div>
   </div>
 </div>
 
-<script src="app.js?v=16.0"></script>
+<script src="app.js?v=17.0"></script>
 </body>
 </html>
