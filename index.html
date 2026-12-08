@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网站部署上线 SOP · 新手图文实战手册</title>
 <meta name="description" content="面向零基础新人的 AI 协同网站部署 SOP：GitHub Pages、飞书妙搭、Cloudflare Pages 三大免费上线方案，附真实操作截图、界面标注与直达网址。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #EDEBE6;
@@ -16,14 +13,14 @@
     --muted: #6D6A63;
     --cobalt: #1F3FB0;
     --vermilion: #C8432B;
-    --rule: rgba(20, 20, 20, .9);
+    --rule: rgba(20, 20, 20, .88);
     --ease: cubic-bezier(.2, .8, .2, 1);
     --H: min(44vh, 30vw);
-    --sans: "Inter Tight", "Noto Sans JP", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    --serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
   }
   @media (max-width: 767px) {
-    :root { --H: min(58vw, 38svh); }
+    :root { --H: min(56vw, 36svh); }
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,83 +31,72 @@
     color: var(--ink);
     font-family: var(--sans);
     -webkit-font-smoothing: antialiased;
-    user-select: none;
-  }
-  @media (pointer: fine) {
-    html, body, button, a { cursor: none !important; }
-  }
-
-  .grain {
-    position: fixed; inset: 0;
-    z-index: 40;
-    pointer-events: none;
-    mix-blend-mode: multiply;
-    opacity: .55;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .22 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
   }
 
   .lbl {
     font-family: var(--sans);
     font-weight: 600;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1;
-    letter-spacing: .09em;
-    text-transform: uppercase;
+    letter-spacing: .06em;
   }
   .box {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 21px;
-    padding: 0 8px;
+    height: 24px;
+    padding: 0 10px;
     border: 1px solid var(--rule);
     background: transparent;
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s var(--ease), color .18s var(--ease);
   }
+  .box:hover { background: var(--ink); color: #fff; }
 
   /* Top bar */
   .topbar {
     position: fixed; top: 0; left: 0; right: 0;
-    height: 84px;
+    height: 76px;
     padding: 0 32px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     z-index: 20;
   }
-  .topbar-left { justify-self: start; display: flex; gap: 8px; align-items: center; }
-  .topbar-right { justify-self: end; text-align: right; color: var(--ink); }
+  .topbar-left { justify-self: start; }
+  .topbar-right { justify-self: end; text-align: right; color: var(--muted); }
   .logo {
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
     color: var(--cobalt);
     text-decoration: none;
   }
   .logo-cn {
-    font-family: "Noto Serif SC", var(--serif);
+    font-family: var(--serif);
     font-weight: 700;
     font-size: 22px;
     line-height: 1;
     letter-spacing: .04em;
   }
   .logo-en {
-    font-family: var(--sans);
-    font-weight: 600;
     font-size: 9px;
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: .34em;
-    padding-left: .34em;
+    letter-spacing: .3em;
+    padding-left: .3em;
   }
 
   /* Category tabs */
   .tabs-wrap {
     position: fixed;
     left: 50%;
-    top: calc(50% - var(--H) / 2 - 84px);
+    top: calc(50% - var(--H) / 2 - 80px);
     transform: translateX(-50%);
     z-index: 20;
     max-width: 94vw;
+    overflow-x: auto;
   }
   .tabs {
     position: relative;
@@ -120,38 +106,41 @@
   .tab-ind {
     position: absolute;
     top: 0; left: 0;
-    height: 23px;
+    height: 26px;
     background: var(--cobalt);
     z-index: 0;
-    transition: width .6s var(--ease), transform .6s var(--ease);
+    transition: width .35s var(--ease), transform .35s var(--ease);
     pointer-events: none;
   }
   .tab {
     position: relative;
     z-index: 1;
-    height: 23px;
-    padding: 0 11px;
+    height: 26px;
+    padding: 0 12px;
     margin-left: -1px;
     border: 1px solid var(--rule);
     background: transparent;
     color: var(--ink);
     white-space: nowrap;
-    transition: color .45s var(--ease);
+    cursor: pointer;
+    transition: color .25s var(--ease);
   }
   .tab:first-of-type { margin-left: 0; }
   .tab.is-active { color: #fff; }
 
-  /* 3D Shelf */
+  /* 3D Shelf (GPU lightweight) */
   .shelf {
     position: fixed;
     left: 0; right: 0;
-    top: calc(50% - var(--H) / 2 - 38px);
-    height: calc(var(--H) + 76px);
-    perspective: 2200px;
+    top: calc(50% - var(--H) / 2 - 34px);
+    height: calc(var(--H) + 68px);
+    perspective: 1800px;
     perspective-origin: 50% 50%;
     touch-action: pan-y;
+    cursor: grab;
     z-index: 10;
   }
+  .shelf.is-dragging { cursor: grabbing; }
   .stage {
     position: absolute;
     left: 50%; top: 50%;
@@ -162,7 +151,7 @@
     position: absolute; left: 0; top: 0;
     width: 0; height: 0;
     transform-style: preserve-3d;
-    will-change: transform;
+    cursor: pointer;
   }
   .face {
     position: absolute;
@@ -172,48 +161,124 @@
     border-radius: 2px;
     overflow: hidden;
   }
-  .face::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: #000;
-    opacity: var(--shade, 0);
-    pointer-events: none;
-  }
+  /* Spine face (pure CSS, zero SVG overhead) */
   .sp {
     width: var(--ws);
     left: calc(var(--ws) / -2);
     transform: translateZ(calc(var(--d) / 2));
-    background: #E6E2D8;
+    background: #E8E4DA;
     border: 1px solid rgba(20, 20, 20, .82);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+    transition: background .18s var(--ease);
   }
+  .tape:hover .sp { background: #DED9CC; }
+  .sp-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--accent, var(--cobalt));
+  }
+  .sp-num {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent, var(--cobalt));
+  }
+  .sp-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(11px, 1.3vh, 14px);
+    letter-spacing: .12em;
+    color: var(--ink);
+    max-height: 64%;
+    overflow: hidden;
+    text-align: center;
+  }
+  .sp-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border: 1px solid var(--ink);
+    color: var(--accent, var(--cobalt));
+  }
+
+  /* Cover face (pure CSS, fast GPU composite) */
   .cv {
     width: var(--d);
     left: calc(var(--d) / -2);
     transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
-    background: #F4F2ED;
-    border: 1px solid rgba(20, 20, 20, .88);
-    box-shadow: 0 30px 60px -28px rgba(20, 16, 10, .55);
+    background: var(--sheet);
+    border: 1.5px solid var(--ink);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
-  .face svg { display: block; width: 100%; height: 100%; }
-
-  /* Play / Open ring */
-  .play-ring {
-    position: fixed;
-    width: 42px; height: 42px;
-    margin-left: -21px; margin-top: -21px;
-    border-radius: 50%;
-    border: 1px solid var(--cobalt);
-    color: var(--cobalt);
-    background: rgba(237, 235, 230, .86);
+  .cv-top {
+    border-top: 6px solid var(--accent, var(--cobalt));
+    padding-top: 8px;
+  }
+  .cv-mod {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--accent, var(--cobalt));
+    margin-bottom: 6px;
+  }
+  .cv-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(14px, 1.75vh, 19px);
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  .cv-meta {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .cv-art {
+    flex: 1;
     display: grid;
     place-items: center;
-    z-index: 25;
-    transform: scale(0);
-    will-change: transform;
+    padding: 8px 0;
   }
-  .play-ring svg { width: 12px; height: 12px; transform: translateX(2px); fill: currentColor; }
+  .cv-badge {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--accent, var(--cobalt));
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--accent, var(--cobalt));
+    background: var(--paper);
+  }
+  .cv-foot {
+    border-top: 1px solid rgba(20, 20, 20, .25);
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent, var(--cobalt));
+  }
+  .cv-pill {
+    padding: 2px 6px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
 
-  /* Caption */
+  /* Caption & Direct Actions */
   .caption {
     position: fixed;
     left: 50%;
@@ -223,34 +288,21 @@
     flex-direction: column;
     align-items: center;
     gap: 7px;
-    z-index: 20;
-    pointer-events: none;
-  }
-  .cap-mask {
-    position: relative;
-    overflow: hidden;
-    width: min(92vw, 760px);
+    width: min(92vw, 780px);
     text-align: center;
+    z-index: 20;
   }
-  .cap-mask span { display: block; will-change: transform; }
   .cap-title {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: 28px;
-    line-height: 1.15;
-    letter-spacing: -.01em;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.2;
     color: var(--ink);
   }
-  .cap-sub { color: var(--cobalt); font-weight: 500; }
-  .cap-year {
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: .06em;
-    color: var(--muted);
-  }
+  .cap-sub { color: var(--cobalt); }
+  .cap-year { font-size: 11.5px; color: var(--muted); }
   .cap-link-bar {
-    pointer-events: auto;
-    margin-top: 2px;
+    margin-top: 4px;
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -260,125 +312,89 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 25px;
-    padding: 0 11px;
+    height: 30px;
+    padding: 0 13px;
     border: 1px solid var(--cobalt);
     color: var(--cobalt);
-    background: rgba(244, 242, 237, .9);
+    background: rgba(244, 242, 237, .95);
     text-decoration: none;
-    transition: background .25s var(--ease), color .25s var(--ease);
+    cursor: pointer;
+    transition: background .18s var(--ease), color .18s var(--ease);
   }
-  .cap-link.solid { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .cap-link.solid { background: var(--cobalt); color: #fff; font-weight: 600; }
   .cap-link:hover { background: var(--cobalt); color: #fff; }
+  .cap-link.solid:hover { background: #163191; }
 
   /* Arrows */
   .arrow-btn {
     position: fixed;
-    top: calc(50% + var(--H) / 2 + 34px);
+    top: calc(50% + var(--H) / 2 + 30px);
     width: 44px; height: 44px;
-    background: transparent;
-    border: 0;
+    background: rgba(244, 242, 237, .85);
+    border: 1px solid rgba(20, 20, 20, .2);
+    border-radius: 50%;
     color: var(--ink);
     display: grid;
     place-items: center;
+    cursor: pointer;
     z-index: 25;
+    transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
   }
-  .arrow-prev { left: 20px; }
-  .arrow-next { right: 20px; }
-  .arrow-btn svg { width: 18px; height: 10px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+  .arrow-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .arrow-prev { left: 24px; }
+  .arrow-next { right: 24px; }
+  .arrow-btn svg { width: 18px; height: 10px; stroke: currentColor; stroke-width: 1.5; fill: none; }
 
   /* Footer */
   .foot {
     position: fixed;
-    left: 32px; right: 32px; bottom: 20px;
+    left: 32px; right: 32px; bottom: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: var(--muted);
     z-index: 20;
   }
   .foot-links { display: flex; gap: 10px; align-items: center; }
-  .foot a { color: var(--ink); text-decoration: none; }
+  .foot a { color: var(--ink); text-decoration: none; cursor: pointer; }
   .foot a:hover { color: var(--cobalt); }
 
-  /* Custom cursor */
-  .cursor {
-    position: fixed; top: 0; left: 0;
-    width: 58px; height: 58px;
-    margin: -29px 0 0 -29px;
-    pointer-events: none;
-    z-index: 100;
-    display: none;
-    will-change: transform;
-  }
-  @media (pointer: fine) { .cursor { display: block; } }
-  .cur-ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 1.5px solid var(--ink);
-    background: transparent;
-    transition: transform .5s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease);
-  }
-  .cur-dot {
-    position: absolute; left: 50%; top: 50%;
-    width: 6px; height: 6px;
-    margin: -3px 0 0 -3px;
-    border-radius: 50%;
-    background: var(--ink);
-    transition: transform .4s var(--ease);
-  }
-  .cur-lbl {
-    position: absolute; inset: 0;
-    display: grid; place-items: center;
-    text-align: center;
-    font-family: var(--sans);
-    font-weight: 600;
-    font-size: 10px;
-    line-height: 1.25;
-    letter-spacing: .1em;
-    color: #fff;
-    transform: scale(0);
-    transition: transform .45s var(--ease);
-  }
-  .cursor.spine .cur-ring { transform: scale(.72); }
-  .cursor.btn .cur-ring { transform: scale(.55); }
-  .cursor.btn .cur-dot { transform: scale(0); }
-  .cursor.open .cur-ring {
-    transform: scale(1.75);
-    background: var(--cobalt);
-    border-color: var(--cobalt);
-  }
-  .cursor.open .cur-dot { transform: scale(0); }
-  .cursor.open .cur-lbl { transform: scale(1); }
-
-  /* Detail Sheet */
+  /* Detail Sheet (fast GPU opacity + transform, zero stutter) */
   .detail {
     position: fixed; inset: 0;
     z-index: 60;
     background: var(--sheet);
+    opacity: 0;
     visibility: hidden;
+    transform: translateY(18px);
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear .22s;
     overflow-y: auto;
-    user-select: text;
+  }
+  .detail.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s linear 0s;
   }
   .detail-top {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: 78px;
+    position: sticky; top: 0;
+    height: 72px;
     padding: 0 32px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    background: rgba(244, 242, 237, .94);
+    background: rgba(244, 242, 237, .96);
     border-bottom: 1px solid rgba(20, 20, 20, .12);
     z-index: 5;
   }
   .detail-close { justify-self: start; }
   .detail-grid {
-    min-height: 100%;
-    max-width: 1320px;
+    max-width: 1240px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr);
-    gap: 48px;
-    padding: 106px 48px 72px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, .55fr);
+    gap: 44px;
+    padding: 36px 40px 72px;
     align-items: start;
   }
   .detail-left {
@@ -386,20 +402,17 @@
     flex-direction: column;
     gap: 18px;
   }
-  .d-mask { overflow: hidden; }
-  .d-line { will-change: transform; }
   .d-sub { color: var(--cobalt); }
   .d-title {
     font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(32px, 3.6vw, 52px);
-    line-height: 1.1;
-    letter-spacing: -.02em;
+    font-weight: 700;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.15;
+    color: var(--ink);
   }
   .d-meta { color: var(--muted); }
   .d-syn {
-    font-family: var(--serif);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.65;
     color: var(--ink);
     background: var(--paper);
@@ -421,12 +434,12 @@
     color: var(--cobalt);
     background: transparent;
     text-decoration: none;
-    transition: background .25s var(--ease), color .25s var(--ease);
+    cursor: pointer;
+    transition: background .18s var(--ease), color .18s var(--ease);
   }
   .d-btn:hover, .d-btn.primary { background: var(--cobalt); color: #fff; }
   .d-btn.primary:hover { background: #163191; }
 
-  /* Illustrated Step Cards */
   .d-step-list {
     display: flex;
     flex-direction: column;
@@ -440,11 +453,7 @@
     flex-direction: column;
     gap: 10px;
   }
-  .step-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .step-head { display: flex; align-items: center; gap: 10px; }
   .step-num {
     width: 24px; height: 24px;
     border-radius: 50%;
@@ -453,19 +462,11 @@
     display: grid;
     place-items: center;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     flex-shrink: 0;
   }
-  .step-title {
-    font-size: 15.5px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .step-desc {
-    font-size: 14px;
-    line-height: 1.7;
-    color: #2b2b2b;
-  }
+  .step-title { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+  .step-desc { font-size: 14px; line-height: 1.7; color: #2b2b2b; }
   .step-desc code {
     background: var(--paper);
     border: 1px solid rgba(20, 20, 20, .16);
@@ -479,31 +480,23 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 12.5px;
+    font-size: 13px;
     font-weight: 600;
     color: var(--cobalt);
     text-decoration: none;
     border-bottom: 1px solid var(--cobalt);
     padding-bottom: 1px;
+    cursor: pointer;
   }
   .step-shot {
     border: 1px solid rgba(20, 20, 20, .2);
     background: var(--paper);
     overflow: hidden;
   }
-  .step-shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .step-shot svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  .step-shot img, .step-shot svg { display: block; width: 100%; height: auto; }
   .shot-cap {
     padding: 6px 10px;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
     border-top: 1px solid rgba(20, 20, 20, .12);
     background: var(--sheet);
@@ -526,12 +519,14 @@
     color: var(--muted);
   }
   .d-copy {
-    height: 22px;
-    padding: 0 9px;
+    height: 24px;
+    padding: 0 10px;
     border: 1px solid var(--rule);
     background: #fffdf8;
     color: var(--ink);
+    cursor: pointer;
   }
+  .d-copy:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
   .d-credit {
     font-family: var(--serif);
     font-style: italic;
@@ -540,48 +535,65 @@
   }
 
   .detail-right {
-    display: grid;
-    place-items: center;
     position: sticky;
-    top: 106px;
+    top: 100px;
   }
-  .poster-svg {
-    height: min(74vh, 620px);
-    width: auto;
-    aspect-ratio: 474 / 900;
-    max-width: 100%;
-    border: 1px solid rgba(20, 20, 20, .85);
-    box-shadow: 0 28px 60px -28px rgba(20, 16, 10, .4);
+  .poster-card {
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .poster-card-top {
+    border-top: 8px solid var(--cobalt);
+    padding-top: 12px;
+  }
+  .poster-nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .poster-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid rgba(20, 20, 20, .16);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background .15s var(--ease), color .15s var(--ease);
+  }
+  .poster-nav-btn:hover, .poster-nav-btn.is-cur {
+    background: var(--cobalt);
+    color: #fff;
+    border-color: var(--cobalt);
   }
 
   /* Mobile */
   @media (max-width: 767px) {
-    .topbar { height: 64px; padding: 0 16px; }
+    .topbar { height: 60px; padding: 0 16px; }
     .topbar-right { display: none; }
     .logo-cn { font-size: 16px; }
     .logo-en { font-size: 7.5px; }
-    .lbl { font-size: 9px; }
     .tabs-wrap { top: calc(50% - var(--H) / 2 - 64px); }
-    .tab { padding: 0 7px; font-size: 9px; }
-    .cap-title { font-size: 21px; }
-    .arrow-btn { width: 34px; }
-    .arrow-prev { left: 4px; }
-    .arrow-next { right: 4px; }
-    .foot { left: 16px; right: 16px; bottom: 12px; }
-    .detail-top { height: 64px; padding: 0 16px; }
-    .detail-grid {
-      grid-template-columns: 1fr;
-      padding: 80px 16px 40px;
-      gap: 24px;
-    }
-    .detail-right { display: none; }
-    .d-title { font-size: 28px; }
+    .tab { padding: 0 8px; font-size: 10px; }
+    .cap-title { font-size: 20px; }
+    .arrow-btn { width: 34px; height: 34px; }
+    .arrow-prev { left: 8px; }
+    .arrow-next { right: 8px; }
+    .foot { left: 16px; right: 16px; bottom: 12px; font-size: 9.5px; }
+    .detail-top { height: 60px; padding: 0 16px; }
+    .detail-grid { grid-template-columns: 1fr; padding: 20px 16px 40px; gap: 24px; }
+    .detail-right { position: static; }
   }
 </style>
 </head>
 <body>
-
-<div class="grain" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-left">
@@ -591,7 +603,7 @@
     <span class="logo-cn">网站部署上线 SOP</span>
     <span class="logo-en">DEPLOY · 3 FREE WAYS</span>
   </a>
-  <div class="topbar-right lbl">新手图文指南 · V7.0</div>
+  <div class="topbar-right lbl">新手图文指南 · V7.1</div>
 </header>
 
 <div class="tabs-wrap">
@@ -610,14 +622,10 @@
   <div class="stage" id="stage"></div>
 </section>
 
-<button class="play-ring" id="playRing" aria-label="打开当前教程">
-  <svg viewBox="0 0 12 12"><polygon points="2,1 11,6 2,11"/></svg>
-</button>
-
 <div class="caption" aria-live="polite">
-  <div class="cap-mask"><span class="cap-title" id="capTitle"></span></div>
-  <div class="cap-mask"><span class="cap-sub lbl" id="capSub"></span></div>
-  <div class="cap-mask"><span class="cap-year lbl" id="capYear"></span></div>
+  <div class="cap-title" id="capTitle"></div>
+  <div class="cap-sub lbl" id="capSub"></div>
+  <div class="cap-year lbl" id="capYear"></div>
   <div class="cap-link-bar" id="capLinks"></div>
 </div>
 
@@ -629,7 +637,7 @@
 </button>
 
 <footer class="foot lbl">
-  <span>点击封面或「打开图文教程」查看每一步截图与直达地址</span>
+  <span>点击中央封面或「打开图文教程」查看每一步截图与直达地址</span>
   <div class="foot-links">
     <a href="https://github.com/heweimian-sys/website-deploy-sop/settings/pages" target="_blank" rel="noopener noreferrer">PAGES 设置 ↗</a>
     <span>/</span>
@@ -637,15 +645,9 @@
   </div>
 </footer>
 
-<div class="cursor" id="cursor" aria-hidden="true">
-  <div class="cur-ring"></div>
-  <div class="cur-dot"></div>
-  <div class="cur-lbl">OPEN<br>打开</div>
-</div>
-
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="detail-top">
-    <button class="box lbl detail-close" id="closeBtn">CLOSE / 返回书架</button>
+    <button class="box lbl detail-close" id="closeBtn">← 返回书架</button>
     <div class="logo">
       <span class="logo-cn">网站部署上线 SOP</span>
       <span class="logo-en">STEP-BY-STEP GUIDE</span>
@@ -654,52 +656,35 @@
   </div>
   <div class="detail-grid">
     <div class="detail-left">
-      <div class="d-mask"><div class="d-line d-sub lbl" id="dSub"></div></div>
-      <div class="d-mask"><h1 class="d-line d-title" id="dTitle"></h1></div>
-      <div class="d-mask"><div class="d-line d-meta lbl" id="dMeta"></div></div>
-      <div class="d-mask"><p class="d-line d-syn" id="dSyn"></p></div>
-      <div class="d-mask"><div class="d-line d-links" id="dLinks"></div></div>
-      <div class="d-mask"><div class="d-line d-step-list" id="dSteps"></div></div>
-      <div class="d-mask">
-        <div class="d-line d-prompt">
-          <div class="d-prompt-head lbl">
-            <span>不会操作？复制下面这段话发给 AI 帮你做</span>
-            <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
-          </div>
-          <div id="dPromptText"></div>
+      <div class="d-sub lbl" id="dSub"></div>
+      <h1 class="d-title" id="dTitle"></h1>
+      <div class="d-meta lbl" id="dMeta"></div>
+      <p class="d-syn" id="dSyn"></p>
+      <div class="d-links" id="dLinks"></div>
+      <div class="d-step-list" id="dSteps"></div>
+      <div class="d-prompt">
+        <div class="d-prompt-head lbl">
+          <span>不会操作？复制下面这段话发给 AI 帮你做</span>
+          <button class="d-copy lbl" id="copyBtn" type="button">复制提示词</button>
         </div>
+        <div id="dPromptText"></div>
       </div>
-      <div class="d-mask"><div class="d-line d-credit" id="dCredit"></div></div>
+      <div class="d-credit" id="dCredit"></div>
     </div>
-    <div class="detail-right">
-      <svg class="poster-svg" id="posterSvg" viewBox="0 0 474 900" aria-hidden="true">
-        <defs>
-          <filter id="inkFilter" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
-          </filter>
-          <mask id="inkMask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
-            <rect x="-200" y="-200" width="874" height="1300" fill="black"/>
-            <g filter="url(#inkFilter)" id="blobGroup">
-              <circle cx="150" cy="330" r="0" fill="white"/>
-              <circle cx="340" cy="600" r="0" fill="white"/>
-              <circle cx="250" cy="120" r="0" fill="white"/>
-              <circle cx="90" cy="760" r="0" fill="white"/>
-              <circle cx="400" cy="250" r="0" fill="white"/>
-              <circle cx="260" cy="860" r="0" fill="white"/>
-              <circle cx="230" cy="470" r="0" fill="white"/>
-            </g>
-          </mask>
-        </defs>
-        <g mask="url(#inkMask)" id="posterArt"></g>
-      </svg>
-    </div>
+    <aside class="detail-right">
+      <div class="poster-card">
+        <div class="poster-card-top">
+          <div class="lbl" style="color:var(--cobalt);margin-bottom:4px;">全部 12 课快速切换</div>
+          <div style="font-size:12px;color:var(--muted);">点击下方任意章节可直接跳转</div>
+        </div>
+        <ul class="poster-nav-list" id="posterNav"></ul>
+      </div>
+    </aside>
   </div>
 </div>
 
 <script>
 (() => {
-  // Crisp annotated UI mockups for GitHub / Feishu / Path checks where static screenshots aren't in assets/
   const UI_MOCK = {
     ghSettings: `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
       <rect width="720" height="340" fill="#f6f8fa"/>
@@ -791,7 +776,7 @@
       title: "新手先看：3 种免费上线方式怎么选？",
       sub: "OVERVIEW / 01 · 新手选型",
       meta: "第 1 课 · 完全零基础 · 30 秒看懂选哪一种",
-      accent: "#1F3FB0", motif: "trio",
+      accent: "#1F3FB0",
       syn: "把做好的网页发到网上，根本不用花钱买服务器！目前最实用、完全免费的上线方式有 3 种，你只需要根据“谁来看”和“有没有代理”挑一种就行：",
       links: [
         { label: "去 GitHub 登录", url: "https://github.com/login", primary: true },
@@ -799,24 +784,9 @@
         { label: "去 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
       steps: [
-        {
-          title: "方式一：GitHub Pages（最推荐，纯静态网页首选）",
-          desc: "如果你的网页是 AI 帮写的 HTML 页面（没有复杂的数据库），只要代码放在 GitHub 上，打开一个开关就能免费生成正式网址 <code>https://用户名.github.io/仓库名/</code>。",
-          linkText: "点击直达：GitHub 新建仓库 →",
-          linkUrl: "https://github.com/new"
-        },
-        {
-          title: "方式二：飞书妙搭（国内免翻墙秒开首选）",
-          desc: "如果你的网页主要给国内同事、客户或学员看，或者你觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。",
-          linkText: "点击直达：飞书工作台 →",
-          linkUrl: "https://www.feishu.cn/"
-        },
-        {
-          title: "方式三：Cloudflare Pages（带数据库/海外访问首选）",
-          desc: "免费且不限流量，还支持免费的 D1 数据库。需要注意：部分国内网络环境下 Cloudflare 后台或网页可能受限，打不开时请直接改用方式一或方式二。",
-          linkText: "点击直达：Cloudflare 控制台 →",
-          linkUrl: "https://dash.cloudflare.com/"
-        }
+        { title: "方式一：GitHub Pages（最推荐，纯静态网页首选）", desc: "如果你的网页是 AI 帮写的 HTML 页面（没有复杂的数据库），只要代码放在 GitHub 上，打开一个开关就能免费生成正式网址 <code>https://用户名.github.io/仓库名/</code>。", linkText: "点击直达：GitHub 新建仓库 →", linkUrl: "https://github.com/new" },
+        { title: "方式二：飞书妙搭（国内免翻墙秒开首选）", desc: "如果你的网页主要给国内同事、客户或学员看，或者你觉得 GitHub 和代理太复杂，直接用飞书里的「飞书妙搭」搭建并发布，国内打开速度极快。", linkText: "点击直达：飞书工作台 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "方式三：Cloudflare Pages（带数据库/海外访问首选）", desc: "免费且不限流量，还支持免费的 D1 数据库。需要注意：部分国内网络环境下 Cloudflare 后台或网页可能受限，打不开时请直接改用方式一或方式二。", linkText: "点击直达：Cloudflare 控制台 →", linkUrl: "https://dash.cloudflare.com/" }
       ],
       prompt: "我完全不懂代码，现在有一个做好的网页项目想免费上线。请帮我看看项目文件夹，告诉我它最适合用 GitHub Pages、飞书妙搭还是 Cloudflare Pages？",
       credit: "第 1 课 · 你只负责点击，技术判断全交给 AI"
@@ -826,29 +796,16 @@
       title: "网络环境说明：什么时候要开代理？",
       sub: "NETWORK / 02 · 国内访问与代理",
       meta: "第 2 课 · 避开“打不开”的坑",
-      accent: "#C8432B", motif: "signal",
+      accent: "#C8432B",
       syn: "很多新手明明每一步都点对了，最后却打不开页面，90% 是因为没分清哪些网站需要开代理（翻墙软件）、哪些不用。",
       links: [
         { label: "打开 GitHub 测试连通", url: "https://github.com/", primary: true },
         { label: "生成 GitHub 推送密钥", url: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" }
       ],
       steps: [
-        {
-          title: "操作 GitHub / Cloudflare 后台时：建议开代理",
-          desc: "注册账号、登录后台、或者用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理软件就会瞬间通畅。",
-          linkText: "直达：生成 GitHub 推送 Token（已自动选好权限）→",
-          linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo"
-        },
-        {
-          title: "使用「飞书妙搭」时：完全不用开代理",
-          desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。",
-          linkText: "直达：飞书官网 →",
-          linkUrl: "https://www.feishu.cn/"
-        },
-        {
-          title: "别人访问你上线的网站时：通常不用开代理",
-          desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。"
-        }
+        { title: "操作 GitHub / Cloudflare 后台时：建议开代理", desc: "注册账号、登录后台、或者用 AI 往 GitHub 推送代码（<code>git push</code>）时，如果一直转圈或报超时错误，打开代理软件就会瞬间通畅。", linkText: "直达：生成 GitHub 推送 Token（已自动选好权限）→", linkUrl: "https://github.com/settings/tokens/new?description=website-deploy&scopes=repo" },
+        { title: "使用「飞书妙搭」时：完全不用开代理", desc: "飞书妙搭是国内平台，制作、预览、发布以及别人点开链接，全都不需要代理，100% 直连秒开。", linkText: "直达：飞书官网 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "别人访问你上线的网站时：通常不用开代理", desc: "GitHub Pages（<code>*.github.io</code>）在国内大部分地区可以直接打开；飞书妙搭更是 100% 国内直连。" }
       ],
       prompt: "我在上传代码到 GitHub 时总是失败，提示连接超时。我的电脑是【macOS / Windows】，代理软件是【Clash / 无】。请一步步教我怎么解决。",
       credit: "第 2 课 · 先分清网络，少走一半弯路"
@@ -858,23 +815,15 @@
       title: "上线前 30 秒体检：别让首页变 404 或裂图",
       sub: "CHECKLIST / 03 · 上线前准备",
       meta: "第 3 课 · 检查 index.html 与图片路径",
-      accent: "#1F3FB0", motif: "folder",
+      accent: "#1F3FB0",
       syn: "在把网站发到 GitHub 之前，只要检查 2 个地方：根目录有没有 index.html，以及图片路径有没有多写开头的斜杠。",
       links: [
         { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
         { label: "查看本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
       ],
       steps: [
-        {
-          title: "检查 1：必须有一个叫 index.html 的首页文件",
-          desc: "浏览器打开网址时，默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code> 或 <code>网页.html</code>，上线后就会显示 404 找不到页面。"
-        },
-        {
-          title: "检查 2：图片和样式要用「相对路径」",
-          desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠，写成 <code>assets/xxx.png</code>。",
-          svg: UI_MOCK.pathCheck,
-          caption: "图解：去掉路径最前面的斜杠 / ，才能保证 GitHub Pages 不裂图"
-        }
+        { title: "检查 1：必须有一个叫 index.html 的首页文件", desc: "浏览器打开网址时，默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code> 或 <code>网页.html</code>，上线后就会显示 404 找不到页面。" },
+        { title: "检查 2：图片和样式要用「相对路径」", desc: "看下图对比：千万不要写成 <code>/assets/xxx.png</code>（开头带斜杠），要去掉开头的斜杠，写成 <code>assets/xxx.png</code>。", svg: UI_MOCK.pathCheck, caption: "图解：去掉路径最前面的斜杠 / ，才能保证 GitHub Pages 不裂图" }
       ],
       prompt: "请帮我检查当前项目：1. 根目录有没有小写的 index.html？2. HTML/CSS 里的图片和资源路径有没有带开头的斜杠 / ？如果有请直接帮我改成相对路径。",
       credit: "第 3 课 · 体检做完，上线一次性成功"
@@ -884,7 +833,7 @@
       title: "方式一：GitHub Pages 手把手上线（附标注图）",
       sub: "METHOD 01 / 04 · GITHUB PAGES",
       meta: "第 4 课 · 最推荐 · 免费 · 按图点击 4 步上线",
-      accent: "#1F3FB0", motif: "pages",
+      accent: "#1F3FB0",
       syn: "这是最简单、零第三方账号的上线方法。你的代码已经在 GitHub 仓库里了，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
       links: [
         { label: "直达本仓库 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
@@ -892,22 +841,8 @@
         { label: "看已上线的效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
       steps: [
-        {
-          title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save",
-          desc: "进入你的 GitHub 仓库后，按下面示意图中的红蓝圆圈顺序操作：① 点击顶部的 <code>Settings</code>；② 在左侧菜单找到 <code>Pages</code>；③ 在 Branch 下拉框分别选 <code>main</code> 和 <code>/ (root)</code>，然后点击 <code>Save</code>。",
-          svg: UI_MOCK.ghSettings,
-          caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save",
-          linkText: "点击直接打开你的 Pages 设置页 →",
-          linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages"
-        },
-        {
-          title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问",
-          desc: "点完 Save 后 GitHub 会在后台打包。等大约 1~2 分钟后<strong>刷新当前网页</strong>，页面最上方就会出现绿色成功提示框和你的正式网址！",
-          svg: UI_MOCK.ghLive,
-          caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可打开网站",
-          linkText: "点击查看本教程已上线的网站 →",
-          linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/"
-        }
+        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入你的 GitHub 仓库后，按下面示意图中的红蓝圆圈顺序操作：① 点击顶部的 <code>Settings</code>；② 在左侧菜单找到 <code>Pages</code>；③ 在 Branch 下拉框分别选 <code>main</code> 和 <code>/ (root)</code>，然后点击 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save", linkText: "点击直接打开你的 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
+        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后 GitHub 会在后台打包。等大约 1~2 分钟后<strong>刷新当前网页</strong>，页面最上方就会出现绿色成功提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可打开网站", linkText: "点击查看本教程已上线的网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" }
       ],
       prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
       credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
@@ -917,25 +852,15 @@
       title: "进阶：如果是 React / Vue / Vite 项目怎么办？",
       sub: "GITHUB ACTIONS / 05 · 框架自动构建",
       meta: "第 5 课 · 方式一进阶 · 交给 AI 配工作流",
-      accent: "#141414", motif: "gear",
-      syn: "如果AI帮你建的文件夹里有很多代码文件和 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目需要用 GitHub Actions 自动打包。",
+      accent: "#141414",
+      syn: "如果 AI 帮你建的文件夹里有很多代码文件和 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目需要用 GitHub Actions 自动打包。",
       links: [
         { label: "打开 Actions 查看进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
         { label: "GitHub Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        {
-          title: "第 1 步：直接把下面提示词发给 AI，让它自动配好",
-          desc: "你不需要懂什么是打包构建，只要把仓库地址发给 AI，让它帮你生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub。"
-        },
-        {
-          title: "第 2 步：去 Actions 页面看是不是绿色对勾",
-          desc: "推送后点开仓库顶部的 <code>Actions</code>，只要看到绿色对勾（✓）就代表上线成功；如果是红色叉号（✕），点进去把红色报错复制给 AI。",
-          svg: UI_MOCK.ghActions,
-          caption: "标注图：绿色对勾代表上线成功，红色叉号代表构建出错",
-          linkText: "点击直达 Actions 状态页 →",
-          linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions"
-        }
+        { title: "第 1 步：直接把下面提示词发给 AI，让它自动配好", desc: "你不需要懂什么是打包构建，只要把仓库地址发给 AI，让它帮你生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub。" },
+        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部的 <code>Actions</code>，只要看到绿色对勾（✓）就代表上线成功；如果是红色叉号（✕），点进去把红色报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表上线成功，红色叉号代表构建出错", linkText: "点击直达 Actions 状态页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
       ],
       prompt: "我的项目里有 package.json（是 Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。",
       credit: "第 5 课 · 框架项目全自动打包发布"
@@ -945,25 +870,15 @@
       title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
       sub: "METHOD 02 / 06 · 飞书妙搭",
       meta: "第 6 课 · 国内秒开 · 不用装 Git · 4 步发布",
-      accent: "#1F3FB0", motif: "feishu",
+      accent: "#1F3FB0",
       syn: "如果你不想折腾 GitHub 账号、也不想开代理，或者网站主要是给国内团队和客户看，用「飞书妙搭」是最省心的选择，国内任何网络打开都是秒开。",
       links: [
         { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
         { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
       ],
       steps: [
-        {
-          title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布",
-          desc: "登录飞书桌面端或网页版，在工作台找到「飞书妙搭」入口。新建页面后，可以用文字描述需求让 AI 生成，也可以按模块填入文案和链接；预览电脑端与手机端没问题后，直接点击右上角蓝色「发布」按钮。",
-          svg: UI_MOCK.feishuUI,
-          caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程",
-          linkText: "点击直达飞书官网登录 →",
-          linkUrl: "https://www.feishu.cn/"
-        },
-        {
-          title: "第 4 步：设置公开访问权限并复制链接",
-          desc: "发布时根据需要选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接发给其他人就能直接打开，无需翻墙。"
-        }
+        { title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布", desc: "登录飞书桌面端或网页版，在工作台找到「飞书妙搭」入口。新建页面后，可以用文字描述需求让 AI 生成，也可以按模块填入文案和链接；预览电脑端与手机端没问题后，直接点击右上角蓝色「发布」按钮。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程", linkText: "点击直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "第 4 步：设置公开访问权限并复制链接", desc: "发布时根据需要选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接发给其他人就能直接打开，无需翻墙。" }
       ],
       prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
       credit: "第 6 课 · 方式二：国内直连最稳定的方案"
@@ -973,49 +888,19 @@
       title: "方式三：Cloudflare Pages 图文上线（真实截图）",
       sub: "METHOD 03 / 07 · CLOUDFLARE PAGES",
       meta: "第 7 课 · 免费不限流 · 附真实后台截图",
-      accent: "#C8432B", motif: "cloud",
+      accent: "#C8432B",
       syn: "Cloudflare Pages 同样完全免费、不限流量，而且自带国内可用的访问节点和数据库支持。下面每一步都附带了真实后台截图，跟着红框点就行（注：部分网络下登录后台建议开代理）。",
       links: [
         { label: "打开 Cloudflare 控制台", url: "https://dash.cloudflare.com/", primary: true },
         { label: "Cloudflare Pages 文档", url: "https://developers.cloudflare.com/pages/" }
       ],
       steps: [
-        {
-          title: "第 1 步：先把界面改成简体中文（看着不头疼）",
-          desc: "登录 Cloudflare 后，点击右上角头像图标 → 找到 <code>Language</code> → 选择 <code>简体中文</code>，界面会立刻变成中文。",
-          img: "assets/new-cf-user-menu.png",
-          caption: "真实截图 1：点击右上角头像图标打开用户菜单"
-        },
-        {
-          title: "第 2 步：点击「简体中文」完成切换",
-          desc: "在语言子菜单里选中「简体中文」即可。",
-          img: "assets/new-cf-language-settings.png",
-          caption: "真实截图 2：选择「简体中文」"
-        },
-        {
-          title: "第 3 步：左侧找到「计算 → Workers 和 Pages」",
-          desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。",
-          img: "assets/new-cf-workers-pages-full.png",
-          caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口"
-        },
-        {
-          title: "第 4 步：点击右上角「创建应用程序」",
-          desc: "进入后点击右上角蓝色的「创建应用程序」按钮。",
-          img: "assets/new-cf-workers-pages.png",
-          caption: "真实截图 4：右上角「创建应用程序」按钮位置"
-        },
-        {
-          title: "第 5 步：点击「Continue with GitHub」或底部 Pages 入口",
-          desc: "点击「Continue with GitHub」，或者拉到页面最底部点「想要部署 Pages？开始使用」。",
-          img: "assets/new-cf-create-page-full.png",
-          caption: "真实截图 5：选择「Continue with GitHub」或底部「开始使用」"
-        },
-        {
-          title: "第 6 步：选择「导入现有 Git 存储库」并保存部署",
-          desc: "授权连接你的 GitHub，选中目标仓库，不懂构建命令怎么填就问 AI，点「保存并部署」即可生成 <code>xxx.pages.dev</code> 网址。",
-          img: "assets/new-cf-pages-create.png",
-          caption: "真实截图 6：导入现有 Git 存储库"
-        }
+        { title: "第 1 步：先把界面改成简体中文（看着不头疼）", desc: "登录 Cloudflare 后，点击右上角头像图标 → 找到 <code>Language</code> → 选择 <code>简体中文</code>，界面会立刻变成中文。", img: "assets/new-cf-user-menu.png", caption: "真实截图 1：点击右上角头像图标打开用户菜单" },
+        { title: "第 2 步：点击「简体中文」完成切换", desc: "在语言子菜单里选中「简体中文」即可。", img: "assets/new-cf-language-settings.png", caption: "真实截图 2：选择「简体中文」" },
+        { title: "第 3 步：左侧找到「计算 → Workers 和 Pages」", desc: "在左侧菜单展开「计算」，点击「Workers 和 Pages」。", img: "assets/new-cf-workers-pages-full.png", caption: "真实截图 3：左侧菜单「计算 → Workers 和 Pages」入口" },
+        { title: "第 4 步：点击右上角「创建应用程序」", desc: "进入后点击右上角蓝色的「创建应用程序」按钮。", img: "assets/new-cf-workers-pages.png", caption: "真实截图 4：右上角「创建应用程序」按钮位置" },
+        { title: "第 5 步：点击「Continue with GitHub」或底部 Pages 入口", desc: "点击「Continue with GitHub」，或者拉到页面最底部点「想要部署 Pages？开始使用」。", img: "assets/new-cf-create-page-full.png", caption: "真实截图 5：选择「Continue with GitHub」或底部「开始使用」" },
+        { title: "第 6 步：选择「导入现有 Git 存储库」并保存部署", desc: "授权连接你的 GitHub，选中目标仓库，不懂构建命令怎么填就问 AI，点「保存并部署」即可生成 <code>xxx.pages.dev</code> 网址。", img: "assets/new-cf-pages-create.png", caption: "真实截图 6：导入现有 Git 存储库" }
       ],
       prompt: "我要把 GitHub 仓库【填仓库地址】部署到 Cloudflare Pages，请用大白话告诉我：1. 构建命令填什么？2. 输出目录填什么？",
       credit: "第 7 课 · 方式三：Cloudflare Pages 真实截图指南"
@@ -1025,33 +910,16 @@
       title: "Cloudflare D1 数据库与 API 令牌（真实截图）",
       sub: "BACKEND & TOKEN / 08 · 数据库与密钥",
       meta: "第 8 课 · 方式三进阶 · 仅需要后端时看",
-      accent: "#C8432B", motif: "key",
+      accent: "#C8432B",
       syn: "如果你的网站只是一个纯展示页面，可以跳过这一课！只有当你的网站需要保存数据（如搜索、登录、留言），或者你想把密钥交给 AI 让它自动部署 Cloudflare 时才需要看这里。",
       links: [
         { label: "直达 Cloudflare API 令牌页", url: "https://dash.cloudflare.com/profile/api-tokens", primary: true },
         { label: "直达 Cloudflare 控制台", url: "https://dash.cloudflare.com/" }
       ],
       steps: [
-        {
-          title: "第 1 步：创建 D1 数据库",
-          desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，点击创建数据库并输入名称（如 <code>zhixin-logs</code>）。",
-          img: "assets/new-cf-d1-create-form-detail.png",
-          caption: "真实截图 1：输入数据库名称并创建 D1 数据库"
-        },
-        {
-          title: "第 2 步：回到 Pages 项目绑定数据库",
-          desc: "进入你的 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码里约定的名字（通常是 <code>DB</code>），保存后重新部署。",
-          img: "assets/new-cf-pages-bindings.png",
-          caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库"
-        },
-        {
-          title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）",
-          desc: "左侧菜单进入「管理帐户 → 帐户 API 令牌」，点击「创建令牌」，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。",
-          img: "assets/new-cf-create-token-full.png",
-          caption: "真实截图 3：创建 API 令牌页面与权限配置",
-          linkText: "点击直达：Cloudflare API 令牌管理页 →",
-          linkUrl: "https://dash.cloudflare.com/profile/api-tokens"
-        }
+        { title: "第 1 步：创建 D1 数据库", desc: "左侧菜单点「存储和数据库 → D1 SQLite 数据库」，点击创建数据库并输入名称（如 <code>zhixin-logs</code>）。", img: "assets/new-cf-d1-create-form-detail.png", caption: "真实截图 1：输入数据库名称并创建 D1 数据库" },
+        { title: "第 2 步：回到 Pages 项目绑定数据库", desc: "进入你的 Pages 项目 → 设置 → 函数 → 绑定 → 添加 D1 数据库，变量名写代码里约定的名字（通常是 <code>DB</code>），保存后重新部署。", img: "assets/new-cf-pages-bindings.png", caption: "真实截图 2：在 Pages 绑定区域添加 D1 数据库" },
+        { title: "第 3 步：申请 API Token（给 AI 的自动操作钥匙）", desc: "左侧菜单进入「管理帐户 → 帐户 API 令牌」，点击「创建令牌」，勾选 Pages 编辑和 D1 编辑权限，创建后立刻复制保存（只显示一次）。", img: "assets/new-cf-create-token-full.png", caption: "真实截图 3：创建 API 令牌页面与权限配置", linkText: "点击直达：Cloudflare API 令牌管理页 →", linkUrl: "https://dash.cloudflare.com/profile/api-tokens" }
       ],
       prompt: "这是我的后端项目仓库【填地址】，请帮我确认 Cloudflare Pages 绑定 D1 数据库时，变量名应该填什么？",
       credit: "第 8 课 · 纯静态展示网站可跳过本课"
@@ -1061,25 +929,16 @@
       title: "上线后 1 分钟验收：电脑能看 ≠ 手机能看",
       sub: "QA CHECKLIST / 09 · 上线后验收",
       meta: "第 9 课 · 必做检查 · 避免发给别人打不开",
-      accent: "#1F3FB0", motif: "check",
+      accent: "#1F3FB0",
       syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，一定要自己花 1 分钟按下面 3 步验收一遍。",
       links: [
         { label: "打开本 SOP 正式网址验收", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
         { label: "GitHub 服务状态监控", url: "https://www.githubstatus.com/" }
       ],
       steps: [
-        {
-          title: "1. 用浏览器的「无痕/隐私窗口」打开网址",
-          desc: "因为你自己的浏览器登录了账号，别人不一定登了。用无痕窗口打开，能正常看到才说明所有人都能看。"
-        },
-        {
-          title: "2. 一定要用微信或手机浏览器打开看看",
-          desc: "很多网页在电脑上很漂亮，到手机上字会挤在一起或出现左右晃动。如果手机上不好看，直接手机截图发给 AI 让它改。"
-        },
-        {
-          title: "3. 点一遍页面里的按钮和链接",
-          desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址没有报错。"
-        }
+        { title: "1. 用浏览器的「无痕/隐私窗口」打开网址", desc: "因为你自己的浏览器登录了账号，别人不一定登了。用无痕窗口打开，能正常看到才说明所有人都能看。" },
+        { title: "2. 一定要用微信或手机浏览器打开看看", desc: "很多网页在电脑上很漂亮，到手机上字会挤在一起或出现左右晃动。如果手机上不好看，直接手机截图发给 AI 让它改。" },
+        { title: "3. 点一遍页面里的按钮和链接", desc: "确认图片全都能显示出来、按钮点击都有反应、跳转地址没有报错。" }
       ],
       prompt: "我的网站已经上线在【填网址】，但在手机浏览器打开时排版有点乱/有横向滚动条，请帮我修改移动端响应式样式并推送更新。",
       credit: "第 9 课 · 手机验证通过再发出去"
@@ -1089,31 +948,17 @@
       title: "遇到 404 或报错怎么办？（4 种常见情况）",
       sub: "TROUBLESHOOT / 10 · 新手排错",
       meta: "第 10 课 · 不要慌 · 不要反复点部署",
-      accent: "#C8432B", motif: "bug",
+      accent: "#C8432B",
       syn: "遇到报错千万不要慌，也不要反复点击重新部署。99% 的新手问题都逃不出下面这 4 种，对号入座或直接截图发给 AI 就行。",
       links: [
         { label: "查看 Actions 报错日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
         { label: "检查 Pages 分支设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        {
-          title: "情况 1：打开显示 404（找不到网页）",
-          desc: "刚点 Save 时 GitHub 还在发布，先等 1–2 分钟刷新；如果还不行，检查仓库是不是设为 <code>Public</code> 了、根目录有没有 <code>index.html</code>。"
-        },
-        {
-          title: "情况 2：网页能打开，但排版全乱、图片全裂了",
-          desc: "这是因为代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并重新推送即可。"
-        },
-        {
-          title: "情况 3：改了代码推送后，网页还是老样子",
-          desc: "这是浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Windows 按 <code>Ctrl + Shift + R</code> 强制刷新一下就能看到最新版。"
-        },
-        {
-          title: "情况 4：Actions 或 Cloudflare 出现红色报错",
-          desc: "点开红色报错记录，把红色文字全选复制发给 AI，AI 会直接告诉你哪里错了并帮你改好。",
-          svg: UI_MOCK.ghActions,
-          caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI"
-        }
+        { title: "情况 1：打开显示 404（找不到网页）", desc: "刚点 Save 时 GitHub 还在发布，先等 1–2 分钟刷新；如果还不行，检查仓库是不是设为 <code>Public</code> 了、根目录有没有 <code>index.html</code>。" },
+        { title: "情况 2：网页能打开，但排版全乱、图片全裂了", desc: "这是因为代码里图片路径开头多写了一个斜杠 <code>/</code>（参考第 3 课），让 AI 统一改成相对路径并重新推送即可。" },
+        { title: "情况 3：改了代码推送后，网页还是老样子", desc: "这是浏览器缓存了旧页面。Mac 按 <code>Cmd + Shift + R</code>、Windows 按 <code>Ctrl + Shift + R</code> 强制刷新一下就能看到最新版。" },
+        { title: "情况 4：Actions 或 Cloudflare 出现红色报错", desc: "点开红色报错记录，把红色文字全选复制发给 AI，AI 会直接告诉你哪里错了并帮你改好。", svg: UI_MOCK.ghActions, caption: "图解：在 Actions 页面找到红色叉号，复制日志发给 AI" }
       ],
       prompt: "我的网站上线遇到问题（404 / 裂图 / 红色报错），仓库是【填地址】，网址是【填网址】，报错内容如下：\n【粘贴报错或描述现象】\n请直接帮我修好并推送。",
       credit: "第 10 课 · 报错截图发 AI，30 秒定位原因"
@@ -1123,21 +968,15 @@
       title: "直接复制给 AI 用的万能提问模板",
       sub: "AI PROMPTS / 11 · 复制即用",
       meta: "第 11 课 · 不会写代码也能轻松维护",
-      accent: "#1F3FB0", motif: "spark",
+      accent: "#1F3FB0",
       syn: "你不需要记住任何专业术语。以后不管是要新上线一个网站、修改文字图片、还是排查错误，直接复制下面这段模板发给 AI 最省事。",
       links: [
         { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories", primary: true },
         { label: "生成新的推送 Token", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo" }
       ],
       steps: [
-        {
-          title: "技巧 1：一次给齐 3 样东西",
-          desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 就能一次性帮你搞定，不用来回问。"
-        },
-        {
-          title: "技巧 2：明确让 AI 帮你推送到 GitHub",
-          desc: "在最后加上一句“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。"
-        }
+        { title: "技巧 1：一次给齐 3 样东西", desc: "把<strong>仓库地址 + 网站链接 + 你想改什么/报错截图</strong>一起发给 AI，AI 就能一次性帮你搞定，不用来回问。" },
+        { title: "技巧 2：明确让 AI 帮你推送到 GitHub", desc: "在最后加上一句“请改好后直接帮我提交并推送到 GitHub”，AI 就会自动完成代码提交。" }
       ],
       prompt: "我想更新已经上线的网站：\n仓库地址：【填你的 GitHub 仓库地址】\n网站地址：【填你的上线网址】\n我想修改的内容：【比如：把首页标题改成…… / 增加一个可点击的网址按钮】\n请直接帮我改好代码、提交并推送到 GitHub 的 main 分支。",
       credit: "第 11 课 · 模板在手，改版不求人"
@@ -1147,25 +986,16 @@
       title: "以后怎么改网站内容？如何退回旧版？",
       sub: "MAINTENANCE / 12 · 更新与回退",
       meta: "第 12 课 · 推送即更新 · 改坏可随时撤回",
-      accent: "#141414", motif: "loop",
+      accent: "#141414",
       syn: "网站上线后不是一成不变的。无论是 GitHub Pages 还是 Cloudflare Pages，以后只要改完代码推送到 GitHub，1~2 分钟后网站就会自动变成新版！",
       links: [
         { label: "查看仓库历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
         { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
       ],
       steps: [
-        {
-          title: "日常更新：只需要推送到 main 分支",
-          desc: "你不需要再进 Settings 重新配置任何东西。让 AI 把新代码推送到 GitHub 的 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。"
-        },
-        {
-          title: "飞书妙搭更新：画布修改后点「发布」",
-          desc: "如果你用的是飞书妙搭，直接在页面编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。"
-        },
-        {
-          title: "万一改坏了怎么办？随时回退",
-          desc: "GitHub 会记住每一次修改。如果新版本不小心改坏了，直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。"
-        }
+        { title: "日常更新：只需要推送到 main 分支", desc: "你不需要再进 Settings 重新配置任何东西。让 AI 把新代码推送到 GitHub 的 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。" },
+        { title: "飞书妙搭更新：画布修改后点「发布」", desc: "如果你用的是飞书妙搭，直接在页面编辑器里改好文字或图片，再点一次右上角「发布」即可覆盖上线。" },
+        { title: "万一改坏了怎么办？随时回退", desc: "GitHub 会记住每一次修改。如果新版本不小心改坏了，直接让 AI 帮你“回退到上一个正常版本并推送”，网站就能恢复原样。" }
       ],
       prompt: "刚才更新上去的新版本有问题，请帮我用 git 回退到上一个正常的版本，并推送到 GitHub 让网站恢复。",
       credit: "第 12 课 · 恭喜你已经掌握全部上线流程"
@@ -1173,138 +1003,65 @@
   ];
 
   const CAT_TARGET = { all: 0, prep: 0, github: 3, feishu: 5, cf: 6, ops: 8 };
-
-  function makeSpineSVG(m) {
-    return `<svg viewBox="0 0 142 840" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="142" height="840" fill="#EAE6DC"/>
-      <rect x="0" y="0" width="142" height="14" fill="${m.accent}"/>
-      <text x="71" y="54" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="22" fill="${m.accent}">${m.num}</text>
-      <line x1="28" y1="74" x2="114" y2="74" stroke="#141414" stroke-width="1.5"/>
-      <g transform="translate(71,415) rotate(-90)">
-        <text x="0" y="7" text-anchor="middle" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="20" letter-spacing="2" fill="#141414">${m.title.slice(0, 14)}</text>
-      </g>
-      <line x1="28" y1="740" x2="114" y2="740" stroke="#141414" stroke-width="1.5"/>
-      <text x="71" y="772" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#141414">SOP</text>
-      <rect x="41" y="788" width="60" height="24" fill="none" stroke="#141414" stroke-width="1.5"/>
-      <text x="71" y="805" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="11" letter-spacing="2" fill="${m.accent}">FREE</text>
-    </svg>`;
-  }
-
-  function motifGraphic(motif, accent) {
-    const c = accent, k = "#141414";
-    const shapes = {
-      trio: `<circle cx="160" cy="480" r="88" fill="none" stroke="${k}" stroke-width="3"/>
-             <circle cx="314" cy="480" r="88" fill="${c}" opacity=".9"/>
-             <circle cx="237" cy="360" r="88" fill="#C8432B" opacity=".82"/>
-             <circle cx="237" cy="440" r="24" fill="#EDEBE6"/>`,
-      signal: `<path d="M90 560 Q237 320 384 560" fill="none" stroke="${k}" stroke-width="3"/>
-               <path d="M135 560 Q237 390 339 560" fill="none" stroke="${c}" stroke-width="4"/>
-               <path d="M180 560 Q237 460 294 560" fill="none" stroke="${k}" stroke-width="3"/>
-               <circle cx="237" cy="560" r="18" fill="${c}"/>`,
-      folder: `<rect x="92" y="340" width="290" height="220" fill="none" stroke="${k}" stroke-width="3"/>
-               <path d="M92 340 L92 304 L210 304 L236 340" fill="${c}"/>
-               <line x1="130" y1="415" x2="344" y2="415" stroke="${k}" stroke-width="3"/>
-               <line x1="130" y1="455" x2="290" y2="455" stroke="${c}" stroke-width="3"/>
-               <line x1="130" y1="495" x2="315" y2="495" stroke="${k}" stroke-width="3"/>`,
-      pages: `<rect x="100" y="310" width="274" height="260" fill="#EDEBE6" stroke="${k}" stroke-width="3"/>
-              <rect x="100" y="310" width="274" height="44" fill="${c}"/>
-              <circle cx="126" cy="332" r="6" fill="#EDEBE6"/>
-              <circle cx="148" cy="332" r="6" fill="#EDEBE6"/>
-              <circle cx="237" cy="465" r="54" fill="${c}"/>
-              <polygon points="222,442 264,465 222,488" fill="#EDEBE6"/>`,
-      gear: `<circle cx="237" cy="445" r="96" fill="none" stroke="${k}" stroke-width="3" stroke-dasharray="18 10"/>
-             <circle cx="237" cy="445" r="56" fill="${c}"/>
-             <polygon points="222,422 266,445 222,468" fill="#EDEBE6"/>`,
-      feishu: `<polygon points="110,330 364,400 220,570" fill="${c}"/>
-               <polygon points="110,330 260,445 220,570" fill="#141414" opacity=".28"/>
-               <circle cx="320" cy="335" r="26" fill="#C8432B"/>`,
-      cloud: `<circle cx="185" cy="460" r="68" fill="${c}"/>
-              <circle cx="275" cy="445" r="82" fill="${c}"/>
-              <circle cx="330" cy="475" r="54" fill="${k}" opacity=".85"/>
-              <rect x="140" y="470" width="225" height="60" fill="${c}"/>`,
-      key: `<circle cx="170" cy="445" r="58" fill="none" stroke="${c}" stroke-width="14"/>
-            <line x1="228" y1="445" x2="374" y2="445" stroke="${k}" stroke-width="12"/>
-            <line x1="322" y1="445" x2="322" y2="495" stroke="${k}" stroke-width="10"/>
-            <line x1="358" y1="445" x2="358" y2="485" stroke="${k}" stroke-width="10"/>`,
-      check: `<rect x="115" y="325" width="244" height="244" fill="none" stroke="${k}" stroke-width="3"/>
-              <path d="M165 448 L215 498 L315 388" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="square"/>`,
-      bug: `<circle cx="237" cy="450" r="84" fill="${c}"/>
-            <line x1="120" y1="450" x2="354" y2="450" stroke="#EDEBE6" stroke-width="6"/>
-            <line x1="237" y1="330" x2="237" y2="570" stroke="#EDEBE6" stroke-width="6"/>
-            <circle cx="237" cy="450" r="24" fill="${k}"/>`,
-      spark: `<polygon points="237,310 264,418 372,445 264,472 237,580 210,472 102,445 210,418" fill="${c}"/>
-              <circle cx="237" cy="445" r="20" fill="#EDEBE6"/>`,
-      loop: `<path d="M135 445 A102 102 0 1 1 237 547" fill="none" stroke="${c}" stroke-width="14"/>
-             <polygon points="237,518 195,547 237,576" fill="${k}"/>
-             <circle cx="237" cy="445" r="32" fill="${k}"/>`
-    };
-    return shapes[motif] || shapes.trio;
-  }
-
-  function makeCoverSVG(m) {
-    return `<svg viewBox="0 0 474 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="474" height="900" fill="#F4F2ED"/>
-      <rect x="24" y="24" width="426" height="852" fill="none" stroke="#141414" stroke-width="1.5"/>
-      <rect x="24" y="24" width="426" height="18" fill="${m.accent}"/>
-      <text x="46" y="82" font-family="Inter Tight,sans-serif" font-weight="600" font-size="14" letter-spacing="3" fill="${m.accent}">WEBSITE DEPLOY SOP · MODULE ${m.num}</text>
-      <line x1="46" y1="100" x2="428" y2="100" stroke="#141414" stroke-width="1.2"/>
-      <text x="46" y="166" font-family="Noto Serif SC,Songti SC,serif" font-weight="700" font-size="26" fill="#141414">${m.title.slice(0, 14)}</text>
-      <text x="46" y="206" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="1.2" fill="#6D6A63">${m.meta}</text>
-      <g>${motifGraphic(m.motif, m.accent)}</g>
-      <line x1="46" y1="730" x2="428" y2="730" stroke="#141414" stroke-width="1.2"/>
-      <text x="46" y="770" font-family="Inter Tight,sans-serif" font-weight="600" font-size="13" letter-spacing="2" fill="#141414">CLICK COVER OR PRESS ENTER</text>
-      <text x="46" y="796" font-family="Inter Tight,sans-serif" font-weight="500" font-size="12" letter-spacing="1.5" fill="${m.accent}">点击封面展开手把手截图与直达链接</text>
-      <rect x="348" y="814" width="80" height="34" fill="none" stroke="#141414" stroke-width="1.5"/>
-      <text x="388" y="836" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="600" font-size="14" letter-spacing="2" fill="${m.accent}">FREE</text>
-    </svg>`;
-  }
-
   const stage = document.getElementById("stage");
   const shelf = document.getElementById("shelf");
   const tapes = [];
   const N = MODULES.length;
-  const TOTAL = N * 3;
+  const TOTAL = N * 2; // 24 items = plenty for smooth wrapping with zero DOM bloat
 
-  for (let copy = 0; copy < 3; copy++) {
+  for (let copy = 0; copy < 2; copy++) {
     for (let i = 0; i < N; i++) {
       const m = MODULES[i];
       const v = copy * N + i;
       const el = document.createElement("div");
       el.className = "tape";
       el.dataset.v = v;
-      el.dataset.i = i;
-      el.innerHTML = `<div class="face sp">${makeSpineSVG(m)}</div><div class="face cv">${makeCoverSVG(m)}</div>`;
+      el.style.setProperty("--accent", m.accent);
+      el.innerHTML = `
+        <div class="face sp">
+          <div class="sp-bar"></div>
+          <div class="sp-num">${m.num}</div>
+          <div class="sp-title">${m.title}</div>
+          <div class="sp-tag">SOP</div>
+        </div>
+        <div class="face cv">
+          <div class="cv-top">
+            <div class="cv-mod">MODULE ${m.num}</div>
+            <div class="cv-title">${m.title}</div>
+            <div class="cv-meta">${m.meta}</div>
+          </div>
+          <div class="cv-art"><div class="cv-badge">${m.num}</div></div>
+          <div class="cv-foot">
+            <span>点击打开图文教程 →</span>
+            <span class="cv-pill">FREE</span>
+          </div>
+        </div>`;
       stage.appendChild(el);
-      const t = { v, i, el, sp: el.querySelector(".sp"), cv: el.querySelector(".cv"), lift: 0, liftTarget: 0 };
-      el.addEventListener("pointerenter", () => { hover = v; });
-      el.addEventListener("pointerleave", () => { if (hover === v) hover = -1; });
-      tapes.push(t);
+      tapes.push({ v, i, el });
     }
   }
 
-  let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth, Hview = window.innerHeight;
+  let H = 0, ws = 0, d = 0, gap = 0, W = window.innerWidth;
   function measure() {
     W = window.innerWidth;
-    Hview = window.innerHeight;
     const probe = document.createElement("div");
     probe.style.cssText = "position:fixed;left:-9999px;height:var(--H);visibility:hidden;";
     document.body.appendChild(probe);
-    H = probe.getBoundingClientRect().height || 340;
+    H = probe.getBoundingClientRect().height || 320;
     probe.remove();
     ws = H * 142 / 840;
     d = H * 474 / 900;
-    gap = H * 0.03;
+    gap = H * 0.035;
     stage.style.setProperty("--ws", ws + "px");
     stage.style.setProperty("--d", d + "px");
     updateTabs();
+    renderShelf();
   }
 
-  let s = 15, T = 15;
-  let hover = -1, active = -1;
-  let mx = W / 2, my = Hview / 2, cx = mx, cy = my;
-  let tiltX = 0, tiltY = 0, onCover = false, isOpen = false;
+  // Start on Module 04 (index 3)
+  let s = 3, T = 3, active = -1;
   let dragging = false, dragMoved = false, dragStartX = 0, dragT0 = 0, wheelTimer = null;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rafId = null, lastTime = 0;
 
   const capTitle = document.getElementById("capTitle");
   const capSub = document.getElementById("capSub");
@@ -1312,180 +1069,131 @@
   const capLinks = document.getElementById("capLinks");
   const tabInd = document.getElementById("tabInd");
   const tabBtns = [...document.querySelectorAll(".tab")];
-  const playRing = document.getElementById("playRing");
-  const cursor = document.getElementById("cursor");
+  const detail = document.getElementById("detail");
+  const posterNav = document.getElementById("posterNav");
 
   function updateTabs(idx = active) {
     if (idx < 0) return;
     const cat = MODULES[idx].cat;
-    let activeBtn = tabBtns.find(b => b.dataset.cat === cat) || tabBtns[0];
+    const activeBtn = tabBtns.find(b => b.dataset.cat === cat) || tabBtns[0];
     tabBtns.forEach(b => b.classList.toggle("is-active", b === activeBtn));
     tabInd.style.width = activeBtn.offsetWidth + "px";
     tabInd.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
   }
 
-  function swapText(maskEl, newText, dir) {
-    const oldSpans = [...maskEl.querySelectorAll("span")];
-    if (reduced) {
-      maskEl.innerHTML = `<span>${newText}</span>`;
-      return;
-    }
-    const next = document.createElement("span");
-    next.textContent = newText;
-    maskEl.appendChild(next);
-    oldSpans.forEach(sp => {
-      if (sp.dataset.leaving) return;
-      sp.dataset.leaving = "1";
-      sp.style.position = "absolute";
-      sp.style.left = "0"; sp.style.right = "0"; sp.style.top = "0";
-      const cur = getComputedStyle(sp).transform;
-      sp.animate(
-        [{ transform: cur === "none" ? "translateY(0)" : cur }, { transform: `translateY(${-dir * 105}%)` }],
-        { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
-      ).onfinish = () => sp.remove();
-    });
-    next.animate(
-      [{ transform: `translateY(${dir * 105}%)` }, { transform: "translateY(0)" }],
-      { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
-    );
-  }
-
-  function setActive(idx, dir) {
+  function setActive(idx) {
     if (idx === active) return;
     active = idx;
     const m = MODULES[idx];
-    swapText(capTitle.parentElement, m.title, dir);
-    swapText(capSub.parentElement, m.sub, dir);
-    swapText(capYear.parentElement, m.meta, dir);
+    capTitle.textContent = m.title;
+    capSub.textContent = m.sub;
+    capYear.textContent = m.meta;
     capLinks.innerHTML = `<button class="cap-link solid lbl" type="button" id="openCapBtn">打开图文教程 + 截图</button>` +
       m.links.map(l => `<a class="cap-link lbl" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join("");
-    document.getElementById("openCapBtn").addEventListener("click", openDetail);
+    document.getElementById("openCapBtn").addEventListener("click", () => openDetail(active));
     updateTabs(idx);
   }
 
   function smoothstep(x) { return x * x * (3 - 2 * x); }
-  function B(r) {
-    if (Math.abs(r) < 1) return (r + Math.sin(Math.PI * r) / Math.PI) * 0.5;
-    return r > 0 ? 0.5 : -0.5;
-  }
+  function B(r) { return Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) * 0.5 : (r > 0 ? 0.5 : -0.5); }
 
-  let lastTime = performance.now();
-  function tick(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    if (reduced) s = T;
-    else {
-      const k = dragging ? 18 : 5.2;
-      const diff = T - s;
-      if (Math.abs(diff) < 1e-4) s = T;
-      else s += diff * (1 - Math.exp(-k * dt));
-    }
-
-    if (s > N * 4 || s < -N * 4) {
-      const shift = Math.round(s / N) * N;
-      s -= shift; T -= shift;
-    }
-
+  function renderShelf() {
     const curIdx = ((Math.round(s) % N) + N) % N;
-    setActive(curIdx, T >= s ? 1 : -1);
-
-    const shelfCenterY = Hview / 2;
-    const settled = Math.abs(T - s) < 0.3;
-    onCover = !isOpen && settled && Math.abs(mx - W / 2) < 0.55 * d && Math.abs(my - shelfCenterY) < 0.55 * H;
-
-    const targetTiltY = onCover ? ((mx - W / 2) / (0.55 * d)) * 9 : ((mx - W / 2) / W) * 5;
-    const targetTiltX = onCover ? -((my - shelfCenterY) / (H / 2)) * 6 : 0;
-    const tiltEase = reduced ? 1 : 1 - Math.exp(-7 * dt);
-    tiltY += (targetTiltY - tiltY) * tiltEase;
-    tiltX += (targetTiltX - tiltX) * tiltEase;
-
-    const liftEase = reduced ? 1 : 1 - Math.exp(-12 * dt);
+    setActive(curIdx);
     const maxVis = W / 2 + 1.5 * d;
 
     for (const t of tapes) {
       let r = ((t.v - s) % TOTAL + TOTAL) % TOTAL;
       if (r > TOTAL / 2) r -= TOTAL;
       const x = r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
-      if (Math.abs(x) > maxVis) { t.el.style.visibility = "hidden"; continue; }
+      if (Math.abs(x) > maxVis) {
+        t.el.style.visibility = "hidden";
+        continue;
+      }
       t.el.style.visibility = "visible";
-
-      t.liftTarget = (hover === t.v && Math.abs(r) > 0.5 && !isOpen) ? 1 : 0;
-      t.lift += (t.liftTarget - t.lift) * liftEase;
-
       const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
-      const ry = -90 * o + tiltY * o;
-      const rx = tiltX * o;
-      const rz = -4.5 * o;
-      const z = o * 0.2 * H;
-      const y = -o * 0.025 * H - t.lift * 0.045 * H;
-
-      t.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const ry = -90 * o;
+      const rz = -3.5 * o;
+      const z = o * 0.18 * H;
+      const y = -o * 0.02 * H;
+      t.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       t.el.style.zIndex = Math.round(100 - Math.abs(r) * 4);
-      t.sp.style.setProperty("--shade", (o * 0.55).toFixed(3));
-      t.cv.style.setProperty("--shade", ((1 - o) * 0.5).toFixed(3));
     }
-
-    const ringScale = isOpen ? 0 : smoothstep(Math.max(0, 1 - Math.abs(T - s) * 3));
-    playRing.style.left = (W / 2 - 0.5 * d - 6) + "px";
-    playRing.style.top = (shelfCenterY + 0.36 * H) + "px";
-    playRing.style.transform = `scale(${ringScale})`;
-    playRing.style.pointerEvents = ringScale > 0.5 ? "auto" : "none";
-
-    const curEase = 1 - Math.exp(-16 * dt);
-    cx += (mx - cx) * curEase;
-    cy += (my - cy) * curEase;
-    cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-
-    const overBtn = !!(document.elementFromPoint(mx, my)?.closest("button, a"));
-    cursor.classList.toggle("open", onCover);
-    cursor.classList.toggle("spine", !onCover && !isOpen && hover !== -1);
-    cursor.classList.toggle("btn", !onCover && overBtn);
-
-    requestAnimationFrame(tick);
   }
 
-  window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+  function startLoop() {
+    if (rafId) return;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    const k = dragging ? 22 : 9;
+    const diff = T - s;
+    if (Math.abs(diff) < 0.001 && !dragging) {
+      s = T;
+      renderShelf();
+      rafId = null; // Stop rAF completely when settled -> 0% CPU!
+      return;
+    }
+    s += diff * (1 - Math.exp(-k * dt));
+    if (s > N * 3 || s < -N * 3) {
+      const shift = Math.round(s / N) * N;
+      s -= shift; T -= shift;
+    }
+    renderShelf();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function moveTo(newT) {
+    T = newT;
+    startLoop();
+  }
 
   shelf.addEventListener("pointerdown", e => {
-    if (isOpen) return;
+    if (detail.classList.contains("is-open")) return;
     dragging = true; dragMoved = false; dragStartX = e.clientX; dragT0 = T;
+    shelf.classList.add("is-dragging");
     shelf.setPointerCapture(e.pointerId);
+    startLoop();
   });
   shelf.addEventListener("pointermove", e => {
     if (!dragging) return;
     const dx = e.clientX - dragStartX;
     if (Math.abs(dx) > 5) dragMoved = true;
-    if (dragMoved) T = dragT0 - dx / (ws + gap);
+    if (dragMoved) moveTo(dragT0 - dx / (ws + gap));
   });
   shelf.addEventListener("pointerup", e => {
     if (!dragging) return;
     dragging = false;
-    if (dragMoved) { T = Math.round(T); }
-    else {
+    shelf.classList.remove("is-dragging");
+    if (dragMoved) {
+      moveTo(Math.round(T));
+    } else {
       const tapeEl = e.target.closest(".tape");
       if (tapeEl) {
         const v = Number(tapeEl.dataset.v);
         let r = ((v - s) % TOTAL + TOTAL) % TOTAL;
         if (r > TOTAL / 2) r -= TOTAL;
-        if (Math.abs(r) < 0.5) openDetail();
-        else T = Math.round(T + r);
+        if (Math.abs(r) < 0.5) openDetail(active);
+        else moveTo(Math.round(T + r));
       }
     }
   });
 
   shelf.addEventListener("wheel", e => {
-    if (isOpen) return;
+    if (detail.classList.contains("is-open")) return;
     e.preventDefault();
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    T += (delta / (ws + gap)) * 0.5;
+    moveTo(T + (delta / (ws + gap)) * 0.45);
     clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { T = Math.round(T); }, 160);
+    wheelTimer = setTimeout(() => moveTo(Math.round(T)), 140);
   }, { passive: false });
 
-  document.getElementById("prevBtn").addEventListener("click", () => { T = Math.round(T) - 1; });
-  document.getElementById("nextBtn").addEventListener("click", () => { T = Math.round(T) + 1; });
-  playRing.addEventListener("click", openDetail);
+  document.getElementById("prevBtn").addEventListener("click", () => moveTo(Math.round(T) - 1));
+  document.getElementById("nextBtn").addEventListener("click", () => moveTo(Math.round(T) + 1));
 
   tabBtns.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1494,147 +1202,75 @@
       let diff = targetIdx - curMod;
       if (diff > N / 2) diff -= N;
       if (diff < -N / 2) diff += N;
-      T = Math.round(T) + diff;
+      moveTo(Math.round(T) + diff);
     });
   });
 
   window.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft" && !isOpen) T = Math.round(T) - 1;
-    else if (e.key === "ArrowRight" && !isOpen) T = Math.round(T) + 1;
-    else if (e.key === "Enter" && !isOpen && document.activeElement === document.body) openDetail();
+    const isOpen = detail.classList.contains("is-open");
+    if (e.key === "ArrowLeft" && !isOpen) moveTo(Math.round(T) - 1);
+    else if (e.key === "ArrowRight" && !isOpen) moveTo(Math.round(T) + 1);
+    else if (e.key === "Enter" && !isOpen && document.activeElement === document.body) openDetail(active);
     else if (e.key === "Escape" && isOpen) closeDetail();
   });
 
-  const detail = document.getElementById("detail");
-  const closeBtn = document.getElementById("closeBtn");
-  const dSub = document.getElementById("dSub");
-  const dTitle = document.getElementById("dTitle");
-  const dMeta = document.getElementById("dMeta");
-  const dSyn = document.getElementById("dSyn");
-  const dSteps = document.getElementById("dSteps");
-  const dPromptText = document.getElementById("dPromptText");
-  const dLinks = document.getElementById("dLinks");
-  const dCredit = document.getElementById("dCredit");
-  const posterArt = document.getElementById("posterArt");
-  const blobs = [...document.querySelectorAll("#blobGroup circle")];
-  const blobDelays = [0, 120, 220, 300, 360, 420, 180];
-  let inkRaf = null, lastRect = null;
-
-  document.getElementById("copyBtn").addEventListener("click", () => {
-    navigator.clipboard?.writeText(dPromptText.textContent || "");
-    const btn = document.getElementById("copyBtn");
-    btn.textContent = "已复制";
-    setTimeout(() => { btn.textContent = "复制提示词"; }, 1400);
-  });
-
-  function getActiveCoverRect() {
-    const curV = ((Math.round(T) % TOTAL) + TOTAL) % TOTAL;
-    const activeTape = tapes.find(t => {
-      let r = ((t.v - s) % TOTAL + TOTAL) % TOTAL;
-      if (r > TOTAL / 2) r -= TOTAL;
-      return Math.abs(r) < 0.5;
-    }) || tapes[curV];
-    return activeTape.cv.getBoundingClientRect();
-  }
-
-  function openDetail() {
-    if (isOpen) return;
-    isOpen = true;
-    T = Math.round(T); s = T;
-    const m = MODULES[active];
-
-    dSub.textContent = m.sub;
-    dTitle.textContent = m.title;
-    dMeta.textContent = m.meta;
-    dSyn.textContent = m.syn;
-    dLinks.innerHTML = m.links.map(l =>
+  function renderDetailContent(idx) {
+    const m = MODULES[idx];
+    document.getElementById("dSub").textContent = m.sub;
+    document.getElementById("dTitle").textContent = m.title;
+    document.getElementById("dMeta").textContent = m.meta;
+    document.getElementById("dSyn").textContent = m.syn;
+    document.getElementById("dLinks").innerHTML = m.links.map(l =>
       `<a class="d-btn lbl ${l.primary ? "primary" : ""}" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`
     ).join("");
-    dSteps.innerHTML = m.steps.map((st, idx) => {
+    document.getElementById("dSteps").innerHTML = m.steps.map((st, i) => {
       const media = st.img
         ? `<div class="step-shot"><img src="${st.img}" alt="${st.title}" loading="lazy"><div class="shot-cap">${st.caption || st.title}</div></div>`
         : (st.svg ? `<div class="step-shot">${st.svg}<div class="shot-cap">${st.caption || st.title}</div></div>` : "");
-      const stepUrl = st.linkUrl
-        ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>`
-        : "";
+      const stepUrl = st.linkUrl ? `<a class="step-link" href="${st.linkUrl}" target="_blank" rel="noopener noreferrer">${st.linkText}</a>` : "";
       return `<div class="step-card">
-        <div class="step-head"><div class="step-num">${idx + 1}</div><div class="step-title">${st.title}</div></div>
+        <div class="step-head"><div class="step-num">${i + 1}</div><div class="step-title">${st.title}</div></div>
         <div class="step-desc">${st.desc}</div>
         ${stepUrl}
         ${media}
       </div>`;
     }).join("");
-    dPromptText.textContent = m.prompt;
-    dCredit.textContent = m.credit;
+    document.getElementById("dPromptText").textContent = m.prompt;
+    document.getElementById("dCredit").textContent = m.credit;
 
-    posterArt.innerHTML = makeCoverSVG(m);
-    blobs.forEach(b => b.setAttribute("r", "0"));
-
-    const rect = getActiveCoverRect();
-    lastRect = rect;
-    const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
-    const right = Math.max(0, W - rect.right), bottom = Math.max(0, Hview - rect.bottom);
-
-    detail.style.visibility = "visible";
-    detail.scrollTop = 0;
-    detail.style.transformOrigin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
-
-    detail.animate(
-      [
-        { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`, transform: "rotate(-4.5deg)" },
-        { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "rotate(0deg)" }
-      ],
-      { duration: reduced ? 1 : 1050, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
-    );
-
-    [...detail.querySelectorAll(".d-line")].forEach((line, idx) => {
-      line.animate(
-        [{ transform: "translateY(80px)" }, { transform: "translateY(0)" }],
-        { duration: reduced ? 1 : 850, delay: reduced ? 0 : 480 + idx * 55, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }
-      );
-    });
-
-    const startInk = performance.now() + (reduced ? -5000 : 480);
-    cancelAnimationFrame(inkRaf);
-    function runInk(now) {
-      const elapsed = now - startInk;
-      let done = true;
-      blobs.forEach((b, idx) => {
-        const p = Math.min(1, Math.max(0, (elapsed - blobDelays[idx]) / 1250));
-        if (p < 1) done = false;
-        b.setAttribute("r", ((1 - Math.pow(1 - p, 3)) * 720).toFixed(1));
+    posterNav.innerHTML = MODULES.map((item, i) =>
+      `<li><button class="poster-nav-btn ${i === idx ? "is-cur" : ""}" data-idx="${i}">${item.num} · ${item.title}</button></li>`
+    ).join("");
+    posterNav.querySelectorAll("button").forEach(b => {
+      b.addEventListener("click", () => {
+        const nextIdx = Number(b.dataset.idx);
+        moveTo(nextIdx);
+        renderDetailContent(nextIdx);
+        detail.scrollTop = 0;
       });
-      if (!done && elapsed < 2400 && isOpen) inkRaf = requestAnimationFrame(runInk);
-    }
-    inkRaf = requestAnimationFrame(runInk);
+    });
+  }
+
+  function openDetail(idx = active) {
+    renderDetailContent(idx);
+    detail.scrollTop = 0;
+    detail.classList.add("is-open");
   }
 
   function closeDetail() {
-    if (!isOpen) return;
-    isOpen = false;
-    cancelAnimationFrame(inkRaf);
-    const rect = lastRect || getActiveCoverRect();
-    const top = Math.max(0, rect.top), left = Math.max(0, rect.left);
-    const right = Math.max(0, W - rect.right), bottom = Math.max(0, Hview - rect.bottom);
-
-    const anim = detail.animate(
-      [
-        { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "rotate(0deg)" },
-        { clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 3px)`, transform: "rotate(-4.5deg)" }
-      ],
-      { duration: reduced ? 1 : 850, easing: "cubic-bezier(.76,0,.18,1)", fill: "both" }
-    );
-    anim.onfinish = () => {
-      detail.style.visibility = "hidden";
-      detail.getAnimations().forEach(a => a.cancel());
-      detail.querySelectorAll(".d-line").forEach(l => l.getAnimations().forEach(a => a.cancel()));
-    };
+    detail.classList.remove("is-open");
   }
 
-  closeBtn.addEventListener("click", closeDetail);
+  document.getElementById("closeBtn").addEventListener("click", closeDetail);
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard?.writeText(document.getElementById("dPromptText").textContent || "");
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "已复制";
+    setTimeout(() => { btn.textContent = "复制提示词"; }, 1200);
+  });
+
   window.addEventListener("resize", measure);
   measure();
-  requestAnimationFrame(tick);
 })();
 </script>
 </body>
