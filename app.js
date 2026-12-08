@@ -3,7 +3,7 @@
     ghSettings: `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
       <rect width="720" height="340" fill="#f6f8fa"/>
       <rect width="720" height="48" fill="#ffffff" stroke="#d0d7de"/>
-      <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">heweimian-sys / website-deploy-sop</text>
+      <text x="24" y="30" font-family="sans-serif" font-size="14" font-weight="600" fill="#1f2328">your-name / my-website</text>
       <rect x="275" y="14" width="52" height="22" rx="11" fill="none" stroke="#1F3FB0" stroke-width="2"/>
       <text x="301" y="29" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#1F3FB0">Public</text>
       <rect x="0" y="48" width="720" height="42" fill="#ffffff" stroke="#d0d7de"/>
@@ -133,7 +133,7 @@
       syn: "在把网站发到 GitHub 之前，只要检查 2 个地方：根目录有没有小写的 index.html，以及图片路径有没有多写开头的斜杠。",
       links: [
         { label: "新建 GitHub 仓库", url: "https://github.com/new", primary: true },
-        { label: "查看本教程示例仓库", url: "https://github.com/heweimian-sys/website-deploy-sop" }
+        { label: "查看本教程示例仓库", url: "https://github.com/" }
       ],
       steps: [
         { title: "检查 1：必须有一个叫 index.html 的首页文件", desc: "浏览器打开网址时默认只认 <code>index.html</code>（全小写）。如果你的首页叫 <code>home.html</code>，上线后会显示 404 找不到页面。" },
@@ -150,13 +150,13 @@
       accent: "#1F3FB0",
       syn: "最简单、零第三方账号的上线方法。代码推到 GitHub 仓库后，按照下面标注图里的 ① ② ③ 点几下，1 分钟就上线！",
       links: [
-        { label: "直达 Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages", primary: true },
-        { label: "查看发布进度 (Actions)", url: "https://github.com/heweimian-sys/website-deploy-sop/actions" },
-        { label: "看已上线的效果", url: "https://heweimian-sys.github.io/website-deploy-sop/" }
+        { label: "直达 Pages 设置页", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site", primary: true },
+        { label: "查看发布进度 (Actions)", url: "https://docs.github.com/zh/actions" },
+        { label: "看已上线的效果", url: "https://pages.github.com/" }
       ],
       steps: [
-        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入仓库后按示意图红蓝圆圈顺序操作：① 点顶部 <code>Settings</code>；② 左侧菜单点 <code>Pages</code>；③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "直达 Pages 设置页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" },
-        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后等 1~2 分钟<strong>刷新当前网页</strong>，页面顶部会出现绿色提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可访问（点击可放大）", linkText: "查看本教程已上线网站 →", linkUrl: "https://heweimian-sys.github.io/website-deploy-sop/" }
+        { title: "第 1–3 步：确认 Public → 点 Settings → 点 Pages → 选 main 点 Save", desc: "进入仓库后按示意图红蓝圆圈顺序操作：① 点顶部 <code>Settings</code>；② 左侧菜单点 <code>Pages</code>；③ Branch 选 <code>main</code> 和 <code>/ (root)</code> 后点 <code>Save</code>。", svg: UI_MOCK.ghSettings, caption: "标注图：按 ① Settings → ② Pages → ③ 选 main + /(root) 点 Save（点击可放大）", linkText: "直达 Pages 设置页 →", linkUrl: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" },
+        { title: "第 4 步：等 1~2 分钟刷新页面，点击 Visit site 访问", desc: "点完 Save 后等 1~2 分钟<strong>刷新当前网页</strong>，页面顶部会出现绿色提示框和你的正式网址！", svg: UI_MOCK.ghLive, caption: "标注图：出现 Your site is live at... 后点击 Visit site 即可访问（点击可放大）", linkText: "查看本教程已上线网站 →", linkUrl: "https://pages.github.com/" }
       ],
       prompt: "我已经把代码推到了 GitHub 仓库【填仓库地址】，现在要去 Settings → Pages 开启上线，请告诉我 Branch 和目录应该分别选哪一项？",
       credit: "第 4 课 · 方式一：GitHub Pages 完整图文步骤"
@@ -169,12 +169,12 @@
       accent: "#141414",
       syn: "如果文件夹里有 package.json（而不是单个 index.html），直接选分支上线会白屏。这种项目让 AI 配好 GitHub Actions 自动打包即可。",
       links: [
-        { label: "打开 Actions 查看进度", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
-        { label: "GitHub Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "打开 Actions 查看进度", url: "https://docs.github.com/zh/actions", primary: true },
+        { label: "GitHub Pages 设置页", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" }
       ],
       steps: [
         { title: "第 1 步：把下面提示词发给 AI，让它自动配好工作流", desc: "把仓库地址发给 AI，让它生成 <code>.github/workflows/deploy.yml</code> 并推到 GitHub，再把 Pages 的 Source 改为 <code>GitHub Actions</code>。" },
-        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部 <code>Actions</code>，绿色对勾（✓）代表上线成功；红色叉号（✕）点进去把报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表成功，红色叉号复制日志给 AI（点击可放大）", linkText: "直达 Actions 状态页 →", linkUrl: "https://github.com/heweimian-sys/website-deploy-sop/actions" }
+        { title: "第 2 步：去 Actions 页面看是不是绿色对勾", desc: "推送后点开仓库顶部 <code>Actions</code>，绿色对勾（✓）代表上线成功；红色叉号（✕）点进去把报错复制给 AI。", svg: UI_MOCK.ghActions, caption: "标注图：绿色对勾代表成功，红色叉号复制日志给 AI（点击可放大）", linkText: "直达 Actions 状态页 →", linkUrl: "https://docs.github.com/zh/actions" }
       ],
       prompt: "我的项目里有 package.json（是 Vite/React/Vue 框架项目），请帮我配置好 base 路径和 .github/workflows/deploy.yml 自动部署到 GitHub Pages，并帮我推送上去。",
       credit: "第 5 课 · 框架项目全自动打包发布"
@@ -246,7 +246,7 @@
       accent: "#1F3FB0",
       syn: "看到后台提示成功只是第一步，把链接发给同事或客户前，花 1 分钟按下面 3 步验收一遍。",
       links: [
-        { label: "打开本 SOP 正式网址验收", url: "https://heweimian-sys.github.io/website-deploy-sop/", primary: true },
+        { label: "打开本 SOP 正式网址验收", url: "https://pages.github.com/", primary: true },
         { label: "GitHub 服务状态监控", url: "https://www.githubstatus.com/" }
       ],
       steps: [
@@ -265,8 +265,8 @@
       accent: "#C8432B",
       syn: "遇到报错不要慌，也不要反复点重新部署。99% 的问题都在下面这 4 种情况里，对号入座或复制报错发给 AI。",
       links: [
-        { label: "查看 Actions 报错日志", url: "https://github.com/heweimian-sys/website-deploy-sop/actions", primary: true },
-        { label: "检查 Pages 分支设置", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "查看 Actions 报错日志", url: "https://docs.github.com/zh/actions", primary: true },
+        { label: "检查 Pages 分支设置", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" }
       ],
       steps: [
         { title: "情况 1：打开显示 404（找不到网页）", desc: "刚点 Save 先等 1–2 分钟刷新；若还不行，检查仓库是否设为 <code>Public</code>、根目录是否有 <code>index.html</code>。" },
@@ -285,7 +285,7 @@
       accent: "#1F3FB0",
       syn: "不用记专业术语。以后新上线网站、改文字图片或排查故障，直接复制下面模板发给 AI 最省事。",
       links: [
-        { label: "我的 GitHub 仓库列表", url: "https://github.com/heweimian-sys?tab=repositories", primary: true },
+        { label: "我的 GitHub 仓库列表", url: "https://github.com/?tab=repositories", primary: true },
         { label: "生成新的推送 Token", url: "https://github.com/settings/tokens/new?description=ai-deploy&scopes=repo" }
       ],
       steps: [
@@ -303,8 +303,8 @@
       accent: "#141414",
       syn: "无论是 GitHub Pages 还是 Cloudflare Pages，以后改完代码推送到 GitHub 的 main 分支，1~2 分钟后网站就会自动变成新版！",
       links: [
-        { label: "查看仓库历史提交记录", url: "https://github.com/heweimian-sys/website-deploy-sop/commits/main", primary: true },
-        { label: "Pages 设置页", url: "https://github.com/heweimian-sys/website-deploy-sop/settings/pages" }
+        { label: "查看仓库历史提交记录", url: "https://github.com/", primary: true },
+        { label: "Pages 设置页", url: "https://docs.github.com/zh/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" }
       ],
       steps: [
         { title: "日常更新：只需要推送到 main 分支", desc: "不用再进 Settings 重新配置。让 AI 推送新代码到 <code>main</code> 分支后，等 1~2 分钟刷新网页即可。" },
@@ -470,7 +470,7 @@
   shelf.addEventListener("pointermove", e => {
     if (!dragging) return;
     const dx = e.clientX - dragStartX;
-    if (Math.abs(dx) > 5) dragMoved = true;
+    if (Math.abs(dx) > 12) dragMoved = true;
     if (dragMoved) moveTo(dragT0 - dx / (ws + gap));
   });
   shelf.addEventListener("pointerup", e => {
