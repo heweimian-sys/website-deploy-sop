@@ -184,16 +184,18 @@
       id: "feishu", cat: "feishu", num: "06",
       title: "方式二：飞书妙搭手把手上线（国内免翻墙）",
       sub: "METHOD 02 / 06 · 飞书妙搭",
-      meta: "第 6 课 · 国内秒开 · 不用装 Git · 4 步发布",
+      meta: "第 6 课 · 国内秒开 · 不用装 Git · 附真实截图",
       accent: "#1F3FB0",
       syn: "不想折腾 GitHub 账号和代理，或者网站主要给国内团队和客户看，用「飞书妙搭」最省心，国内任何网络打开都是秒开。",
       links: [
         { label: "打开飞书工作台", url: "https://www.feishu.cn/", primary: true },
+        { label: "飞书妙搭官方图文教程", url: "https://www.feishu.cn/content/article/7592171136612306139" },
         { label: "飞书妙搭产品介绍", url: "https://www.feishu.cn/product/base" }
       ],
       steps: [
-        { title: "第 1–3 步：打开飞书妙搭 → 生成页面 → 预览 → 点击发布", desc: "登录飞书进入工作台「飞书妙搭」。新建页面后可用文字描述让 AI 生成，或按模块填入文案和链接；预览电脑端与手机端没问题后点击右上角「发布」。", svg: UI_MOCK.feishuUI, caption: "标注图：飞书妙搭搭建、双端预览与一键发布流程（点击可放大）", linkText: "直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
-        { title: "第 4 步：设置公开访问权限并复制链接", desc: "发布时选择「互联网公开访问」或「仅组织内成员可见」，复制生成的在线链接即可发给所有人访问，无需翻墙。" }
+        { title: "第 1 步：创建应用——输入需求、选择搭建模式", desc: "登录飞书进入「飞书妙搭」，输入你想搭建的网页需求并选择搭建模式，AI 会自动帮你生成页面。", img: "assets/feishu-step1-create.png", caption: "真实截图 1：创建应用——输入需求、选择搭建模式（点击可放大）", linkText: "直达飞书官网登录 →", linkUrl: "https://www.feishu.cn/" },
+        { title: "第 2 步：预览成品效果（支持桌面与手机端）", desc: "生成后可以直接预览网页效果（如图为团建活动网页示例），不满意可以继续让妙搭微调文案或排版。", img: "assets/feishu-step2-preview.png", caption: "真实截图 2：成品效果预览——团建活动网页示例（点击可放大）" },
+        { title: "第 3 步：点击「发布应用」，获取访问链接", desc: "预览确认无误后点击右上角「发布」，在发布面板中设置可见范围并复制生成的访问链接，发给所有人即可秒开，无需翻墙。", img: "assets/feishu-step3-publish.png", caption: "真实截图 3：发布应用——查看发布面板和访问链接（点击可放大）", linkText: "查看飞书官方完整图文教程 →", linkUrl: "https://www.feishu.cn/content/article/7592171136612306139" }
       ],
       prompt: "我想把这套网页的内容搬到「飞书妙搭」上发布，请帮我把页面内容整理成清晰的模块文案和按钮链接清单，方便我直接填进飞书妙搭。",
       credit: "第 6 课 · 方式二：国内直连最稳定的方案"
